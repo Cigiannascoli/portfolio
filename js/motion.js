@@ -384,7 +384,11 @@ function agentsField(hero, letters, outlines) {
   };
 }
 
-/* ---------- Approach: the diagram plays once when it arrives. Each stage's heading replays its part. ---------- */
+/* ---------- Approach: the diagram plays once when it arrives. Each stage's heading replays its part. ----------
+   Every square stays on its line from start to finish. Three sessions leave the specification and travel their
+   lanes together. At the gate two pass straight through and run on to the result, which grows as each arrives.
+   The third is stopped, turns coral, goes back round the loop below, rejoins its lane, and passes on its second
+   attempt. A ring then closes around the result: the review. */
 function approach() {
   const sec = $('.approach');
   if (!sec) return;
@@ -397,68 +401,95 @@ function approach() {
   const lanes = q('.f-lane');
   const outs = q('.f-out');
   const labels = q('.f-label');
-  const HALF = 11;
+  const gates = q('.f-gate');
+  const HALF = 11, GATE_IN = 604, GATE_OUT = 640, STOP = 590, REJOIN = 300, LOOP_Y = 244;
+  const CREAM = '#EFE7DA', CORAL = '#FC7D50', TEAL = '#8DCAC2';
 
-  // An agent is placed by a number: 0 to 1 runs along its lane to the gate, 1 to 2 crosses the gate and runs out to the result.
-  const place = (i, pos) => {
-    let pt;
-    if (pos <= 1) { const p = lanes[i]; pt = p.getPointAtLength(p.getTotalLength() * Math.max(pos, 0)); }
-    else { const p = outs[i]; const a = lanes[i].getPointAtLength(lanes[i].getTotalLength()); const k = pos - 1; pt = k < 0.12 ? { x: a.x + (640 - a.x) * (k / 0.12), y: a.y } : p.getPointAtLength(p.getTotalLength() * ((k - 0.12) / 0.88)); }
-    agents[i].setAttribute('x', pt.x - HALF);
-    agents[i].setAttribute('y', pt.y - HALF);
+  const at = (path, t) => path.getPointAtLength(path.getTotalLength() * Math.min(Math.max(t, 0), 1));
+  const put = (i, p) => { agents[i].setAttribute('x', (p.x - HALF).toFixed(2)); agents[i].setAttribute('y', (p.y - HALF).toFixed(2)); };
+  // how far along a lane (0 to 1) a given x is
+  const whereX = (path, x) => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (at(path, mid).x < x) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+  // through the gate and along the line out to the result: 0 is the lane's end, 1 is the result
+  const beyond = (i, t) => { const y = at(lanes[i], 1).y; return t < 0.1 ? { x: GATE_IN + (GATE_OUT - GATE_IN) * (t / 0.1), y } : at(outs[i], (t - 0.1) / 0.9); };
+  const stopAt = whereX(lanes[2], STOP), rejoinAt = whereX(lanes[2], REJOIN);
+  // the way back: down from the lane, along under it, and up again
+  const loop = (t) => {
+    const y0 = at(lanes[2], 1).y, legs = [LOOP_Y - y0, STOP - REJOIN, LOOP_Y - y0], total = legs[0] + legs[1] + legs[2];
+    let d = t * total;
+    if (d <= legs[0]) return { x: STOP, y: y0 + d };
+    d -= legs[0];
+    if (d <= legs[1]) return { x: STOP - d, y: LOOP_Y };
+    return { x: REJOIN, y: LOOP_Y - (d - legs[1]) };
   };
-  const state = agents.map(() => ({ pos: 0 }));
-  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
-  const run = (i, to, at, dur, ease = 'sine.inOut') => tl.to(state[i], { pos: to, duration: dur, ease, onUpdate: () => place(i, state[i].pos) }, at);
-  const stage = (i, at, length) => tl.addLabel('s' + i, at).fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: length, ease: 'none' }, at);
-  const say = (i, at) => tl.to(labels[i], { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, at);
 
-  gsap.set(q('.f-spec'), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' });
-  gsap.set(q('.f-specline, .f-lane, .f-gate, .f-fail, .f-out'), { strokeDasharray: 1, strokeDashoffset: 1 });
-  gsap.set(agents, { opacity: 0, scale: 0, transformOrigin: '50% 50%' });
+  // One number per square says where it is on its whole journey.
+  //   squares 1 and 2:  0-1 along the lane, 1-2 through the gate and out
+  //   square 3:         0-1 along the lane to the gate, 1-2 round the loop, 2-3 along the lane again, 3-4 through and out
+  const trip = [{ u: 0 }, { u: 0 }, { u: 0 }];
+  const place = (i) => {
+    const u = trip[i].u;
+    if (i < 2) return put(i, u <= 1 ? at(lanes[i], u) : beyond(i, u - 1));
+    if (u <= 1) return put(2, at(lanes[2], u * stopAt));
+    if (u <= 2) return put(2, loop(u - 1));
+    if (u <= 3) return put(2, at(lanes[2], rejoinAt + (1 - rejoinAt) * (u - 2)));
+    return put(2, beyond(2, u - 3));
+  };
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+  const go = (i, from, to, when, dur, ease = 'power1.inOut') => tl.fromTo(trip[i], { u: from }, { u: to, duration: dur, ease, immediateRender: false, onUpdate: () => place(i) }, when);
+  const stage = (i, when, length) => tl.addLabel('s' + i, when).fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: length, ease: 'none' }, when);
+  const say = (i, when) => tl.to(labels[i], { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, when);
+  const show = (i, when) => tl.to(agents[i], { opacity: 1, duration: 0.3, ease: 'none' }, when);
+  const hide = (i, when) => tl.to(agents[i], { opacity: 0, duration: 0.25, ease: 'none' }, when);
+  const check = (when, colour) => tl.to(gates, { stroke: colour, duration: 0.14, ease: 'none' }, when).to(gates, { stroke: TEAL, duration: 0.5, ease: 'power1.out' }, when + 0.14);
+
+  gsap.set(q('.f-spec'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' });
+  gsap.set(q('.f-specline, .f-lane, .f-gate, .f-fail, .f-out, .f-ring'), { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(agents, { opacity: 0 });
   gsap.set(q('.f-failhead'), { opacity: 0 });
-  gsap.set(q('.f-disc, .f-ring'), { scale: 0, transformOrigin: '50% 50%' });
+  gsap.set(q('.f-disc'), { scale: 0, transformOrigin: '50% 50%' });
   gsap.set(labels, { opacity: 0, y: 6 });
-  agents.forEach((_, i) => place(i, 0));
+  [0, 1, 2].forEach(place);
 
   // 1. Specify: the specification is written.
   stage(0, 0, 1.6);
-  tl.to(q('.f-spec'), { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0)
+  tl.to(q('.f-spec'), { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, 0)
     .to(q('.f-specline'), { strokeDashoffset: 0, duration: 0.45, stagger: 0.2 }, 0.4);
   say(0, 0.5);
-  // 2. Divide: three sessions leave the specification and work in parallel.
-  stage(1, 1.6, 2.4);
-  tl.to(lanes, { strokeDashoffset: 0, duration: 1.3, stagger: 0.12 }, 1.6)
-    .to(agents, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.16, ease: 'back.out(2)' }, 1.8);
-  run(0, 0.985, 1.9, 2.1); run(1, 0.985, 2.06, 2.1); run(2, 0.955, 2.22, 2.0);
+
+  // 2. Divide: three sessions leave the specification and work side by side.
+  stage(1, 1.6, 2.6);
+  tl.to(lanes, { strokeDashoffset: 0, duration: 1.2, stagger: 0.1 }, 1.6);
   say(1, 2.0);
-  // 3. Verify: the gate. Two pass. One fails, is sent back, is fixed and passes on its second attempt.
-  stage(2, 4.0, 3.6);
-  tl.to(q('.f-gate'), { strokeDashoffset: 0, duration: 0.5, stagger: 0.1 }, 3.6);
-  say(2, 3.7);
-  run(0, 2, 4.1, 1.3); run(1, 2, 4.6, 1.4);
-  tl.to(outs[0], { strokeDashoffset: 0, duration: 1.2 }, 4.15).to(outs[1], { strokeDashoffset: 0, duration: 1.2 }, 4.65)
-    .to(q('.f-ring'), { scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 4.3)
-    .to(agents[0], { scale: 0, duration: 0.25 }, 5.3)
-    .to(agents[1], { scale: 0, duration: 0.25 }, 5.9)
-    .to(agents[2], { fill: '#FC7D50', duration: 0.25 }, 4.25)
-    .to(agents[2], { x: 5, duration: 0.07, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 4.25)
-    .to(q('.f-fail'), { strokeDashoffset: 0, duration: 0.8 }, 4.6)
-    .to(q('.f-failhead'), { opacity: 1, duration: 0.2 }, 5.3);
-  say(3, 4.7);
-  tl.to(agents[2], { attr: { x: 590 - HALF, y: 244 - HALF }, duration: 0.35 }, 4.7)
-    .to(agents[2], { attr: { x: 300 - HALF }, duration: 0.9 }, 5.05)
-    .to(agents[2], { attr: { y: 210 - HALF }, duration: 0.35 }, 5.95)
-    .to(agents[2], { fill: '#EFE7DA', duration: 0.3 }, 6.25);
-  tl.fromTo(state[2], { pos: 0.27 }, { pos: 1, duration: 0.9, ease: 'sine.inOut', immediateRender: false, onUpdate: () => place(2, state[2].pos) }, 6.35);
-  // 4. Review: the work merges into one reviewed result.
-  stage(3, 7.6, 2.0);
-  run(2, 2, 7.3, 1.2);
-  tl.to(outs[2], { strokeDashoffset: 0, duration: 1.0 }, 7.35)
-    .to(agents[2], { scale: 0, duration: 0.3 }, 8.4)
-    .to(q('.f-disc'), { scale: 1, duration: 0.6, ease: 'back.out(2.2)' }, 8.5);
-  say(4, 8.6);
-  tl.addLabel('end', 9.6);
+  [0, 1, 2].forEach((i) => { show(i, 1.9 + i * 0.14); go(i, 0, 1, 1.9 + i * 0.14, 2.1); });
+  tl.to(gates, { strokeDashoffset: 0, duration: 0.5, stagger: 0.1 }, 3.4);
+  say(2, 3.5);
+
+  // 3. Verify: two pass straight through; the third is stopped and sent back.
+  stage(2, 4.2, 3.9);
+  check(4.2, CREAM);
+  tl.to(outs[0], { strokeDashoffset: 0, duration: 0.95, ease: 'power1.inOut' }, 4.15); go(0, 1, 2, 4.2, 1.4); hide(0, 5.4);
+  check(4.5, CREAM);
+  tl.to(outs[1], { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, 4.45); go(1, 1, 2, 4.5, 1.2); hide(1, 5.5);
+  tl.to(q('.f-disc'), { scale: 0.62, duration: 0.5, ease: 'back.out(2)' }, 5.45)
+    .to(q('.f-disc'), { scale: 0.82, duration: 0.4, ease: 'back.out(2)' }, 5.6);
+  check(4.8, CORAL);
+  tl.to(agents[2], { fill: CORAL, duration: 0.2, ease: 'none' }, 4.8)
+    .to(q('.f-fail'), { strokeDashoffset: 0, duration: 1.0, ease: 'power1.inOut' }, 4.9)
+    .to(q('.f-failhead'), { opacity: 1, duration: 0.2 }, 5.85);
+  say(3, 5.1);
+  go(2, 1, 2, 5.05, 1.5);
+  tl.to(agents[2], { fill: CREAM, duration: 0.35, ease: 'none' }, 6.45);
+  go(2, 2, 3, 6.6, 1.2);
+  check(7.8, CREAM);
+
+  // 4. Review: the last one passes, the work is whole, and a ring closes around it.
+  stage(3, 8.1, 1.9);
+  tl.to(outs[2], { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, 7.75); go(2, 3, 4, 7.8, 1.2); hide(2, 8.8);
+  tl.to(q('.f-disc'), { scale: 1, duration: 0.5, ease: 'back.out(2.2)' }, 8.85)
+    .to(q('.f-ring'), { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 9.0);
+  say(4, 9.1);
+  tl.addLabel('end', 10.0);
 
   ScrollTrigger.create({ trigger: flow, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
   buttons.forEach((b, i) => b.addEventListener('click', () => { tl.pause(); tl.tweenFromTo('s' + i, i < 3 ? 's' + (i + 1) : 'end', { ease: 'none' }); }));

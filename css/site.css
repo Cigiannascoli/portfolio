@@ -600,14 +600,10 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   .js .flow.reveal.is-in .f-gate-2 { transition-delay: 640ms; }
   .js .flow.reveal.is-in .f-fail { transition-delay: 980ms; transition-duration: 420ms; }
   .js .flow.reveal.is-in .f-out { transition-delay: 1180ms; transition-duration: 420ms; }
-  .js .flow.reveal .f-agent { transition: opacity var(--dur-medium) var(--ease-out), transform 640ms var(--ease-move); }
   .js .flow.reveal.is-in .f-agent { transition-delay: 420ms; }
-  .js .flow.reveal.is-in .f-agent-1 { transform: translateX(250px); }
-  .js .flow.reveal.is-in .f-agent-2 { transform: translateX(300px); transition-delay: 480ms; }
-  .js .flow.reveal.is-in .f-agent-3 { transform: translateX(190px); transition-delay: 540ms; }
   .js .flow.reveal.is-in .f-failhead { transition-delay: 1380ms; }
   .js .flow.reveal.is-in .f-disc { transition-delay: 1520ms; }
-  .js .flow.reveal.is-in .f-ring { transition-delay: 1640ms; }
+  .js .flow.reveal.is-in .f-ring { transition-delay: 1640ms; transition-duration: 600ms; }
 
   .jump[open], .viewer[open] { animation: dialog-in var(--dur-small) var(--ease-out); }
   @keyframes dialog-in { from { opacity: 0; transform: scale(.98); } }
