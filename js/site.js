@@ -88,7 +88,7 @@ function goSection(id) {
     const el = isHome ? document.getElementById(id) : null;
     if (!el) { location.href = ROOT + 'index.html#' + id; return; }
     history.replaceState(null, '', '#' + id);
-    if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView();
+    el.scrollIntoView();
     el.setAttribute('tabindex', '-1');
     el.focus({ preventScroll: true });
   };
@@ -175,13 +175,9 @@ function openJump() {
   jumpInput.value = '';
   active = 0;
   renderJump();
-  holdPage();
   jump.showModal();
   jumpInput.focus();
 }
-// While a dialog is open the page behind it does not scroll.
-function holdPage() { window.__lenis?.stop(); }
-[jump, $('#viewer')].forEach((d) => d && d.addEventListener('close', () => window.__lenis?.start()));
 jumpInput.addEventListener('input', () => { active = 0; renderJump(); });
 jumpInput.addEventListener('keydown', (e) => {
   const n = Math.max(shown.length, 1);
@@ -220,7 +216,6 @@ $$('.zoom').forEach((b) => b.addEventListener('click', () => {
   img.alt = thumb ? thumb.alt : '';
   viewerBody.textContent = '';
   viewerBody.append(img);
-  holdPage();
   viewer.showModal();
   viewer.scrollTop = 0;
 }));
@@ -229,7 +224,14 @@ viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(
 /* ---------- Scroll-in reveals, once each ---------- */
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+      // Once a project card has arrived, its diagonal cut is taken off again: a cut-out shape over a playing video
+      // is expensive for the browser to keep drawing while the page scrolls.
+      if (en.target.classList.contains('work-card')) setTimeout(() => en.target.classList.remove('reveal'), 2200);
+    });
   }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
 } else {
@@ -242,23 +244,31 @@ const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 if (isHome) {
-  // The link for the section under the middle of the screen is marked as current.
+  // The link for the section under the middle of the screen is marked as current. Section positions are measured
+  // when the layout changes, not while scrolling, and the check runs at most once a frame.
   const links = $$('.nav a');
-  const spots = links.map((a) => ({ a, el: document.getElementById(a.getAttribute('href').split('#')[1]) })).filter((x) => x.el);
-  let marked = null;
+  const spots = links.map((a) => ({ a, el: document.getElementById(a.getAttribute('href').split('#')[1]), top: 0 })).filter((x) => x.el);
+  const measure = () => { for (const s of spots) s.top = s.el.getBoundingClientRect().top + scrollY; };
+  let marked = null, queued = false;
   const mark = () => {
-    const mid = innerHeight * 0.5;
+    queued = false;
+    const mid = scrollY + innerHeight * 0.5;
     let now = null;
-    for (const s of spots) if (s.el.getBoundingClientRect().top <= mid) now = s.a;
+    for (const s of spots) if (s.top <= mid) now = s.a;
     if (now === marked) return;
     if (marked) marked.removeAttribute('aria-current');
     if (now) now.setAttribute('aria-current', 'true');
     marked = now;
   };
-  addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
-  mark();
+  const onMove = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', onMove, { passive: true });
+  new ResizeObserver(() => { measure(); onMove(); }).observe(document.body);
+  measure(); mark();
 }
+
+/* ---------- The page ends with the contact band filling the screen: it needs to know how tall the footer is ---------- */
+const foot = $('.site-footer');
+if (foot && 'ResizeObserver' in window) new ResizeObserver(() => root.style.setProperty('--footer-h', foot.offsetHeight + 'px')).observe(foot);
 
 /* ---------- Motion: smooth scrolling and the scroll-driven scenes (js/motion.js) ----------
    The small script in the page head has already decided, before the first paint, whether this visit will move

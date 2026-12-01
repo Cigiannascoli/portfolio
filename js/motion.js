@@ -1,6 +1,6 @@
-// The moving parts that need a script: smooth scrolling, the opening (agents build the name, and can then be
+// The moving parts that need a script: the opening (agents build the name, and can then be
 // directed), the approach diagram, the disc that fills the contact band, and what is under the end of the page.
-// Nothing here pins the page or holds text back: the site reads and scrolls normally with or without this file.
+// Scrolling is the browser's own: nothing here smooths it, pins the page or holds text back.
 // site.js loads it only when the visitor has not asked for reduced motion and the motion library has arrived.
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
@@ -13,24 +13,6 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 export function initMotion({ isHome }) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-
-  /* ---------- Smooth scrolling for mouse and trackpad. Touch keeps its native feel. ---------- */
-  if (window.Lenis && finePointer) {
-    const lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    root.classList.add('lenis-on');
-    window.__lenis = lenis;
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="#"]');
-      const target = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
-      if (!target) return;
-      e.preventDefault();
-      history.replaceState(null, '', a.getAttribute('href'));
-      lenis.scrollTo(target, { duration: 1.2 });
-    });
-  }
 
   if (isHome) {
     opening();
@@ -131,9 +113,9 @@ function agentsField(hero, letters, outlines) {
   letters.forEach((l, i) => Object.assign(l, { i, face: 0, n: 0, fuse: 0, ext: 0, spec: 0, paint: null, defect: -1 }));
 
   function measure() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
     const b = hero.getBoundingClientRect();
     w = b.width; h = b.height;
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / Math.max(w * h, 1)));   // never more than about 5 million pixels, so a very large screen stays quick to redraw
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     size = parseFloat(getComputedStyle(letters[0].el).fontSize);
     cell = size / 13;
@@ -365,11 +347,12 @@ function agentsField(hero, letters, outlines) {
 
   // While nobody is directing them, the agents keep the name in order: every few seconds one goes over a letter,
   // a wave runs along the row, or a letter a visitor repainted a while ago is put back to cream.
-  let idleTimer = null, lastTouch = 0, turn = 0, waveAt = 0;
+  let idleTimer = null, lastTouch = 0, turn = 0, waveAt = 0, lastScroll = 0;
+  addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });   // the agents wait while the page is being scrolled
   function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(idleTick, 2400 + Math.random() * 2200); }
   function idleTick() {
     const quiet = performance.now() - lastTouch;
-    if (mode === 'idle' && visible && !document.hidden && !agents.some((g) => g.job) && quiet > 2500) {
+    if (mode === 'idle' && visible && !document.hidden && !agents.some((g) => g.job) && quiet > 2500 && performance.now() - lastScroll > 1500) {
       const changed = letters.filter((l) => l.face !== 0 && !l.paint);
       if (changed.length && quiet > 8000) repaint(changed[0], 0);
       else if (turn++ % 3 === 2) { waveAt = performance.now(); wake(); }
@@ -486,7 +469,8 @@ function contact() {
   const band = $('.band-accent');
   const disc = $('.contact-disc');
   if (band && disc) {
-    gsap.fromTo(disc, { top: '100%' }, { top: '-18vmax', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 28%', scrub: true } });
+    // moved with a transform, which the browser can do without laying the page out again
+    gsap.fromTo(disc, { y: 0 }, { y: () => -(band.offsetHeight + Math.max(innerWidth, innerHeight) * 0.18), ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 30%', scrub: true, invalidateOnRefresh: true } });
   }
 }
 
@@ -504,6 +488,9 @@ function encore() {
   let running = false, last = 0;
   const max = () => layer.offsetHeight;
   const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  // Only these three things move, and only while the page is lifted; at rest they carry no transform at all.
+  const moved = [$('main'), $('.site-footer'), layer];
+  const lift = (px) => { const v = px > 0.4 ? `0 ${-px.toFixed(1)}px` : ''; for (const el of moved) el.style.translate = v; };
 
   function frame(now) {
     const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
@@ -513,13 +500,13 @@ function encore() {
     s.turn += s.speed * dt;
     s.metres += Math.abs(s.speed) * dt * 0.0052;    // one turn of the wheel is about 1.9 m
     s.t += dt * (2 + Math.min(Math.abs(s.speed) / 60, 14));
-    root.style.setProperty('--pull', Math.max(s.pull, 0).toFixed(1) + 'px');
+    lift(Math.max(s.pull, 0));
     wheel.style.rotate = s.turn.toFixed(1) + 'deg';
     mallow.style.translate = `0 ${(Math.sin(s.t * 2.2) * Math.min(Math.abs(s.speed) / 90, 7)).toFixed(1)}px`;
     mallow.style.rotate = (Math.sin(s.t * 1.1) * Math.min(Math.abs(s.speed) / 200, 4)).toFixed(2) + 'deg';
     count.textContent = s.metres.toFixed(1);
     if (s.pull > 0.4 || Math.abs(s.speed) > 2) requestAnimationFrame(frame);
-    else { running = false; s.pull = 0; root.style.setProperty('--pull', '0px'); }
+    else { running = false; s.pull = 0; lift(0); }
   }
   function tug(amount) {
     if (amount <= 0 || !atEnd()) { if (amount < 0) s.pull *= 0.5; return; }
