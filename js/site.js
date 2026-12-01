@@ -47,7 +47,7 @@ async function copyText(text) {
 }
 
 function summaryText() {
-  const home = new URL(ROOT + 'index.html', location.href).href.replace(/index\.html$/, '');
+  const home = new URL(ROOT || './', location.href).href;
   return [
     'Chris Giannascoli builds software by directing AI coding agents (Claude Code, Codex, Gemini and local models) and helps teams adopt AI. BA in Communication, graphic design background, located in Austin, Texas.',
     '',
@@ -86,7 +86,7 @@ const jumpList = $('#jump-list');
 function goSection(id) {
   return () => {
     const el = isHome ? document.getElementById(id) : null;
-    if (!el) { location.href = ROOT + 'index.html#' + id; return; }
+    if (!el) { location.href = (ROOT || './') + '#' + id; return; }
     history.replaceState(null, '', '#' + id);
     el.scrollIntoView();
     el.setAttribute('tabindex', '-1');
@@ -264,6 +264,19 @@ if (isHome) {
   addEventListener('scroll', onMove, { passive: true });
   new ResizeObserver(() => { measure(); onMove(); }).observe(document.body);
   measure(); mark();
+}
+
+/* ---------- Arriving at a section from another page (for example "Design" clicked on a case study) ----------
+   The browser starts gliding to the section while the page is still settling, and gets cut short. Once everything
+   has loaded, go straight there, unless the visitor has already started scrolling. */
+if (isHome && location.hash.length > 1) {
+  let touched = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+  const land = () => {
+    const el = !touched && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  addEventListener('load', () => { setTimeout(land, 80); setTimeout(land, 500); });
 }
 
 /* ---------- The page ends with the contact band filling the screen: it needs to know how tall the footer is ---------- */
