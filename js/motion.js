@@ -216,9 +216,19 @@ function agentsField(hero, letters, outlines) {
     free.sort((p, q) => Math.hypot(p.x - first[0], p.y - first[1]) - Math.hypot(q.x - first[0], q.y - first[1]));
     const g = free[0], speed = size * 9, now = performance.now() / 1000;
     const d1 = Math.max(Math.hypot(g.x - first[0], g.y - first[1]) / speed, 0.12), d3 = Math.max(Math.hypot(g.hx - last[0], g.hy - last[1]) / speed, 0.12);
-    g.job = { l, from: [g.x, g.y], start: now, d1, sweep: 0.62, d3 };
-    l.paint = { to: to ?? (l.face + 1) % FACES.length, p: 0, polish };
+    // The job keeps hold of its own repaint. Two agents can end up on the same letter when it is tapped twice
+    // quickly; each must only ever finish its own work.
+    const paint = { to: to ?? (l.face + 1) % FACES.length, p: 0, polish };
+    g.job = { l, paint, from: [g.x, g.y], start: now, d1, sweep: 0.62, d3 };
+    l.paint = paint;
     wake();
+  }
+  // The letter takes its new colour, once, and only from the job that painted it.
+  function finish(j) {
+    if (j.done) return;
+    j.done = true;
+    j.l.face = j.paint.to;
+    if (j.l.paint === j.paint) j.l.paint = null;
   }
   function jobsFrame(now) {
     let busy = false;
@@ -231,12 +241,12 @@ function agentsField(hero, letters, outlines) {
       else if (t < j.d1 + j.sweep) {
         const p = (t - j.d1) / j.sweep, f = p * N, k = Math.min(Math.floor(f), N - 1), k2 = Math.min(k + 1, N - 1), u = f - k;
         g.x = l.cells[k][0] + (l.cells[k2][0] - l.cells[k][0]) * u; g.y = l.cells[k][1] + (l.cells[k2][1] - l.cells[k][1]) * u;
-        l.paint.p = p; g.p = 0;
+        j.paint.p = p; g.p = 0;
       } else if (t < j.d1 + j.sweep + j.d3) {
-        if (l.paint) { l.face = l.paint.to; l.paint = null; }
+        finish(j);
         const e = inOut((t - j.d1 - j.sweep) / j.d3), last = l.cells[N - 1];
         g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e; g.p = e;
-      } else { if (l.paint) { l.face = l.paint.to; l.paint = null; } g.x = g.hx; g.y = g.hy; g.p = 1; g.job = null; }
+      } else { finish(j); g.x = g.hx; g.y = g.hy; g.p = 1; g.job = null; }
     }
     return busy;
   }
@@ -328,6 +338,18 @@ function agentsField(hero, letters, outlines) {
 
   function loop(nowMs) {
     let busy = false;
+    try { busy = step(nowMs); } catch (err) {
+      // put everything back to its resting state so the next tap starts cleanly
+      console.warn('Opening animation recovered from an error.', err);
+      mode = 'idle'; teardown = false; waveAt = 0;
+      for (const l of letters) { l.paint = null; l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; }
+      agents.forEach((g) => { g.job = null; g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; g.p = 1; });
+      try { draw(nowMs); } catch { /* nothing more to do */ }
+    }
+    if (busy && visible) requestAnimationFrame(loop); else running = false;
+  }
+  function step(nowMs) {
+    let busy = false;
     if (mode === 'build') {
       const T = (nowMs - t0) / 1000;
       buildFrame(T);
@@ -343,7 +365,7 @@ function agentsField(hero, letters, outlines) {
       }
     }
     draw(nowMs);
-    if (busy && visible) requestAnimationFrame(loop); else running = false;
+    return busy;
   }
   const wake = () => { if (!running && ready) { running = true; requestAnimationFrame(loop); } };
 
@@ -546,6 +568,14 @@ function encore() {
     if (s.pull > 0.4 || Math.abs(s.speed) > 2) requestAnimationFrame(frame);
     else { running = false; s.pull = 0; lift(0); }
   }
+  // The page only lifts for a deliberate extra scroll: it has to have been resting at its end for a moment first.
+  // A scroll or swipe that simply arrives at the bottom, still carrying momentum, does nothing.
+  let endSince = 0;
+  const watchEnd = () => { if (atEnd()) { if (!endSince) endSince = performance.now(); } else endSince = 0; };
+  addEventListener('scroll', watchEnd, { passive: true });
+  addEventListener('resize', watchEnd);
+  const rested = () => endSince && performance.now() - endSince > 300;
+
   function tug(amount) {
     if (amount <= 0 || !atEnd()) { if (amount < 0) s.pull *= 0.5; return; }
     const room = 1 - s.pull / max();                 // it gets harder to lift the higher it is
@@ -553,9 +583,29 @@ function encore() {
     s.speed = Math.min(s.speed + amount * 4.2, 1500);
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   }
-  addEventListener('wheel', (e) => tug(e.deltaY), { passive: true });
-  let touchY = null;
-  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchmove', (e) => { const y = e.touches[0].clientY; if (touchY !== null) tug((touchY - y) * 2.2); touchY = y; }, { passive: true });
-  addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atEnd()) tug(e.key === 'ArrowDown' ? 60 : 160); });
+  // Wheel and trackpad: the same idea. Wheel events that follow one another closely are one gesture, and only a
+  // gesture that begins with the page already resting at its end can lift it. The glide at the end of a long
+  // scroll is still part of the scroll that brought the page there, so it does nothing.
+  let lastWheel = 0, wheelArmed = false;
+  addEventListener('wheel', (e) => {
+    const now = performance.now();
+    if (now - lastWheel > 200) wheelArmed = s.pull > 0.4 || (atEnd() && rested());
+    lastWheel = now;
+    if (wheelArmed || s.pull > 0.4) tug(e.deltaY);
+  }, { passive: true });
+  // Touch: only a swipe that starts with the page already resting at its end can lift it, and the first few
+  // pixels of that swipe are ignored.
+  let touchY = null, armed = false, slack = 0;
+  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; armed = s.pull > 0.4 || (atEnd() && rested()); slack = 0; }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    const y = e.touches[0].clientY;
+    if (touchY !== null && armed) {
+      const d = touchY - y;
+      if (slack < 14 && s.pull <= 0.4) slack += Math.max(d, 0); else tug(d * 1.5);
+    }
+    touchY = y;
+  }, { passive: true });
+  addEventListener('touchend', () => { touchY = null; armed = false; }, { passive: true });
+  addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atEnd() && rested()) tug(e.key === 'ArrowDown' ? 60 : 160); });
+  watchEnd();
 }

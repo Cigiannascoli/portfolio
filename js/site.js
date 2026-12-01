@@ -292,31 +292,88 @@ if (root.classList.contains('anim')) {
   else still();
 }
 
-/* ---------- Slide decks: a thumbnail puts its slide in the large frame ---------- */
+/* ---------- Slide decks: a thumbnail puts its slide in the large frame ----------
+   The new slide is loaded first and only then swapped in, so the frame never repeats the slide it was already
+   showing. The other slides of a deck are fetched quietly when the deck comes near the screen. */
 $$('[data-deck]').forEach((deck) => {
   const main = $('.deck-main', deck);
   const img = $('img', main);
   const zoom = $('.zoom', main);
   const caption = $('figcaption', main);
   const thumbs = $$('.deck-thumb', deck);
+  const loaded = new Map();
+  const fetchSlide = (src) => {
+    if (!loaded.has(src)) {
+      const pre = new Image();
+      pre.src = src;
+      loaded.set(src, (pre.decode ? pre.decode() : new Promise((r) => { pre.onload = pre.onerror = r; })).catch(() => {}).then(() => pre));
+    }
+    return loaded.get(src);
+  };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      near.disconnect();
+      thumbs.forEach((t) => fetchSlide(t.getAttribute('href')));
+    }, { rootMargin: '600px 0px' });
+    near.observe(deck);
+  }
+  let wanted = null;
   thumbs.forEach((t) => {
     t.setAttribute('role', 'button');
     t.addEventListener('click', (e) => {
       e.preventDefault();
       if (t.getAttribute('aria-current') === 'true') return;
+      const src = t.getAttribute('href');
       thumbs.forEach((o) => o.removeAttribute('aria-current'));
-      t.setAttribute('aria-current', 'true');
-      img.src = t.getAttribute('href');
-      img.alt = t.dataset.alt;
-      zoom.dataset.zoom = t.getAttribute('href');
-      caption.textContent = t.dataset.caption;
-      main.classList.remove('is-changing');
-      void main.offsetWidth;   // restart the wipe
-      main.classList.add('is-changing');
+      t.setAttribute('aria-current', 'true');   // the thumbnail answers at once
+      wanted = src;
+      fetchSlide(src).then(() => {
+        if (wanted !== src) return;              // a later click has overtaken this one
+        img.src = src;
+        img.alt = t.dataset.alt;
+        zoom.dataset.zoom = src;
+        caption.textContent = t.dataset.caption;
+        main.classList.remove('is-changing');
+        void main.offsetWidth;   // restart the wipe
+        main.classList.add('is-changing');
+      });
     });
     t.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); t.click(); } });
   });
 });
+
+/* ---------- The tab icon: the ring circles the disc, as it does in the opening ----------
+   Browsers do not animate an icon file by themselves, so the icon is redrawn a few times a second while this tab
+   is the one being looked at. With reduced motion, or in a browser that cannot do this, the still icon stays. */
+if (!calm.matches) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  let link = null, timer = null;
+  const frame = () => {
+    const turn = ((performance.now() / 9000) % 1) * Math.PI * 2 + Math.PI * 0.75;   // one turn every 9 seconds, starting where the still icon has it
+    g.fillStyle = '#1E4630'; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#EAB71E'; g.beginPath(); g.arc(32, 32, 16, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#F3EBDD'; g.lineWidth = 3.5;
+    g.beginPath(); g.arc(32 + Math.cos(turn) * 8, 32 + Math.sin(turn) * 8, 16, 0, Math.PI * 2); g.stroke();
+    try { link.href = c.toDataURL('image/png'); } catch { clearInterval(timer); }
+  };
+  const start = () => {
+    if (timer || document.hidden) return;
+    if (!link) {
+      $$('link[rel="icon"]').forEach((l) => l.remove());
+      link = document.createElement('link');
+      link.rel = 'icon'; link.type = 'image/png';
+      document.head.append(link);
+    }
+    frame();
+    timer = setInterval(frame, 125);
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  addEventListener('load', start);
+}
 
 /* ---------- Looping videos play only while they are on screen. With reduced motion they wait for the visitor. ---------- */
 const loops = $$('video.loop');
