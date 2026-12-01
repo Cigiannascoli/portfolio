@@ -82,8 +82,8 @@ function agentsField(hero, letters, outlines) {
 
   let w = 0, h = 0, dpr = 1, size = 100, cell = 10, t0 = 0, mode = 'wait', running = false, visible = true, teardown = false;
   let nameBox = { x0: 0, x1: 1, y0: 0, y1: 1 };
-  const agents = letters.map(() => ({ x: 0, y: 0, a: 0, oy: 0, job: null }));
-  const hop = (g, k, t) => -Math.sin(Math.PI * clamp((t - k * 0.028) / 0.32)) * g.size * 1.15;   // one agent's part in a wave along the row
+  const agents = letters.map(() => ({ x: 0, y: 0, a: 0, oy: 0, p: 0, job: null }));   // p: 0 while working, 1 when parked
+  const hop = (g, k, t) => -Math.sin(Math.PI * clamp((t - k * 0.028) / 0.32)) * g.park * 1.6;   // one agent's part in a wave along the row
 
   // The font's outlines, as lists of points in em units (y up), one list per closed contour.
   const glyphs = {};
@@ -154,14 +154,17 @@ function agentsField(hero, letters, outlines) {
     // (measured from the layout, not from what is on screen, because the rule is still drawing itself at this point)
     const nb = rule.offsetParent.getBoundingClientRect();
     const rLeft = nb.left - b.left + rule.offsetLeft, rTop = nb.top - b.top + rule.offsetTop, rW = rule.offsetWidth, rH = rule.offsetHeight;
-    const a = Math.max(7, cell * 0.78), gap = Math.max(4, a * 0.5);
-    const perRow = Math.max(1, Math.floor((rW - a * 2) / (a + gap)));
+    // The row always spans the rule from end to end, with equal gaps, whatever the screen. The squares are as tall as
+    // the rule itself where there is room, and never so wide that they touch.
+    const count = agents.length;
+    const park = Math.max(3, Math.min(rH, rW / (count * 1.6)));
+    const pitch = (rW - park) / Math.max(count - 1, 1);
     agents.forEach((g, k) => {
-      const row = Math.floor(k / perRow), col = k % perRow;
-      g.hx = rLeft + rW - a * 1.5 - col * (a + gap);
-      g.hy = rTop + rH / 2 - row * (a + gap);
-      g.size = a;
-      if (mode === 'idle' && !g.job) { g.x = g.hx; g.y = g.hy; g.a = 1; }
+      g.hx = rLeft + rW - park / 2 - k * pitch;
+      g.hy = rTop + rH / 2;
+      g.size = Math.max(7, cell * 0.78) * 1.25;   // while working on a letter
+      g.park = park;                               // while parked on the rule
+      if (mode === 'idle' && !g.job) { g.x = g.hx; g.y = g.hy; g.a = 1; g.p = 1; }
     });
     if (mode === 'idle') for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; }
     draw(performance.now());
@@ -178,7 +181,7 @@ function agentsField(hero, letters, outlines) {
         l.n = Math.floor(N * (1 - k)); l.fuse = 0; l.ext = 0; l.spec = k; l.face = 0;
         const c0 = l.cells[0] || [l.cx, l.base];
         const e = inOut(k);
-        g.x = g.hx + (c0[0] - g.hx) * e; g.y = g.hy + (c0[1] - g.hy) * e; g.a = 1;
+        g.x = g.hx + (c0[0] - g.hx) * e; g.y = g.hy + (c0[1] - g.hy) * e; g.a = 1; g.p = 1 - e;
         continue;
       }
       l.spec = clamp((T - SPEC) / 0.4);
@@ -194,11 +197,11 @@ function agentsField(hero, letters, outlines) {
           const f = p * N, k = Math.min(Math.floor(f), N - 1), k2 = Math.min(k + 1, N - 1), u = f - k;
           g.x = l.cells[k][0] + (l.cells[k2][0] - l.cells[k][0]) * u;
           g.y = l.cells[k][1] + (l.cells[k2][1] - l.cells[k][1]) * u;
-          g.a = clamp((T - bs + 0.15) / 0.15);
+          g.a = clamp((T - bs + 0.15) / 0.15); g.p = 0;
         } else {
           const last = l.cells[N - 1];
           const e = inOut(clamp((T - (PARK + l.i * 0.03)) / 0.55));
-          g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e; g.a = 1;
+          g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e; g.a = 1; g.p = e;
         }
       }
     }
@@ -225,16 +228,16 @@ function agentsField(hero, letters, outlines) {
       if (!j) continue;
       busy = true;
       const t = now - j.start, l = j.l, N = l.cells.length;
-      if (t < j.d1) { const e = inOut(t / j.d1); g.x = j.from[0] + (l.cells[0][0] - j.from[0]) * e; g.y = j.from[1] + (l.cells[0][1] - j.from[1]) * e; }
+      if (t < j.d1) { const e = inOut(t / j.d1); g.x = j.from[0] + (l.cells[0][0] - j.from[0]) * e; g.y = j.from[1] + (l.cells[0][1] - j.from[1]) * e; g.p = 1 - e; }
       else if (t < j.d1 + j.sweep) {
         const p = (t - j.d1) / j.sweep, f = p * N, k = Math.min(Math.floor(f), N - 1), k2 = Math.min(k + 1, N - 1), u = f - k;
         g.x = l.cells[k][0] + (l.cells[k2][0] - l.cells[k][0]) * u; g.y = l.cells[k][1] + (l.cells[k2][1] - l.cells[k][1]) * u;
-        l.paint.p = p;
+        l.paint.p = p; g.p = 0;
       } else if (t < j.d1 + j.sweep + j.d3) {
         if (l.paint) { l.face = l.paint.to; l.paint = null; }
         const e = inOut((t - j.d1 - j.sweep) / j.d3), last = l.cells[N - 1];
-        g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e;
-      } else { if (l.paint) { l.face = l.paint.to; l.paint = null; } g.x = g.hx; g.y = g.hy; g.job = null; }
+        g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e; g.p = e;
+      } else { if (l.paint) { l.face = l.paint.to; l.paint = null; } g.x = g.hx; g.y = g.hy; g.p = 1; g.job = null; }
     }
     return busy;
   }
@@ -320,7 +323,7 @@ function agentsField(hero, letters, outlines) {
     }
     // the agents
     ctx.fillStyle = AGENT;
-    for (const g of agents) { if (g.a > 0) { ctx.globalAlpha = g.a; block(g.x, g.y + g.oy, g.size * (g.job || mode === 'build' ? 1.25 : 1)); } }
+    for (const g of agents) { if (g.a > 0) { ctx.globalAlpha = g.a; block(g.x, g.y + g.oy * g.p, g.size + (g.park - g.size) * g.p); } }
     ctx.globalAlpha = 1;
   }
 
@@ -330,7 +333,7 @@ function agentsField(hero, letters, outlines) {
       const T = (nowMs - t0) / 1000;
       buildFrame(T);
       busy = true;
-      if (T >= END) { mode = 'idle'; teardown = false; for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; } agents.forEach((g) => { g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; }); scheduleIdle(); }
+      if (T >= END) { mode = 'idle'; teardown = false; for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; } agents.forEach((g) => { g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; g.p = 1; }); scheduleIdle(); }
     }
     if (mode === 'idle') {
       busy = jobsFrame(nowMs / 1000) || busy;
