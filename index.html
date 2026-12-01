@@ -18,7 +18,9 @@
 <link rel="canonical" href="https://chris.giannascoli.net/">
 <meta property="og:url" content="https://chris.giannascoli.net/">
 <meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>
 (function () {
   var d = document.documentElement, gl = false;
@@ -70,7 +72,7 @@
 <!-- ================= HERO ================= -->
 <!-- One screen on the banner's green: the name, the statement and the two actions. With motion on, js/motion.js
      has small "agent" squares build the name block by block, verify it and park; a visitor can then point at a
-     letter to have an agent repaint it, or press the disc to have the name rebuilt. Nothing here is pinned. -->
+     letter to have an agent repaint it, or press the disc to have the name rebuilt (left for them to find). Nothing here is pinned. -->
 <section class="hero" id="top" aria-label="Introduction">
   <span class="hero-curtain" aria-hidden="true"></span>
   <canvas class="namefield" aria-hidden="true"></canvas>
@@ -82,11 +84,10 @@
     <span class="name-row name-row-1" aria-hidden="true"><span class="name-word">Chris</span><span class="name-rule"></span><span class="name-disc"><span class="name-ring"></span></span></span>
     <span class="name-row name-row-2" aria-hidden="true"><span class="name-word">Giannascoli</span></span>
   </h1>
-  <p class="hero-hint wrap-wide" aria-hidden="true"><span class="hint-mouse">Point at a letter to direct an agent.</span><span class="hint-touch">Tap a letter to direct an agent.</span> Press the disc to rebuild.</p>
   <div class="hero-copy wrap-wide">
     <p class="statement-text">I build software by directing AI agents, and I help teams adopt AI in their daily work.</p>
     <div class="statement-side">
-      <p>I hold a BA in Communication and have a background in graphic design. I do not write the code by hand. I write the specifications, coordinate the agent sessions, define the quality gates and remain accountable for the result.</p>
+      <p>I do not write the code by hand. I write the specifications, run the agent sessions, set the quality gates and answer for the result. I hold a BA in Communication and have a graphic design background.</p>
       <div class="actions">
         <a class="btn" href="#work">View selected work</a>
         <button class="btn-quiet" type="button" data-action="copy-summary" data-done="Summary copied">Copy a summary</button>
@@ -105,7 +106,7 @@
     <div class="section-head reveal">
       <span class="rider rider-agents" aria-hidden="true"></span>
       <h2 class="display" id="approach-h">Approach</h2>
-      <p class="section-intro">Every project follows the same four stages, whether it is a 283,000-line game engine or a tool built in a day.</p>
+      <p class="section-intro">Every project runs through the same four stages, from a 283,000-line game engine to a tool built in a day.</p>
     </div>
 
     <figure class="flow reveal" aria-label="Diagram: one specification divides into three parallel agent sessions, passes a verification gate where failures are sent back, then merges into one reviewed result.">
@@ -142,22 +143,22 @@
         <li>
           <span class="step-bar" aria-hidden="true"></span>
           <h3><button class="step-btn" type="button" aria-label="Specify: replay this part of the diagram">Specify</button></h3>
-          <p>Each project begins with a written specification covering scope, exclusions and acceptance criteria. Building does not start until the specification has been reviewed and approved.</p>
+          <p>Each project starts with a written specification: scope, exclusions and acceptance criteria. Nothing is built until it is approved.</p>
         </li>
         <li>
           <span class="step-bar" aria-hidden="true"></span>
           <h3><button class="step-btn" type="button" aria-label="Divide: replay this part of the diagram">Divide</button></h3>
-          <p>The build is divided into independent workstreams. Each agent session works in its own copy of the codebase and owns a defined set of files, so work proceeds in parallel without conflicts.</p>
+          <p>The build is split into independent workstreams. Each agent session has its own copy of the code and its own files, so they work in parallel without conflicts.</p>
         </li>
         <li>
           <span class="step-bar" aria-hidden="true"></span>
           <h3><button class="step-btn" type="button" aria-label="Verify: replay this part of the diagram">Verify</button></h3>
-          <p>Nothing merges without passing its gates: automated tests, static checks and, where needed, purpose-built checks such as a scan that fails the build if a credential could leak.</p>
+          <p>Nothing merges until it passes its gates: automated tests, static checks and, where needed, custom checks such as a scan that fails the build if a credential could leak.</p>
         </li>
         <li>
           <span class="step-bar" aria-hidden="true"></span>
           <h3><button class="step-btn" type="button" aria-label="Review: replay this part of the diagram">Review</button></h3>
-          <p>I test each build myself, review it against the specification and decide what ships. Independent review sessions audit the work, and an AI reviewer is trusted only after it has been measured against my own judgments.</p>
+          <p>I test each build myself and decide what ships. Separate review sessions audit the work, and an AI reviewer is trusted only once it has been measured against my own judgments.</p>
         </li>
       </ol>
     </div>
@@ -183,7 +184,7 @@
     <div class="section-head reveal">
       <span class="rider rider-disc" aria-hidden="true"></span>
       <h2 class="display" id="work-h">Selected work</h2>
-      <p class="section-intro">6 projects, each taken from a written brief to a working product. All figures are drawn from the project files.</p>
+      <p class="section-intro">6 projects, each taken from a written brief to a working product. Figures come from the project files.</p>
     </div>
   </div>
   <div class="wrap-wide">
@@ -270,33 +271,33 @@
     <div class="section-head reveal">
       <span class="rider rider-dots" aria-hidden="true"></span>
       <h2 class="display" id="experience-h">Experience</h2>
-      <div class="section-intro"><p class="employer">Vendidit, business development team</p><p>May 2026 to present. I am responsible for sales operations, enablement and AI adoption for the team. Customer names are omitted.</p></div>
+      <div class="section-intro"><p class="employer">Vendidit, business development team</p><p>May 2026 to present. I handle sales operations, enablement and AI adoption for the team. Customer names are left out.</p></div>
     </div>
     <div class="areas stagger reveal">
       <article class="area">
         <h3>AI adoption</h3>
-        <p>Led the company-wide rollout of Claude: configured the workspace, connected it to the company's document libraries in SharePoint and Notion, and wrote the guidance staff use to work with it.</p>
+        <p>Led the company-wide rollout of Claude: set up the workspace, connected it to the document libraries in SharePoint and Notion, and wrote the staff guidance.</p>
       </article>
       <article class="area">
         <h3>Automation</h3>
-        <p>Built AI automations that remove manual work from the sales process, including logging meeting notes to the CRM and transferring new leads from the prospecting database.</p>
+        <p>Built AI automations that take manual work out of the sales process, such as logging meeting notes to the CRM and moving new leads over from the prospecting database.</p>
       </article>
       <article class="area">
         <h3>Systems and training</h3>
-        <p>Administer HubSpot and ZoomInfo, including permissions, pipelines, workflows, lead routing and reporting. Train each incoming class of sales hires on the tools and the sales process.</p>
+        <p>Administer HubSpot and ZoomInfo: permissions, pipelines, workflows, lead routing and reporting. Train each new class of sales hires on the tools and the process.</p>
       </article>
       <article class="area">
         <h3>Sales materials and brand</h3>
-        <p>Write and design product one-pagers, competitor comparisons and customer presentations, and am building the <a href="work/upstream-website.html">product website and its interactive tour</a>. Built a brand design system so that any team member can produce consistent documents.</p>
+        <p>Write and design one-pagers, competitor comparisons and customer presentations, and am building the <a href="work/upstream-website.html">product website and its interactive tour</a>. Built a brand design system so anyone on the team can produce consistent documents.</p>
       </article>
     </div>
 
     <h3 class="sub-head reveal">Sales presentations</h3>
-    <p class="sub-note">Two decks I made for Vendidit. Customer details have been removed and the wording replaced with placeholder text, so they show the design only.</p>
+    <p class="sub-note">Two decks I made for Vendidit, shown for their design. Customer details are removed and the wording is placeholder text.</p>
     <div class="deck reveal" data-deck>
       <div class="deck-head stagger">
         <h4>Product demonstration deck</h4>
-        <p>9 slides that take a business user through a mobile inventory product: what is captured on site, where it appears in the office and what is reported afterwards.</p>
+        <p>9 slides that walk a business user through a mobile inventory product, from capture on site to the office view and reporting.</p>
       </div>
       <div class="deck-view">
         <figure class="deck-main piece">
@@ -315,7 +316,7 @@
     <div class="deck reveal" data-deck>
       <div class="deck-head stagger">
         <h4>Solution proposal deck</h4>
-        <p>14 slides proposing a new sorting process for a warehouse: the current process, three ways to change it, and how the product would be set up.</p>
+        <p>14 slides proposing a new sorting process for a warehouse: the current process, 3 ways to change it and the product setup.</p>
       </div>
       <div class="deck-view">
         <figure class="deck-main piece">
@@ -350,14 +351,14 @@
     <div class="section-head reveal">
       <span class="rider rider-tri" aria-hidden="true"></span>
       <h2 class="display" id="design-h">Design</h2>
-      <p class="section-intro">Graphic design came before my software work and still informs it. A selection of identity, print and 3D work follows.</p>
+      <p class="section-intro">Graphic design came before the software work and still shapes it.</p>
     </div>
 
     <figure class="piece piece-wide reveal">
       <button class="zoom" type="button" data-zoom="assets/img/design-linkedin-banner.webp" aria-label="Enlarge: LinkedIn banner">
         <img src="assets/img/design-linkedin-banner.webp" width="1400" height="350" alt="LinkedIn banner: cream ground, green rectangle, teal double rule, dot grid, pink triangle, and the name in mustard letters with a coral extrusion." loading="lazy" decoding="async">
       </button>
-      <figcaption>LinkedIn banner. The opening of this site is built from it.</figcaption>
+      <figcaption>LinkedIn banner. This site's design comes from it.</figcaption>
     </figure>
 
     <h3 class="sub-head reveal">Identity</h3>
@@ -401,7 +402,7 @@
     </div>
 
     <h3 class="sub-head reveal">3D models</h3>
-    <p class="sub-note">Low-polygon models built in Blender and textured in Substance Painter. <span class="models-hint">Point at a model, or tap it, to load it in 3D. Then drag to turn it.</span></p>
+    <p class="sub-note">Low-polygon models, built in Blender and textured in Substance Painter. <span class="models-hint">Point at one or tap it to load it in 3D, then drag to turn it.</span></p>
     <div class="gallery gallery-models">
       <figure class="piece model reveal" data-model="assets/models3d/skateboards-lineup.glb" data-view="0.5,0.12">
         <div class="model-stage"><img src="assets/img/models/skateboards-lineup.webp" width="1600" height="1600" alt="Two skateboards standing on their tails, graphics facing out: a white deck with a red dot logo and a blue deck with a star and bird mark." loading="lazy" decoding="async"></div>
@@ -438,8 +439,8 @@
     <h2 class="display" id="about-h">About</h2>
     <div class="about-text stagger">
       <p class="lead-sm">A specification is a piece of writing, and its reader will do exactly what it says.</p>
-      <p>I studied communication at Southern New Hampshire University and began my career in roles centred on clear information: producing a monthly newsletter for more than 1,500 students and families, running front-office systems and training staff.</p>
-      <p>Since 2023 I have also worked as an AI training contractor, evaluating model output and writing rubrics for tone, accuracy and safety. That work taught me where models go wrong and how to brief them precisely, and it shapes how I direct agents today.</p>
+      <p>I studied communication at Southern New Hampshire University, and my early roles were about clear information: a monthly newsletter for more than 1,500 students and families, front-office systems and staff training.</p>
+      <p>Since 2023 I have also been an AI training contractor, evaluating model output and writing rubrics for tone, accuracy and safety. It taught me where models go wrong and how to brief them precisely.</p>
       <div class="actions">
         <a class="btn" href="resume/Chris-Giannascoli-Resume.pdf" download>Download r&eacute;sum&eacute; (PDF)</a>
         <a class="btn-quiet" href="resume/Chris-Giannascoli-Resume-Plain.pdf" download>Plain PDF</a>
@@ -454,7 +455,7 @@
   <span class="contact-disc" aria-hidden="true"></span>
   <div class="wrap contact reveal">
     <h2 class="display mega contact-h" id="contact-h">Get in touch</h2>
-    <p class="contact-sub">I am located in Austin, Texas. Email is the most reliable way to reach me.</p>
+    <p class="contact-sub">I am located in Austin, Texas. Email is the best way to reach me.</p>
     <div class="actions">
       <button class="btn" type="button" data-action="copy-email" data-done="Email copied">Copy email address</button>
       <a class="btn-quiet" href="mailto:chris@giannascoli.net">chris@giannascoli.net</a>
@@ -483,7 +484,6 @@
       <li><a href="work/gathering.html">Gathering</a></li>
       <li><a href="work/mallow.html">Mallow</a></li>
     </ul>
-    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
   </div>
 </footer>
 

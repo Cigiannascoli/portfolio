@@ -57,8 +57,7 @@ async function opening() {
     .from('.shape', { autoAlpha: 0, y: 40, duration: 1.1, stagger: 0.1 }, 0.4)
     .from('.hero-copy > *', { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.12 }, 0.9)
     .from(disc, { scale: 0, duration: 0.9, ease: 'back.out(1.9)' }, 3.15)
-    .from(ring, { scale: 0.4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, 3.3)
-    .from('.hero-hint', { autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 4.1);
+    .from(ring, { scale: 0.4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, 3.3);
 
   gsap.to(ring, { rotation: 360, duration: 28, ease: 'none', repeat: -1 });
   disc.style.cursor = 'pointer';
@@ -371,7 +370,12 @@ function agentsField(hero, letters, outlines) {
   let over = null;
   hero.addEventListener('pointermove', (e) => { const l = letterAt(e); if (l && l !== over) { lastTouch = performance.now(); repaint(l); } over = l || null; });
   hero.addEventListener('pointerdown', (e) => { const l = letterAt(e); if (l) { lastTouch = performance.now(); repaint(l); } });
-  new ResizeObserver(measure).observe(hero);
+  // Measure again whenever the layout around the name moves: the screen resizing, the text below it reflowing,
+  // or the fonts arriving. Otherwise the drawing would sit a few pixels off the rule and disc it belongs to.
+  const watch = new ResizeObserver(measure);
+  [hero, $('.name', hero), $('.hero-copy', hero)].forEach((el) => el && watch.observe(el));
+  document.fonts?.ready.then(measure);
+  addEventListener('load', measure);
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && (mode === 'build' || agents.some((g) => g.job))) wake(); }).observe(hero);
   measure();
 
