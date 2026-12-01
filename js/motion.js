@@ -1,0 +1,536 @@
+// The moving parts that need a script: smooth scrolling, the opening (agents build the name, and can then be
+// directed), the approach diagram, the disc that fills the contact band, and what is under the end of the page.
+// Nothing here pins the page or holds text back: the site reads and scrolls normally with or without this file.
+// site.js loads it only when the visitor has not asked for reduced motion and the motion library has arrived.
+const gsap = window.gsap;
+const ScrollTrigger = window.ScrollTrigger;
+const root = document.documentElement;
+const ROOT = document.body.dataset.root || '';
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+export function initMotion({ isHome }) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  /* ---------- Smooth scrolling for mouse and trackpad. Touch keeps its native feel. ---------- */
+  if (window.Lenis && finePointer) {
+    const lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    root.classList.add('lenis-on');
+    window.__lenis = lenis;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const target = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      lenis.scrollTo(target, { duration: 1.2 });
+    });
+  }
+
+  if (isHome) {
+    opening();
+    approach();
+    contact();
+    encore();
+  }
+  root.classList.add('motion-ready');
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+/* ---------- The opening: the agents build the name ----------
+   The name is drawn on a canvas. First a thin outline of it appears: the specification. Then one small square per
+   letter (the agents, as in the approach diagram) lays that letter down block by block, all of them at once. A
+   teal gate sweeps across to verify: as it passes, a letter's blocks fuse into solid lettering and its coral side
+   pushes out, as on the banner. The agents then park in a row on the rule.
+   After that the visitor directs them. Pointing at a letter sends an agent to repaint it in another of the
+   banner's colours; pressing the disc has the whole name taken down and built again.
+   The real heading stays in the page underneath for layout and for screen readers; its letters are made
+   transparent while the canvas is drawing them. */
+async function opening() {
+  const hero = $('.hero');
+  if (!hero) return;
+  const letters = $$('.name-word', hero).flatMap((word) => {
+    const text = word.textContent.trim();
+    word.textContent = '';
+    return [...text].map((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; word.append(s); return { el: s, ch: c.toUpperCase() }; });
+  });
+  const disc = $('.name-disc', hero);
+  const ring = $('.name-ring', hero);
+  gsap.set('.hero-curtain', { clipPath: 'polygon(0 0, 100% 0, 145% 100%, 0 100%)' });
+
+  let outlines = null;
+  try { outlines = await (await fetch(ROOT + 'assets/fonts/name-outlines.json')).json(); } catch { outlines = null; }
+  const field = agentsField(hero, letters, outlines);
+
+  gsap.timeline({ delay: 0.05, defaults: { ease: 'expo.out' } })
+    .add(() => field.start(), 0)
+    .to('.hero-curtain', { clipPath: 'polygon(100% 0, 100% 0, 145% 100%, 145% 100%)', duration: 0.9, ease: 'expo.inOut' }, 0)
+    .set('.hero-curtain', { display: 'none' }, 0.9)
+    .from('.name-rule', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.45)
+    .from('.shape', { autoAlpha: 0, y: 40, duration: 1.1, stagger: 0.1 }, 0.4)
+    .from('.hero-copy > *', { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.12 }, 0.9)
+    .from(disc, { scale: 0, duration: 0.9, ease: 'back.out(1.9)' }, 3.15)
+    .from(ring, { scale: 0.4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, 3.3)
+    .from('.hero-hint', { autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 4.1);
+
+  gsap.to(ring, { rotation: 360, duration: 28, ease: 'none', repeat: -1 });
+  disc.style.cursor = 'pointer';
+  disc.addEventListener('click', () => {
+    if (field.rebuild()) gsap.fromTo(disc, { scale: 0.86 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' });
+  });
+}
+
+function agentsField(hero, letters, outlines) {
+  const canvas = $('.namefield', hero);
+  const ctx = canvas.getContext('2d');
+  const rule = $('.name-rule', hero);
+  const FACES = ['#F3EBDD', '#EAB71E', '#8DCAC2', '#FED8CD'];   // cream, then the banner's mustard, teal and pink
+  const SIDE = '#FC7D50', AGENT = '#FC7D50', GATE = '#8DCAC2';
+  // The build, in seconds from its start.
+  const SPEC = 0.3, BUILD = 0.75, STAGGER = 0.022, LAY = 1.65, GATE0 = 2.8, GATE_DUR = 0.6, PARK = 3.5, WAVE = 4.6, END = 5.3, TEAR = 0.4;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const inOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const backOut = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const spring = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -9 * t) * Math.sin((t * 10 - 0.75) * 2.094) + 1);
+
+  let w = 0, h = 0, dpr = 1, size = 100, cell = 10, t0 = 0, mode = 'wait', running = false, visible = true, teardown = false;
+  let nameBox = { x0: 0, x1: 1, y0: 0, y1: 1 };
+  const agents = letters.map(() => ({ x: 0, y: 0, a: 0, oy: 0, job: null }));
+  const hop = (g, k, t) => -Math.sin(Math.PI * clamp((t - k * 0.028) / 0.32)) * g.size * 1.15;   // one agent's part in a wave along the row
+
+  // The font's outlines, as lists of points in em units (y up), one list per closed contour.
+  const glyphs = {};
+  if (outlines) {
+    for (const [ch, g] of Object.entries(outlines.glyphs)) {
+      const t = g.o.split(' '), res = outlines.resolution, contours = [];
+      let cur = null, x = 0, y = 0;
+      for (let i = 0; i < t.length;) {
+        const cmd = t[i++];
+        if (cmd === 'm') { cur = []; contours.push(cur); x = +t[i++] / res; y = +t[i++] / res; cur.push([x, y]); }
+        else if (cmd === 'l') { x = +t[i++] / res; y = +t[i++] / res; cur.push([x, y]); }
+        else if (cmd === 'b') {
+          const ex = +t[i++] / res, ey = +t[i++] / res, ax = +t[i++] / res, ay = +t[i++] / res, bx = +t[i++] / res, by = +t[i++] / res;
+          for (let k = 1; k <= 10; k++) { const u = k / 10, v = 1 - u; cur.push([v * v * v * x + 3 * v * v * u * ax + 3 * v * u * u * bx + u * u * u * ex, v * v * v * y + 3 * v * v * u * ay + 3 * v * u * u * by + u * u * u * ey]); }
+          x = ex; y = ey;
+        } else if (cmd === 'q') {
+          const ex = +t[i++] / res, ey = +t[i++] / res, ax = +t[i++] / res, ay = +t[i++] / res;
+          for (let k = 1; k <= 8; k++) { const u = k / 8, v = 1 - u; cur.push([v * v * x + 2 * v * u * ax + u * u * ex, v * v * y + 2 * v * u * ay + u * u * ey]); }
+          x = ex; y = ey;
+        }
+      }
+      glyphs[ch] = contours;
+    }
+  }
+  const ready = !!outlines;
+  if (!ready) root.classList.add('no-namefield');   // the outlines did not arrive: the heading's own letters show instead
+  letters.forEach((l, i) => Object.assign(l, { i, face: 0, n: 0, fuse: 0, ext: 0, spec: 0, paint: null, defect: -1 }));
+
+  function measure() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const b = hero.getBoundingClientRect();
+    w = b.width; h = b.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    size = parseFloat(getComputedStyle(letters[0].el).fontSize);
+    cell = size / 13;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    nameBox = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (const l of letters) {
+      const r = l.el.getBoundingClientRect();
+      l.x = r.left - b.left;
+      l.base = r.top - b.top + size * 0.919;   // the baseline inside a line box of height 1em, from the font's own metrics
+      l.w = r.width;
+      l.top = l.base - size * 0.8;
+      l.cx = l.x + r.width / 2;
+      l.pts = (glyphs[l.ch] || []).map((c) => c.map(([gx, gy]) => [l.x + gx * size, l.base - gy * size]));
+      l.path = new Path2D();
+      for (const c of l.pts) { c.forEach((p, k) => (k ? l.path.lineTo(p[0], p[1]) : l.path.moveTo(p[0], p[1]))); l.path.closePath(); }
+      // the letter as blocks: every grid square that touches the letter, in the order they are laid (bottom row first, back and forth).
+      // They are drawn trimmed to the outline, so a letter's edges are clean from the first block to the last.
+      l.cells = [];
+      const cols = Math.ceil(r.width / cell) + 1, rows = Math.ceil((size * 0.82) / cell) + 1;
+      for (let row = -1; row < rows; row++) {   // from one row below the baseline: round letters (C, G, O, S) dip a little under it
+        const line = [];
+        for (let col = -1; col < cols; col++) {
+          const x = l.x + (col + 0.5) * cell, y = l.base - (row + 0.5) * cell;
+          let touches = false;
+          for (let sy = -1; sy <= 1 && !touches; sy++) for (let sx = -1; sx <= 1 && !touches; sx++) touches = ctx.isPointInPath(l.path, x + sx * cell * 0.46, y + sy * cell * 0.46, 'evenodd');
+          if (touches) line.push([x, y]);
+        }
+        if (row % 2) line.reverse();
+        l.cells.push(...line);
+      }
+      if (l.defect === -1) l.defect = [2, 7, 12].includes(l.i) ? Math.floor(l.cells.length * 0.6) : -2;   // three blocks are laid wrong on purpose, for the gate to catch
+      nameBox.x0 = Math.min(nameBox.x0, l.x); nameBox.x1 = Math.max(nameBox.x1, l.x + r.width);
+      nameBox.y0 = Math.min(nameBox.y0, l.top); nameBox.y1 = Math.max(nameBox.y1, l.base);
+    }
+    // where the agents park: in a row on the rule, nearest the disc first
+    // (measured from the layout, not from what is on screen, because the rule is still drawing itself at this point)
+    const nb = rule.offsetParent.getBoundingClientRect();
+    const rLeft = nb.left - b.left + rule.offsetLeft, rTop = nb.top - b.top + rule.offsetTop, rW = rule.offsetWidth, rH = rule.offsetHeight;
+    const a = Math.max(7, cell * 0.78), gap = Math.max(4, a * 0.5);
+    const perRow = Math.max(1, Math.floor((rW - a * 2) / (a + gap)));
+    agents.forEach((g, k) => {
+      const row = Math.floor(k / perRow), col = k % perRow;
+      g.hx = rLeft + rW - a * 1.5 - col * (a + gap);
+      g.hy = rTop + rH / 2 - row * (a + gap);
+      g.size = a;
+      if (mode === 'idle' && !g.job) { g.x = g.hx; g.y = g.hy; g.a = 1; }
+    });
+    if (mode === 'idle') for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; }
+    draw(performance.now());
+  }
+
+  // ---- the build, as a function of time
+  function buildFrame(T) {
+    for (const l of letters) {
+      const N = l.cells.length, g = agents[l.i];
+      const bs = BUILD + l.i * STAGGER;
+      const tg = GATE0 + GATE_DUR * ((l.cx - nameBox.x0) / Math.max(nameBox.x1 - nameBox.x0, 1));
+      if (teardown && T < BUILD) {   // being taken down before a rebuild
+        const k = clamp((T - (BUILD - TEAR)) / TEAR);
+        l.n = Math.floor(N * (1 - k)); l.fuse = 0; l.ext = 0; l.spec = k; l.face = 0;
+        const c0 = l.cells[0] || [l.cx, l.base];
+        const e = inOut(k);
+        g.x = g.hx + (c0[0] - g.hx) * e; g.y = g.hy + (c0[1] - g.hy) * e; g.a = 1;
+        continue;
+      }
+      l.spec = clamp((T - SPEC) / 0.4);
+      const p = clamp((T - bs) / LAY);
+      l.n = Math.floor(p * N);
+      l.laid = bs;
+      l.fuse = clamp((T - tg) / 0.3);
+      l.ext = spring(clamp((T - tg) / 1.0));
+      l.gate = tg;
+      // its agent: laying, then waiting, then going to park
+      if (N) {
+        if (p < 1) {
+          const f = p * N, k = Math.min(Math.floor(f), N - 1), k2 = Math.min(k + 1, N - 1), u = f - k;
+          g.x = l.cells[k][0] + (l.cells[k2][0] - l.cells[k][0]) * u;
+          g.y = l.cells[k][1] + (l.cells[k2][1] - l.cells[k][1]) * u;
+          g.a = clamp((T - bs + 0.15) / 0.15);
+        } else {
+          const last = l.cells[N - 1];
+          const e = inOut(clamp((T - (PARK + l.i * 0.03)) / 0.55));
+          g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e; g.a = 1;
+        }
+      }
+    }
+    agents.forEach((g, k) => { g.oy = teardown && T < BUILD ? 0 : hop(g, k, T - WAVE); });   // parked: a wave runs along the row to finish
+  }
+
+  // ---- directing an agent: it leaves its place, repaints the letter block by block and goes back
+  function repaint(l, to, polish = false) {
+    if (mode !== 'idle' || l.paint) return;
+    const free = agents.filter((g) => !g.job);
+    if (!free.length || !l.cells.length) return;
+    const first = l.cells[0], last = l.cells[l.cells.length - 1];
+    free.sort((p, q) => Math.hypot(p.x - first[0], p.y - first[1]) - Math.hypot(q.x - first[0], q.y - first[1]));
+    const g = free[0], speed = size * 9, now = performance.now() / 1000;
+    const d1 = Math.max(Math.hypot(g.x - first[0], g.y - first[1]) / speed, 0.12), d3 = Math.max(Math.hypot(g.hx - last[0], g.hy - last[1]) / speed, 0.12);
+    g.job = { l, from: [g.x, g.y], start: now, d1, sweep: 0.62, d3 };
+    l.paint = { to: to ?? (l.face + 1) % FACES.length, p: 0, polish };
+    wake();
+  }
+  function jobsFrame(now) {
+    let busy = false;
+    for (const g of agents) {
+      const j = g.job;
+      if (!j) continue;
+      busy = true;
+      const t = now - j.start, l = j.l, N = l.cells.length;
+      if (t < j.d1) { const e = inOut(t / j.d1); g.x = j.from[0] + (l.cells[0][0] - j.from[0]) * e; g.y = j.from[1] + (l.cells[0][1] - j.from[1]) * e; }
+      else if (t < j.d1 + j.sweep) {
+        const p = (t - j.d1) / j.sweep, f = p * N, k = Math.min(Math.floor(f), N - 1), k2 = Math.min(k + 1, N - 1), u = f - k;
+        g.x = l.cells[k][0] + (l.cells[k2][0] - l.cells[k][0]) * u; g.y = l.cells[k][1] + (l.cells[k2][1] - l.cells[k][1]) * u;
+        l.paint.p = p;
+      } else if (t < j.d1 + j.sweep + j.d3) {
+        if (l.paint) { l.face = l.paint.to; l.paint = null; }
+        const e = inOut((t - j.d1 - j.sweep) / j.d3), last = l.cells[N - 1];
+        g.x = last[0] + (g.hx - last[0]) * e; g.y = last[1] + (g.hy - last[1]) * e;
+      } else { if (l.paint) { l.face = l.paint.to; l.paint = null; } g.x = g.hx; g.y = g.hy; g.job = null; }
+    }
+    return busy;
+  }
+
+  // ---- drawing
+  function block(x, y, s) { ctx.fillRect(x - s / 2, y - s / 2, s, s); }
+  function draw(nowMs) {
+    if (!ready) return;
+    const T = (nowMs - t0) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const ex = size * 0.062, ey = size * 0.06;   // the coral side, down and to the right as on the banner
+    // coral sides, which push out from behind a letter once the gate has passed it
+    for (const l of letters) {
+      if (l.fuse <= 0) continue;
+      ctx.globalAlpha = l.fuse;
+      ctx.fillStyle = SIDE;
+      ctx.beginPath();
+      const vx = ex * l.ext, vy = ey * l.ext;
+      for (const c of l.pts) {
+        for (let i = 0, n = c.length; i < n; i++) {
+          const a = c[i], b = c[(i + 1) % n];
+          if ((b[0] - a[0]) * vy - (b[1] - a[1]) * vx > 0) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(b[0] + vx, b[1] + vy); ctx.lineTo(a[0] + vx, a[1] + vy); }
+          else { ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + vx, a[1] + vy); ctx.lineTo(b[0] + vx, b[1] + vy); ctx.lineTo(b[0], b[1]); }
+          ctx.closePath();
+        }
+      }
+      ctx.fill('nonzero');
+      ctx.save(); ctx.translate(vx, vy); ctx.fill(l.path, 'evenodd'); ctx.restore();
+    }
+    for (const l of letters) {
+      // the specification: a thin outline
+      if (l.spec > 0 && l.fuse < 1) {
+        ctx.globalAlpha = 0.5 * l.spec * (1 - l.fuse);
+        ctx.strokeStyle = FACES[0]; ctx.lineWidth = 1.25; ctx.setLineDash([5, 5]);
+        ctx.stroke(l.path);
+        ctx.setLineDash([]);
+      }
+      // blocks laid so far, trimmed to the letter's outline. As the gate passes, they grow until the gaps between them close.
+      if (l.n > 0 && l.fuse < 1) {
+        const N = l.cells.length, grow = 0.9 + 0.22 * l.fuse;
+        let wrong = null;
+        ctx.save(); ctx.clip(l.path, 'evenodd');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = FACES[0];
+        for (let k = 0; k < l.n; k++) {
+          if (k === l.defect && T < l.gate - 0.1) { wrong = l.cells[k]; continue; }
+          const age = mode === 'build' && !teardown ? clamp((T - (l.laid + (k / N) * LAY)) / 0.14) : 1;
+          block(l.cells[k][0], l.cells[k][1], cell * grow * backOut(age));
+        }
+        ctx.restore();
+        if (wrong) { ctx.fillStyle = SIDE; block(wrong[0] + cell * 0.5, wrong[1] - cell * 0.6, cell * 0.9); }   // laid out of place, for the gate to catch
+      }
+    }
+    // solid faces
+    for (const l of letters) {
+      if (l.fuse <= 0) continue;
+      ctx.globalAlpha = l.fuse;
+      ctx.fillStyle = FACES[l.face];
+      ctx.fill(l.path, 'evenodd');
+      if (l.paint) {   // being repainted: the new colour arrives block by block, kept inside the letter's outline
+        ctx.save(); ctx.clip(l.path, 'evenodd');
+        const upto = Math.floor(l.paint.p * l.cells.length);
+        if (l.paint.polish) {   // being checked over: a short mustard trail follows the agent and fades
+          ctx.fillStyle = FACES[1];
+          for (let k = Math.max(0, upto - 18); k < upto; k++) { ctx.globalAlpha = l.fuse * (1 - (upto - k) / 18) * 0.85; block(l.cells[k][0], l.cells[k][1], cell * 1.08); }
+          ctx.globalAlpha = l.fuse;
+        } else {
+          ctx.fillStyle = FACES[l.paint.to];
+          for (let k = 0; k < upto; k++) block(l.cells[k][0], l.cells[k][1], cell * 1.08);
+        }
+        ctx.restore();
+      }
+    }
+    // the gate
+    if (mode === 'build' && T > GATE0 - 0.15 && T < GATE0 + GATE_DUR + 0.25) {
+      const x = nameBox.x0 - 14 + (nameBox.x1 - nameBox.x0 + 28) * clamp((T - GATE0) / GATE_DUR);
+      ctx.globalAlpha = Math.min(clamp((T - GATE0 + 0.15) / 0.15), clamp((GATE0 + GATE_DUR + 0.25 - T) / 0.25));
+      ctx.fillStyle = GATE;
+      const gw = Math.max(3, size * 0.022);
+      ctx.fillRect(x - gw * 1.6, nameBox.y0 - size * 0.12, gw, nameBox.y1 - nameBox.y0 + size * 0.3);
+      ctx.fillRect(x + gw * 0.6, nameBox.y0 - size * 0.12, gw, nameBox.y1 - nameBox.y0 + size * 0.3);
+    }
+    // the agents
+    ctx.fillStyle = AGENT;
+    for (const g of agents) { if (g.a > 0) { ctx.globalAlpha = g.a; block(g.x, g.y + g.oy, g.size * (g.job || mode === 'build' ? 1.25 : 1)); } }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(nowMs) {
+    let busy = false;
+    if (mode === 'build') {
+      const T = (nowMs - t0) / 1000;
+      buildFrame(T);
+      busy = true;
+      if (T >= END) { mode = 'idle'; teardown = false; for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; } agents.forEach((g) => { g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; }); scheduleIdle(); }
+    }
+    if (mode === 'idle') {
+      busy = jobsFrame(nowMs / 1000) || busy;
+      if (waveAt) {
+        const t = (nowMs - waveAt) / 1000;
+        agents.forEach((g, k) => { g.oy = g.job ? 0 : hop(g, k, t); });
+        if (t < agents.length * 0.028 + 0.34) busy = true; else { waveAt = 0; agents.forEach((g) => { g.oy = 0; }); }
+      }
+    }
+    draw(nowMs);
+    if (busy && visible) requestAnimationFrame(loop); else running = false;
+  }
+  const wake = () => { if (!running && ready) { running = true; requestAnimationFrame(loop); } };
+
+  // While nobody is directing them, the agents keep the name in order: every few seconds one goes over a letter,
+  // a wave runs along the row, or a letter a visitor repainted a while ago is put back to cream.
+  let idleTimer = null, lastTouch = 0, turn = 0, waveAt = 0;
+  function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(idleTick, 2400 + Math.random() * 2200); }
+  function idleTick() {
+    const quiet = performance.now() - lastTouch;
+    if (mode === 'idle' && visible && !document.hidden && !agents.some((g) => g.job) && quiet > 2500) {
+      const changed = letters.filter((l) => l.face !== 0 && !l.paint);
+      if (changed.length && quiet > 8000) repaint(changed[0], 0);
+      else if (turn++ % 3 === 2) { waveAt = performance.now(); wake(); }
+      else { const l = letters[Math.floor(Math.random() * letters.length)]; repaint(l, l.face, true); }
+    }
+    if (mode === 'idle') scheduleIdle();
+  }
+
+  const letterAt = (e) => {
+    const b = hero.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    return letters.find((l) => x >= l.x - 2 && x <= l.x + l.w + 2 && y >= l.top && y <= l.base + 4);
+  };
+  let over = null;
+  hero.addEventListener('pointermove', (e) => { const l = letterAt(e); if (l && l !== over) { lastTouch = performance.now(); repaint(l); } over = l || null; });
+  hero.addEventListener('pointerdown', (e) => { const l = letterAt(e); if (l) { lastTouch = performance.now(); repaint(l); } });
+  new ResizeObserver(measure).observe(hero);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && (mode === 'build' || agents.some((g) => g.job))) wake(); }).observe(hero);
+  measure();
+
+  return {
+    start() { t0 = performance.now(); mode = 'build'; teardown = false; wake(); },
+    rebuild() {
+      if (mode !== 'idle' || agents.some((g) => g.job)) return false;
+      teardown = true; mode = 'build'; waveAt = 0; clearTimeout(idleTimer);
+      t0 = performance.now() - (BUILD - TEAR) * 1000;
+      wake();
+      return true;
+    },
+  };
+}
+
+/* ---------- Approach: the diagram plays once when it arrives. Each stage's heading replays its part. ---------- */
+function approach() {
+  const sec = $('.approach');
+  if (!sec) return;
+  const flow = $('.flow', sec);
+  const bars = $$('.step-bar', sec);
+  const buttons = $$('.step-btn', sec);
+  flow.classList.remove('reveal');
+  const q = (s) => $$(s, flow);
+  const agents = q('.f-agent');
+  const lanes = q('.f-lane');
+  const outs = q('.f-out');
+  const labels = q('.f-label');
+  const HALF = 11;
+
+  // An agent is placed by a number: 0 to 1 runs along its lane to the gate, 1 to 2 crosses the gate and runs out to the result.
+  const place = (i, pos) => {
+    let pt;
+    if (pos <= 1) { const p = lanes[i]; pt = p.getPointAtLength(p.getTotalLength() * Math.max(pos, 0)); }
+    else { const p = outs[i]; const a = lanes[i].getPointAtLength(lanes[i].getTotalLength()); const k = pos - 1; pt = k < 0.12 ? { x: a.x + (640 - a.x) * (k / 0.12), y: a.y } : p.getPointAtLength(p.getTotalLength() * ((k - 0.12) / 0.88)); }
+    agents[i].setAttribute('x', pt.x - HALF);
+    agents[i].setAttribute('y', pt.y - HALF);
+  };
+  const state = agents.map(() => ({ pos: 0 }));
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+  const run = (i, to, at, dur, ease = 'sine.inOut') => tl.to(state[i], { pos: to, duration: dur, ease, onUpdate: () => place(i, state[i].pos) }, at);
+  const stage = (i, at, length) => tl.addLabel('s' + i, at).fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: length, ease: 'none' }, at);
+  const say = (i, at) => tl.to(labels[i], { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, at);
+
+  gsap.set(q('.f-spec'), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' });
+  gsap.set(q('.f-specline, .f-lane, .f-gate, .f-fail, .f-out'), { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(agents, { opacity: 0, scale: 0, transformOrigin: '50% 50%' });
+  gsap.set(q('.f-failhead'), { opacity: 0 });
+  gsap.set(q('.f-disc, .f-ring'), { scale: 0, transformOrigin: '50% 50%' });
+  gsap.set(labels, { opacity: 0, y: 6 });
+  agents.forEach((_, i) => place(i, 0));
+
+  // 1. Specify: the specification is written.
+  stage(0, 0, 1.6);
+  tl.to(q('.f-spec'), { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0)
+    .to(q('.f-specline'), { strokeDashoffset: 0, duration: 0.45, stagger: 0.2 }, 0.4);
+  say(0, 0.5);
+  // 2. Divide: three sessions leave the specification and work in parallel.
+  stage(1, 1.6, 2.4);
+  tl.to(lanes, { strokeDashoffset: 0, duration: 1.3, stagger: 0.12 }, 1.6)
+    .to(agents, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.16, ease: 'back.out(2)' }, 1.8);
+  run(0, 0.985, 1.9, 2.1); run(1, 0.985, 2.06, 2.1); run(2, 0.955, 2.22, 2.0);
+  say(1, 2.0);
+  // 3. Verify: the gate. Two pass. One fails, is sent back, is fixed and passes on its second attempt.
+  stage(2, 4.0, 3.6);
+  tl.to(q('.f-gate'), { strokeDashoffset: 0, duration: 0.5, stagger: 0.1 }, 3.6);
+  say(2, 3.7);
+  run(0, 2, 4.1, 1.3); run(1, 2, 4.6, 1.4);
+  tl.to(outs[0], { strokeDashoffset: 0, duration: 1.2 }, 4.15).to(outs[1], { strokeDashoffset: 0, duration: 1.2 }, 4.65)
+    .to(q('.f-ring'), { scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 4.3)
+    .to(agents[0], { scale: 0, duration: 0.25 }, 5.3)
+    .to(agents[1], { scale: 0, duration: 0.25 }, 5.9)
+    .to(agents[2], { fill: '#FC7D50', duration: 0.25 }, 4.25)
+    .to(agents[2], { x: 5, duration: 0.07, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 4.25)
+    .to(q('.f-fail'), { strokeDashoffset: 0, duration: 0.8 }, 4.6)
+    .to(q('.f-failhead'), { opacity: 1, duration: 0.2 }, 5.3);
+  say(3, 4.7);
+  tl.to(agents[2], { attr: { x: 590 - HALF, y: 244 - HALF }, duration: 0.35 }, 4.7)
+    .to(agents[2], { attr: { x: 300 - HALF }, duration: 0.9 }, 5.05)
+    .to(agents[2], { attr: { y: 210 - HALF }, duration: 0.35 }, 5.95)
+    .to(agents[2], { fill: '#EFE7DA', duration: 0.3 }, 6.25);
+  tl.fromTo(state[2], { pos: 0.27 }, { pos: 1, duration: 0.9, ease: 'sine.inOut', immediateRender: false, onUpdate: () => place(2, state[2].pos) }, 6.35);
+  // 4. Review: the work merges into one reviewed result.
+  stage(3, 7.6, 2.0);
+  run(2, 2, 7.3, 1.2);
+  tl.to(outs[2], { strokeDashoffset: 0, duration: 1.0 }, 7.35)
+    .to(agents[2], { scale: 0, duration: 0.3 }, 8.4)
+    .to(q('.f-disc'), { scale: 1, duration: 0.6, ease: 'back.out(2.2)' }, 8.5);
+  say(4, 8.6);
+  tl.addLabel('end', 9.6);
+
+  ScrollTrigger.create({ trigger: flow, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
+  buttons.forEach((b, i) => b.addEventListener('click', () => { tl.pause(); tl.tweenFromTo('s' + i, i < 3 ? 's' + (i + 1) : 'end', { ease: 'none' }); }));
+}
+
+/* ---------- Contact: the coral disc rises with the scroll until it fills the band ---------- */
+function contact() {
+  const band = $('.band-accent');
+  const disc = $('.contact-disc');
+  if (band && disc) {
+    gsap.fromTo(disc, { top: '100%' }, { top: '-18vmax', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 28%', scrub: true } });
+  }
+}
+
+/* ---------- Under the end of the page ----------
+   Scrolling on after the page has ended lifts it, a little further for every bit of scrolling, and the page keeps
+   sinking back, so it has to be scrolled continuously to be held up. Underneath, Mallow runs on his wheel as fast
+   as the visitor scrolls, and a counter adds up the distance. */
+function encore() {
+  const layer = $('#encore');
+  if (!layer) return;
+  const wheel = $('.encore-wheel', layer);
+  const mallow = $('.encore-mallow', layer);
+  const count = $('#encore-m', layer);
+  const s = { pull: 0, speed: 0, turn: 0, metres: 0, t: 0 };
+  let running = false, last = 0;
+  const max = () => layer.offsetHeight;
+  const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+    last = now;
+    s.pull += (-s.pull * 1.9) * dt;                 // the page is always sinking back
+    s.speed += (-s.speed * 3.2) * dt;               // and Mallow slows when the scrolling stops
+    s.turn += s.speed * dt;
+    s.metres += Math.abs(s.speed) * dt * 0.0052;    // one turn of the wheel is about 1.9 m
+    s.t += dt * (2 + Math.min(Math.abs(s.speed) / 60, 14));
+    root.style.setProperty('--pull', Math.max(s.pull, 0).toFixed(1) + 'px');
+    wheel.style.rotate = s.turn.toFixed(1) + 'deg';
+    mallow.style.translate = `0 ${(Math.sin(s.t * 2.2) * Math.min(Math.abs(s.speed) / 90, 7)).toFixed(1)}px`;
+    mallow.style.rotate = (Math.sin(s.t * 1.1) * Math.min(Math.abs(s.speed) / 200, 4)).toFixed(2) + 'deg';
+    count.textContent = s.metres.toFixed(1);
+    if (s.pull > 0.4 || Math.abs(s.speed) > 2) requestAnimationFrame(frame);
+    else { running = false; s.pull = 0; root.style.setProperty('--pull', '0px'); }
+  }
+  function tug(amount) {
+    if (amount <= 0 || !atEnd()) { if (amount < 0) s.pull *= 0.5; return; }
+    const room = 1 - s.pull / max();                 // it gets harder to lift the higher it is
+    s.pull = Math.min(s.pull + amount * 0.85 * Math.max(room, 0.08), max());
+    s.speed = Math.min(s.speed + amount * 4.2, 1500);
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+  addEventListener('wheel', (e) => tug(e.deltaY), { passive: true });
+  let touchY = null;
+  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { const y = e.touches[0].clientY; if (touchY !== null) tug((touchY - y) * 2.2); touchY = y; }, { passive: true });
+  addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atEnd()) tug(e.key === 'ArrowDown' ? 60 : 160); });
+}

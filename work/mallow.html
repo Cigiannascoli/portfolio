@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Mallow: Usage monitor for Claude Code | Chris Giannascoli</title>
+<meta name="description" content="An open-source desktop application and plugin that watches AI coding sessions for avoidable usage. It runs locally and makes no model calls.">
+<meta property="og:title" content="Mallow: Usage monitor for Claude Code | Chris Giannascoli">
+<meta property="og:description" content="An open-source desktop application and plugin that watches AI coding sessions for avoidable usage. It runs locally and makes no model calls.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/mallow.html">
+<meta property="og:url" content="https://chris.giannascoli.net/work/mallow.html">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Mallow", "item": "https://chris.giannascoli.net/work/mallow.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mallow", "description": "An open-source desktop application and plugin that watches AI coding sessions for avoidable usage. It runs locally and makes no model calls.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}}</script>
+</head>
+<body class="page-case" data-root="../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-mallow; --vt-t: t-mallow">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+    <h1 class="case-title">Mallow</h1>
+    <p class="case-kind">Usage monitor for Claude Code</p>
+    <p class="case-lede">An open-source desktop application and plugin that watches AI coding sessions for avoidable usage. It runs locally and makes no model calls.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Product owner and director. AI agents wrote the code.</dd></div>
+        <div><dt>Timeline</dt><dd>Built and released on 14 October 2026</dd></div>
+        <div><dt>Technology</dt><dd>Python standard library, TypeScript</dd></div>
+        <div><dt>Status</dt><dd>Public, MIT license. A revision is planned.</dd></div>
+    </dl>
+    <p class="case-links"><a href="https://github.com/MeekTheSneak/Mallow-Claude-Helper" rel="noopener">Mallow on GitHub</a></p>
+  </header>
+  <figure class="case-cover case-cover-mascot wrap">
+    <div class="mascot-row">
+      <img src="../assets/img/work/mallow-character.webp" width="605" height="622" alt="Mallow, a round cream and ginger hamster with pink cheeks, standing and smiling.">
+      <img src="../assets/img/work/mallow-wheel.webp" width="748" height="740" alt="A light blue hamster wheel with six spokes.">
+    </div>
+    <figcaption>Mallow and his wheel. He runs while the agent works.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="mallow-s1">
+      <h2 id="mallow-s1">Overview</h2>
+      <div class="prose">
+        <p>Mallow is a desktop application and a plugin for Claude Code that monitors AI coding sessions for avoidable usage. It presents its findings through a small animated character: a hamster that runs while the agent works, signals when the session needs attention, and raises an alert when usage is being wasted.</p>
+        <p>It reads the session files that Claude Code already stores on the user's computer. It contacts no server and makes no model calls, so it consumes none of the user's allowance.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="mallow-s2">
+      <h2 id="mallow-s2">What it detects</h2>
+      <dl class="components">
+        <div><dt>Expiring caches</dt><dd>A warning five minutes before a session's prompt cache expires, and a record of each time a cache went cold and had to be rebuilt.</dd></div>
+        <div><dt>Context and plan limits</dt><dd>Alerts at 80% and 90% of the context window and of the plan's usage limits, with a prompt to start fresh when a large session finishes a turn.</dd></div>
+        <div><dt>Repeated failures</dt><dd>One alert when the same step fails three times in a row, or when five of the last six tool calls fail.</dd></div>
+        <div><dt>Oversized results</dt><dd>Tool results of 5,000 tokens or more are recorded with their carried cost, and results of 20,000 or more raise a live alert.</dd></div>
+        <div><dt>Repeated reads</dt><dd>A flag when the agent reads the same file three or more times.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="mallow-s3">
+      <h2 id="mallow-s3">Design decisions</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Relative units, not billing</h3>
+          <p>Usage is expressed in weighted units for comparing one session with another. The code states plainly that these figures are not a bill.</p>
+        </div>
+        <div class="decision">
+          <h3>Prompts instead of automation</h3>
+          <p>Most savings depend on a choice only the user can make, so Mallow points them out at the right moment instead of acting on the user's behalf.</p>
+        </div>
+        <div class="decision">
+          <h3>One narrow, reversible automation</h3>
+          <p>An optional helper shortens build and test logs and keeps the full log on disk. It never approves an action, and if it fails the original tool call proceeds unchanged. Any settings it changes are backed up and restored exactly when it is switched off.</p>
+        </div>
+        <div class="decision">
+          <h3>Nothing to install on Windows</h3>
+          <p>The download includes its own runtime, so a user can extract it and start it without installing anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="mallow-s4">
+      <h2 id="mallow-s4">My role and process</h2>
+      <div class="prose">
+        <p>I identified the need from my own sessions, specified the behaviour and directed the build with Claude Code. The first public version was built and released in one day, 14 October 2026. Sixteen automated tests cover the log-shortening rules, the exact restoration of settings and the plugin's pass-through behaviour.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="mallow-s5">
+      <h2 id="mallow-s5">Status</h2>
+      <div class="prose">
+        <p>Mallow is public under the MIT license. A revision is planned before it is promoted further.</p>
+      </div>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../work/upstream-website.html" style="--vt-t: t-upstream-website"><span>Next project</span><strong>Upstream website</strong><em>Product website and interactive tour, for Vendidit</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="../work/upstream-website.html">Upstream website</a></li>
+      <li><a href="../work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="../work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="../work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="../work/gathering.html">Gathering</a></li>
+      <li><a href="../work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../work/mallow.html"}]}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

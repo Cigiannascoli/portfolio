@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Second Opinion: AI companions for Minecraft | Chris Giannascoli</title>
+<meta name="description" content="A Minecraft modification in which each player&#x27;s robot companion reasons on that player&#x27;s own API key, with spending limits and credential protection built in.">
+<meta property="og:title" content="Second Opinion: AI companions for Minecraft | Chris Giannascoli">
+<meta property="og:description" content="A Minecraft modification in which each player&#x27;s robot companion reasons on that player&#x27;s own API key, with spending limits and credential protection built in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/second-opinion.html">
+<meta property="og:url" content="https://chris.giannascoli.net/work/second-opinion.html">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Second Opinion", "item": "https://chris.giannascoli.net/work/second-opinion.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Second Opinion", "description": "A Minecraft modification in which each player's robot companion reasons on that player's own API key, with spending limits and credential protection built in.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}, "image": "https://chris.giannascoli.net/assets/img/second-opinion-lineup.webp"}</script>
+</head>
+<body class="page-case" data-root="../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-second-opinion; --vt-t: t-second-opinion">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+    <h1 class="case-title">Second Opinion</h1>
+    <p class="case-kind">AI companions for Minecraft</p>
+    <p class="case-lede">A Minecraft modification in which each player's robot companion reasons on that player's own API key, with spending limits and credential protection built in.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Director and product owner. AI agents wrote the code.</dd></div>
+        <div><dt>Timeline</dt><dd>26 October to 1 December 2026, ongoing</dd></div>
+        <div><dt>Technology</dt><dd>Java 21, NeoForge, Claude API, speech recognition and synthesis</dd></div>
+        <div><dt>Status</dt><dd>Pre-release, version 0.1.0. Private until launch.</dd></div>
+    </dl>
+  </header>
+  <figure class="case-cover wrap">
+    <img src="../assets/img/second-opinion-lineup.webp" width="2000" height="789" alt="Twenty blocky robot characters in two rows: the ten designed characters with their names, and ten randomly generated robots.">
+    <figcaption>The ten designed characters, and ten robots generated from the parts kit.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="second-opinion-s1">
+      <h2 id="second-opinion-s1">Overview</h2>
+      <div class="prose">
+        <p>Second Opinion is a modification for Minecraft that gives each player a robot companion. The companion has a body that mines, crafts, builds and fights, and a language model that converses, takes instructions and reviews the player's builds, leaving a scored verdict on a sign. Ten designed characters are supplemented by procedurally generated robots.</p>
+        <p>The central design decision is where the AI runs. Each companion reasons on its owner's own API key, from the owner's own computer. No player pays for another player's companion, and no key is ever sent to the game server.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s2">
+      <h2 id="second-opinion-s2">My role and process</h2>
+      <div class="prose">
+        <p>I set the product direction, wrote or approved each specification, tested every build and made the release decisions. Claude Code agents wrote the code.</p>
+        <p>Work ran in parallel copies of the repository, one per feature, so that agent sessions never edited the same files. Separate review sessions audited each branch before it merged. One review of the first hardening pass found twelve issues; two successive reviews of God Mode, the observer view, found ten and then twenty. I required every piece of work to be scored out of ten, with nothing shipped below nine.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s3">
+      <h2 id="second-opinion-s3">How a companion responds</h2>
+      <ol class="steps-list">
+        <li>A player types or speaks. Speech is transcribed on the speaker's own computer.</li>
+        <li>A rules-based check decides whether the line was addressed to the companion. It is designed to favour silence, and refers only ambiguous cases to the least expensive model.</li>
+        <li>The server assembles what the companion can perceive and sends it to the owner's game. The request carries no key, provider or model setting.</li>
+        <li>The owner's game calls the model, subject to request limits and the daily budget.</li>
+        <li>The reply is treated as untrusted input. It is parsed defensively and validated by the server before the body acts on it.</li>
+        <li>Companions take turns to speak, and any moderation mod installed on the server can cancel or rewrite a line before it is heard.</li>
+      </ol>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-brain-screen.webp" aria-label="Enlarge: The key and budget screen. Keys are pasted, never typed or displayed."><img src="../assets/img/work/so-brain-screen.webp" width="1600" height="900" alt="A settings screen drawn as a paper page: provider, API key marked not set, main and fast model choices, a daily cap slider at one dollar, and voice key controls." loading="lazy"></button>
+          <figcaption>The key and budget screen. Keys are pasted, never typed or displayed.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-voice-chat.webp" aria-label="Enlarge: A spoken instruction, transcribed locally, and the companion&#x27;s reply."><img src="../assets/img/work/so-voice-chat.webp" width="1584" height="900" alt="Several robots standing in a field, with the chat log showing a spoken instruction to one robot and its two replies." loading="lazy"></button>
+          <figcaption>A spoken instruction, transcribed locally, and the companion's reply.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s4">
+      <h2 id="second-opinion-s4">Quality and safety</h2>
+      <dl class="figures">
+        <div><dt>Unit tests</dt><dd>414</dd></div>
+        <div><dt>In-game tests</dt><dd>179</dd></div>
+        <div><dt>Lines of Java</dt><dd>85,000</dd></div>
+        <div><dt>Commits on main</dt><dd>357</dd></div>
+      </dl>
+      <dl class="components">
+        <div><dt>In-game tests on every build</dt><dd>The tests run on a headless game server as part of the build, each run starting from a new world, and a single failure fails the build.</dd></div>
+        <div><dt>Privacy scan</dt><dd>Every pushed commit and every finished build artifact is scanned for credential formats and private patterns. A match blocks the push.</dd></div>
+        <div><dt>Canary scan</dt><dd>Fake keys are planted during testing, and the build fails if one appears in a world save, a log or a crash report. On 24 November 2026 this caught a real defect: the log filter was letting every line through.</dd></div>
+        <div><dt>Spending controls</dt><dd>The default cap is one dollar per player per day. At 80% the companion switches to the faster model. At 100% the model stops and the body continues to work. A model with no known price is charged at the most expensive known rate.</dd></div>
+        <div><dt>Server protection</dt><dd>A per-player message limit disconnects clients that flood the server, and a turn shaped only by strangers can speak but cannot act.</dd></div>
+      </dl>
+      <p class="note">Performance, as recorded in the development log: on a dedicated server with 3 players and 27 companions, average tick time was 8.7 to 9.7 milliseconds at a steady 20 ticks per second. A two-hour soak test with 42 companions held 5.3 to 7.5 milliseconds with no growth in memory use.</p>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s5">
+      <h2 id="second-opinion-s5">Decisions and lessons</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Direct HTTPS instead of the vendor library</h3>
+          <p>The official software library and its dependencies would have added 47 MB to a mod of a few megabytes. The model is called over plain HTTPS instead, which reversed the original plan.</p>
+        </div>
+        <div class="decision">
+          <h3>Measure before optimising</h3>
+          <p>Profiling showed that one server tick in a hundred took 100 to 325 milliseconds, with 83% of server time spent on route searching. A shared search budget reduced the slow tick to 12 to 48 milliseconds.</p>
+        </div>
+        <div class="decision">
+          <h3>Tests that had been passing by luck</h3>
+          <p>The in-game tests had been passing because the test world retained companions left behind by earlier runs. Each run now starts from a new world, which exposed the failures that the old arrangement had hidden.</p>
+        </div>
+        <div class="decision">
+          <h3>An assumption, checked</h3>
+          <p>A test long marked optional was diagnosed properly: it failed nine runs in ten. The defect was in the test itself, which was corrected and made mandatory.</p>
+        </div>
+        <div class="decision">
+          <h3>Real use found what the agent missed</h3>
+          <p>When I tested with a real voice-service key, the paste button rejected it. The agent's made-up test key had a different shape from a real one, so the check had never been exercised correctly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s6">
+      <h2 id="second-opinion-s6">Selected screens</h2>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-god-mode.webp" aria-label="Enlarge: God Mode, the observer view: one companion&#x27;s current activity and thought."><img src="../assets/img/work/so-god-mode.webp" width="1600" height="900" alt="An overhead view of robots in a snowy village, with a panel showing one robot&#x27;s current activity and thought, a story feed and a key bar." loading="lazy"></button>
+          <figcaption>God Mode, the observer view: one companion's current activity and thought.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-review-sign.webp" aria-label="Enlarge: A build review, left as a scored sign."><img src="../assets/img/work/so-review-sign.webp" width="1584" height="900" alt="A wooden sign beside a plank cabin door carrying a score of seven out of ten and a short comment." loading="lazy"></button>
+          <figcaption>A build review, left as a scored sign.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-order-wheel.webp" aria-label="Enlarge: The order wheel, in its three states."><img src="../assets/img/work/so-order-wheel.webp" width="1600" height="659" alt="Three views of a circular menu of six orders: as shipped, with one option highlighted, and greyed out when no companion is present." loading="lazy"></button>
+          <figcaption>The order wheel, in its three states.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/so-companion-screen.webp" aria-label="Enlarge: The companion screen, redrawn as a book."><img src="../assets/img/work/so-companion-screen.webp" width="1600" height="900" alt="A companion&#x27;s inventory drawn as a book page, showing the robot in armour, its item slots and side tabs." loading="lazy"></button>
+          <figcaption>The companion screen, redrawn as a book.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s7">
+      <h2 id="second-opinion-s7">Status</h2>
+      <div class="prose">
+        <p>The mod is at version 0.1.0 and remains private until release. Outstanding work includes the administration screen and first-use guidance. An experimental option to sign in with a ChatGPT plan instead of an API key requires approval from its provider before it can be distributed.</p>
+      </div>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../work/cloak-and-tagger.html" style="--vt-t: t-cloak-and-tagger"><span>Next project</span><strong>Cloak and Tagger</strong><em>Multiplayer game on a custom engine</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="../work/upstream-website.html">Upstream website</a></li>
+      <li><a href="../work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="../work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="../work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="../work/gathering.html">Gathering</a></li>
+      <li><a href="../work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../work/mallow.html"}]}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

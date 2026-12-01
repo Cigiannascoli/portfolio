@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Chris Giannascoli | Builds software by directing AI agents</title>
+<meta name="description" content="Chris Giannascoli builds software by directing AI coding agents and helps teams adopt AI. Communications graduate with a graphic design background, located in Austin, Texas.">
+<meta property="og:title" content="Chris Giannascoli | Builds software by directing AI agents">
+<meta property="og:description" content="Chris Giannascoli builds software by directing AI coding agents and helps teams adopt AI. Communications graduate with a graphic design background, located in Austin, Texas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/">
+<meta property="og:url" content="https://chris.giannascoli.net/">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Chris Giannascoli", "url": "https://chris.giannascoli.net/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}}</script>
+</head>
+<body class="page-home" data-root="" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#design">Design</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<!-- One screen on the banner's green: the name, the statement and the two actions. With motion on, js/motion.js
+     has small "agent" squares build the name block by block, verify it and park; a visitor can then point at a
+     letter to have an agent repaint it, or press the disc to have the name rebuilt. Nothing here is pinned. -->
+<section class="hero" id="top" aria-label="Introduction">
+  <span class="hero-curtain" aria-hidden="true"></span>
+  <canvas class="namefield" aria-hidden="true"></canvas>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="shape shape-slab"></span>
+    <span class="shape shape-tri"></span>
+  </div>
+  <h1 class="name" aria-label="Chris Giannascoli">
+    <span class="name-row name-row-1" aria-hidden="true"><span class="name-word">Chris</span><span class="name-rule"></span><span class="name-disc"><span class="name-ring"></span></span></span>
+    <span class="name-row name-row-2" aria-hidden="true"><span class="name-word">Giannascoli</span></span>
+  </h1>
+  <p class="hero-hint wrap-wide" aria-hidden="true"><span class="hint-mouse">Point at a letter to direct an agent.</span><span class="hint-touch">Tap a letter to direct an agent.</span> Press the disc to rebuild.</p>
+  <div class="hero-copy wrap-wide">
+    <p class="statement-text">I build software by directing AI agents, and I help teams adopt AI in their daily work.</p>
+    <div class="statement-side">
+      <p>I hold a BA in Communication and have a background in graphic design. I do not write the code by hand. I write the specifications, coordinate the agent sessions, define the quality gates and remain accountable for the result.</p>
+      <div class="actions">
+        <a class="btn" href="#work">View selected work</a>
+        <button class="btn-quiet" type="button" data-action="copy-summary" data-done="Summary copied">Copy a summary</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<span class="slant" aria-hidden="true" style="--from: #1E4630; --to: #1F1A14"></span>
+
+<!-- ================= APPROACH ================= -->
+<!-- The diagram plays once, as a short animation, when it comes into view. Each stage's heading is a button
+     that replays that part. The four stages are always readable. -->
+<section class="band band-ink approach" id="approach" aria-labelledby="approach-h">
+  <div class="approach-pin wrap">
+    <div class="section-head reveal">
+      <span class="rider rider-agents" aria-hidden="true"></span>
+      <h2 class="display" id="approach-h">Approach</h2>
+      <p class="section-intro">Every project follows the same four stages, whether it is a 283,000-line game engine or a tool built in a day.</p>
+    </div>
+
+    <figure class="flow reveal" aria-label="Diagram: one specification divides into three parallel agent sessions, passes a verification gate where failures are sent back, then merges into one reviewed result.">
+      <svg viewBox="0 -14 960 296" role="img" aria-hidden="true" focusable="false">
+        <g class="f-spec">
+          <rect class="f-paper" x="24" y="78" width="104" height="104"/>
+          <path class="f-specline f-specline-1" pathLength="1" d="M42 106h68"/><path class="f-specline f-specline-2" pathLength="1" d="M42 130h68"/><path class="f-specline f-specline-3" pathLength="1" d="M42 154h40"/>
+        </g>
+        <path class="f-draw f-lane" pathLength="1" d="M128 130C176 130 176 50 224 50H604" />
+        <path class="f-draw f-lane" pathLength="1" d="M128 130H604" />
+        <path class="f-draw f-lane" pathLength="1" d="M128 130C176 130 176 210 224 210H604" />
+        <path class="f-draw f-fail" pathLength="1" d="M590 224V244H300V230" />
+        <path class="f-failhead" d="M290 232l10-14 10 14z"/>
+        <path class="f-draw f-out" pathLength="1" d="M640 50C700 50 700 130 760 130H826" />
+        <path class="f-draw f-out" pathLength="1" d="M640 130H826" />
+        <path class="f-draw f-out" pathLength="1" d="M640 210C700 210 700 130 760 130H826" />
+        <path class="f-draw f-gate" pathLength="1" d="M614 16V244" />
+        <path class="f-draw f-gate f-gate-2" pathLength="1" d="M634 16V244" />
+        <rect class="f-agent f-agent-1" x="403" y="39" width="22" height="22"/>
+        <rect class="f-agent f-agent-2" x="443" y="119" width="22" height="22"/>
+        <rect class="f-agent f-agent-3" x="363" y="199" width="22" height="22"/>
+        <circle class="f-disc" cx="872" cy="130" r="40"/>
+        <circle class="f-ring" cx="858" cy="144" r="40"/>
+        <text class="f-label" x="76" y="206">Specification</text>
+        <text class="f-label" x="414" y="28">3 agent sessions in parallel</text>
+        <text class="f-label" x="624" y="0">Quality gate</text>
+        <text class="f-label f-label-fail" x="445" y="264">Failed: sent back and fixed</text>
+        <text class="f-label" x="866" y="206">One reviewed result</text>
+      </svg>
+    </figure>
+
+    <div class="approach-steps">
+      <ol class="steps stagger reveal">
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <h3><button class="step-btn" type="button" aria-label="Specify: replay this part of the diagram">Specify</button></h3>
+          <p>Each project begins with a written specification covering scope, exclusions and acceptance criteria. Building does not start until the specification has been reviewed and approved.</p>
+        </li>
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <h3><button class="step-btn" type="button" aria-label="Divide: replay this part of the diagram">Divide</button></h3>
+          <p>The build is divided into independent workstreams. Each agent session works in its own copy of the codebase and owns a defined set of files, so work proceeds in parallel without conflicts.</p>
+        </li>
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <h3><button class="step-btn" type="button" aria-label="Verify: replay this part of the diagram">Verify</button></h3>
+          <p>Nothing merges without passing its gates: automated tests, static checks and, where needed, purpose-built checks such as a scan that fails the build if a credential could leak.</p>
+        </li>
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <h3><button class="step-btn" type="button" aria-label="Review: replay this part of the diagram">Review</button></h3>
+          <p>I test each build myself, review it against the specification and decide what ships. Independent review sessions audit the work, and an AI reviewer is trusted only after it has been measured against my own judgments.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="toolkit stagger reveal">
+      <div><dt>Coding agents</dt><dd>Claude Code, OpenAI Codex, Gemini</dd></div>
+      <div><dt>Local models</dt><dd>Qwen3 and Whisper through Ollama, QLoRA fine-tuning with Unsloth</dd></div>
+      <div><dt>Agent tooling</dt><dd>MCP servers, Claude skills, hooks, scheduled tasks, git worktrees</dd></div>
+      <div><dt>AI in the product</dt><dd>Claude API, vision models, speech recognition, speech synthesis</dd></div>
+      <div><dt>Design and media</dt><dd>Illustrator, Photoshop, InDesign, Blender, Substance Painter, Premiere Pro, Canva</dd></div>
+    </dl>
+  </div>
+</section>
+
+<span class="slant" aria-hidden="true" style="--from: #1F1A14; --to: #EFE7DA"></span>
+
+<!-- ================= WORK ================= -->
+<!-- The cards are written by _build/build.py from the CASES list. -->
+<section class="band work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="rider rider-disc" aria-hidden="true"></span>
+      <h2 class="display" id="work-h">Selected work</h2>
+      <p class="section-intro">6 projects, each taken from a written brief to a working product. All figures are drawn from the project files.</p>
+    </div>
+  </div>
+  <div class="wrap-wide">
+    <ol class="cards">
+      <li class="work-card span-full reveal tone-ink" style="--vt-m: m-upstream-website; --vt-t: t-upstream-website">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/upstream-website.html">Upstream website</a></h3>
+            <p class="kind">Product website and interactive tour, for Vendidit</p>
+            <p class="blurb">The marketing website for my employer's warehouse software product, with an interactive tour that lets a visitor run a sample load through the product.</p>
+            <dl class="facts"><div><dt>Pages</dt><dd>24</dd></div><div><dt>Product tour</dt><dd>17 guided steps</dd></div><div><dt>Status</dt><dd>In review before launch</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-cover"><video class="loop" muted loop playsinline preload="none" poster="assets/video/upstream-home-scroll.webp" width="1280" height="800"><source src="assets/video/upstream-home-scroll.webm" type="video/webm"><source src="assets/video/upstream-home-scroll.mp4" type="video/mp4"></video></div>
+        </div>
+      </li>
+      <li class="work-card span-half reveal tone-teal" style="--vt-m: m-second-opinion; --vt-t: t-second-opinion">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/second-opinion.html">Second Opinion</a></h3>
+            <p class="kind">AI companions for Minecraft</p>
+            <p class="blurb">A Minecraft modification in which each player's robot companion reasons with a large language model on that player's own API key. Spending limits and credential protection are built in.</p>
+            <dl class="facts"><div><dt>Source</dt><dd>85,000 lines of Java</dd></div><div><dt>Automated tests</dt><dd>414 unit, 179 in&#8209;game</dd></div><div><dt>Status</dt><dd>Pre-release</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-contain"><img src="assets/img/second-opinion-lineup.webp" width="2000" height="789" alt=""></div>
+        </div>
+      </li>
+      <li class="work-card span-half reveal tone-green" style="--vt-m: m-cloak-and-tagger; --vt-t: t-cloak-and-tagger">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/cloak-and-tagger.html">Cloak and Tagger</a></h3>
+            <p class="kind">Multiplayer game on a custom engine</p>
+            <p class="blurb">A cooperative skating and graffiti game for two to eight players, built on a purpose-written Rust engine with a deterministic simulation and Steam networking.</p>
+            <dl class="facts"><div><dt>Source</dt><dd>283,000 lines of Rust</dd></div><div><dt>Automated tests</dt><dd>3,466 passing</dd></div><div><dt>Status</dt><dd>Private test builds</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-cover"><img src="assets/img/work/cloak-night-combo.webp" width="1600" height="900" alt=""></div>
+        </div>
+      </li>
+      <li class="work-card span-third reveal tone-coral" style="--vt-m: m-clip-hunter; --vt-t: t-clip-hunter">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/clip-hunter.html">Clip Hunter</a></h3>
+            <p class="kind">Local AI video pipeline</p>
+            <p class="blurb">An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video. Every model runs on local hardware.</p>
+            <dl class="facts"><div><dt>Models</dt><dd>Qwen3 and Whisper, run locally</dd></div><div><dt>Automated tests</dt><dd>448</dd></div><div><dt>Status</dt><dd>In daily use</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-icon"><img src="assets/img/clip-hunter-icon.png" width="512" height="512" alt=""></div>
+        </div>
+      </li>
+      <li class="work-card span-third reveal tone-paper" style="--vt-m: m-gathering; --vt-t: t-gathering">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/gathering.html">Gathering</a></h3>
+            <p class="kind">Released multiplayer mod</p>
+            <p class="blurb">An open-source card-table modification for Minecraft, released as version 1.0.0 on two mod loaders. Hidden information never leaves the server.</p>
+            <dl class="facts"><div><dt>Source</dt><dd>204,000 lines of Java</dd></div><div><dt>Automated tests</dt><dd>2,173 unit, 786 in&#8209;game</dd></div><div><dt>Status</dt><dd>Released, MIT license</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-cover"><img src="assets/img/gathering-on-the-block.webp" width="854" height="480" alt=""></div>
+        </div>
+      </li>
+      <li class="work-card span-third reveal tone-mustard" style="--vt-m: m-mallow; --vt-t: t-mallow">
+        <div class="work-card-in">
+          <div class="work-text">
+            <h3 class="title"><a href="work/mallow.html">Mallow</a></h3>
+            <p class="kind">Usage monitor for Claude Code</p>
+            <p class="blurb">An open-source desktop application and plugin that monitors AI coding sessions for avoidable usage. It runs locally and makes no model calls.</p>
+            <dl class="facts"><div><dt>Source</dt><dd>Python and TypeScript</dd></div><div><dt>Model calls</dt><dd>None</dd></div><div><dt>Status</dt><dd>Public, MIT license</dd></div></dl>
+            <p class="more" aria-hidden="true">Read the case study</p>
+          </div>
+          <div class="work-media fit-icon"><img src="assets/img/work/mallow-character.webp" width="605" height="622" alt=""></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="band band-tint" id="experience" aria-labelledby="experience-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="rider rider-dots" aria-hidden="true"></span>
+      <h2 class="display" id="experience-h">Experience</h2>
+      <div class="section-intro"><p class="employer">Vendidit, business development team</p><p>May 2026 to present. I am responsible for sales operations, enablement and AI adoption for the team. Customer names are omitted.</p></div>
+    </div>
+    <div class="areas stagger reveal">
+      <article class="area">
+        <h3>AI adoption</h3>
+        <p>Led the company-wide rollout of Claude: configured the workspace, connected it to the company's document libraries in SharePoint and Notion, and wrote the guidance staff use to work with it.</p>
+      </article>
+      <article class="area">
+        <h3>Automation</h3>
+        <p>Built AI automations that remove manual work from the sales process, including logging meeting notes to the CRM and transferring new leads from the prospecting database.</p>
+      </article>
+      <article class="area">
+        <h3>Systems and training</h3>
+        <p>Administer HubSpot and ZoomInfo, including permissions, pipelines, workflows, lead routing and reporting. Train each incoming class of sales hires on the tools and the sales process.</p>
+      </article>
+      <article class="area">
+        <h3>Sales materials and brand</h3>
+        <p>Write and design product one-pagers, competitor comparisons and customer presentations, and am building the <a href="work/upstream-website.html">product website and its interactive tour</a>. Built a brand design system so that any team member can produce consistent documents.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-head reveal">Sales presentations</h3>
+    <p class="sub-note">Two decks I made for Vendidit. Customer details have been removed and the wording replaced with placeholder text, so they show the design only.</p>
+    <div class="deck reveal" data-deck>
+      <div class="deck-head stagger">
+        <h4>Product demonstration deck</h4>
+        <p>9 slides that take a business user through a mobile inventory product: what is captured on site, where it appears in the office and what is reported afterwards.</p>
+      </div>
+      <div class="deck-view">
+        <figure class="deck-main piece">
+          <button class="zoom" type="button" data-zoom="assets/img/decks/product-demo-deck/slide-01.webp" aria-label="Enlarge this slide"><img src="assets/img/decks/product-demo-deck/slide-01.webp" width="1920" height="1080" alt="A dark navy title slide with a two-line headline in white, a phone mock-up showing a sofa in a capture frame, and a small white card with a total overlapping it. All wording is placeholder text."></button>
+          <figcaption aria-live="polite">Title slide</figcaption>
+        </figure>
+        <div class="deck-thumbs" role="group" aria-label="Slides shown from this deck">
+          <a class="deck-thumb" href="assets/img/decks/product-demo-deck/slide-01.webp" data-alt="A dark navy title slide with a two-line headline in white, a phone mock-up showing a sofa in a capture frame, and a small white card with a total overlapping it. All wording is placeholder text." data-caption="Title slide" aria-current="true"><img src="assets/img/decks/product-demo-deck/slide-01.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: Title slide</span></a>
+          <a class="deck-thumb" href="assets/img/decks/product-demo-deck/slide-02.webp" data-alt="A light slide with three panels joined by chevrons: an illustrated room, a capture card and a dark itemised list, each with a caption beneath." data-caption="A three-step flow"><img src="assets/img/decks/product-demo-deck/slide-02.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: A three-step flow</span></a>
+          <a class="deck-thumb" href="assets/img/decks/product-demo-deck/slide-03.webp" data-alt="An illustrated living room with small labelled callouts on leader lines, beside a dark panel listing three groups of items and a large total." data-caption="An annotated scene beside its summary"><img src="assets/img/decks/product-demo-deck/slide-03.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: An annotated scene beside its summary</span></a>
+          <a class="deck-thumb" href="assets/img/decks/product-demo-deck/slide-05.webp" data-alt="A cropped phone screen with an arrow leading to a dashboard mock-up with a side menu, two figures and a short list, on a pale lavender panel." data-caption="From the phone to the office view"><img src="assets/img/decks/product-demo-deck/slide-05.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: From the phone to the office view</span></a>
+          <a class="deck-thumb" href="assets/img/decks/product-demo-deck/slide-07.webp" data-alt="A white card with an illustration of a van between two houses, a grid of labelled fields and a three-stage progress line, beside a dark list with coloured status labels." data-caption="A job card and its status list"><img src="assets/img/decks/product-demo-deck/slide-07.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: A job card and its status list</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="deck reveal" data-deck>
+      <div class="deck-head stagger">
+        <h4>Solution proposal deck</h4>
+        <p>14 slides proposing a new sorting process for a warehouse: the current process, three ways to change it, and how the product would be set up.</p>
+      </div>
+      <div class="deck-view">
+        <figure class="deck-main piece">
+          <button class="zoom" type="button" data-zoom="assets/img/decks/solution-deck/slide-02.webp" aria-label="Enlarge this slide"><img src="assets/img/decks/solution-deck/slide-02.webp" width="1920" height="1080" alt="A wide illustration in three stages joined by chevrons: mixed boxes on a pallet, boxes passing under a scanner on a conveyor, and labelled cartons on pallets, each with a caption."></button>
+          <figcaption aria-live="polite">The process in three stages</figcaption>
+        </figure>
+        <div class="deck-thumbs" role="group" aria-label="Slides shown from this deck">
+          <a class="deck-thumb" href="assets/img/decks/solution-deck/slide-02.webp" data-alt="A wide illustration in three stages joined by chevrons: mixed boxes on a pallet, boxes passing under a scanner on a conveyor, and labelled cartons on pallets, each with a caption." data-caption="The process in three stages" aria-current="true"><img src="assets/img/decks/solution-deck/slide-02.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: The process in three stages</span></a>
+          <a class="deck-thumb" href="assets/img/decks/solution-deck/slide-06.webp" data-alt="Three cards that rise in height from left to right and darken from pale to navy, each with a small label and an illustration of a workstation." data-caption="Three options, stepping up"><img src="assets/img/decks/solution-deck/slide-06.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: Three options, stepping up</span></a>
+          <a class="deck-thumb" href="assets/img/decks/solution-deck/slide-07.webp" data-alt="A five-column grid with numbered headings. The top row holds short notes in grey panels and the lower row holds five outlined cards, each with a small illustration." data-caption="A before and after comparison"><img src="assets/img/decks/solution-deck/slide-07.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: A before and after comparison</span></a>
+          <a class="deck-thumb" href="assets/img/decks/solution-deck/slide-12.webp" data-alt="A dark card with a pallet of boxes on the left, connected by teal lines to two wide white cards on the right, each with an illustration and a short list." data-caption="One source, two outcomes"><img src="assets/img/decks/solution-deck/slide-12.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: One source, two outcomes</span></a>
+          <a class="deck-thumb" href="assets/img/decks/solution-deck/slide-13.webp" data-alt="A mock-up of a settings screen with a dark header, four rule rows with coloured markers and toggle switches, beside a pale card with a scanner illustration." data-caption="A settings screen"><img src="assets/img/decks/solution-deck/slide-13.webp" width="1920" height="1080" alt="" loading="lazy"><span class="visually-hidden">Show slide: A settings screen</span></a>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Earlier roles and education</h3>
+    <ol class="timeline stagger reveal" aria-label="Earlier roles and education">
+      <li><span class="when">2023 to present</span><span class="org">DataAnnotation</span><span class="role">AI training contractor. Evaluating model output and writing evaluation rubrics.</span></li>
+      <li><span class="when">2025</span><span class="org">Southern New Hampshire University</span><span class="role">Bachelor of Arts in Communication</span></li>
+      <li><span class="when">2024 to 2025</span><span class="org">The Esports Cave</span><span class="role">Head shift lead</span></li>
+      <li><span class="when">2023 to 2024</span><span class="org">Black Ops Agency</span><span class="role">Project manager and marketing specialist intern</span></li>
+      <li><span class="when">2023</span><span class="org">Mount Lemmon Lodge</span><span class="role">Reception lead and technology coordinator</span></li>
+      <li><span class="when">2022 to 2023</span><span class="org">Velocity Music Academy</span><span class="role">Lesson coordinator and digital designer</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="band" id="design" aria-labelledby="design-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="rider rider-tri" aria-hidden="true"></span>
+      <h2 class="display" id="design-h">Design</h2>
+      <p class="section-intro">Graphic design came before my software work and still informs it. A selection of identity, print and 3D work follows.</p>
+    </div>
+
+    <figure class="piece piece-wide reveal">
+      <button class="zoom" type="button" data-zoom="assets/img/design-linkedin-banner.webp" aria-label="Enlarge: LinkedIn banner">
+        <img src="assets/img/design-linkedin-banner.webp" width="1400" height="350" alt="LinkedIn banner: cream ground, green rectangle, teal double rule, dot grid, pink triangle, and the name in mustard letters with a coral extrusion." loading="lazy">
+      </button>
+      <figcaption>LinkedIn banner. The opening of this site is built from it.</figcaption>
+    </figure>
+
+    <h3 class="sub-head reveal">Identity</h3>
+    <div class="gallery gallery-marks">
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-k-coffee.webp" aria-label="Enlarge: K Coffee logo"><img src="assets/img/design-k-coffee.webp" width="1080" height="1080" alt="A coral letter K whose arms are two coffee leaves." loading="lazy"></button>
+        <figcaption>K Coffee, logo</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-k-coffee-bw.webp" aria-label="Enlarge: K Coffee logo in one color"><img src="assets/img/design-k-coffee-bw.webp" width="1080" height="1080" alt="The same K mark in white on black." loading="lazy"></button>
+        <figcaption>K Coffee, one color</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-cctf-seal.webp" aria-label="Enlarge: CCTF seal"><img src="assets/img/design-cctf-seal.webp" width="1200" height="1200" alt="A round seal: a white line-drawn steam locomotive on a blue disc, crossed by a band reading CCTF, ringed with the words World Government and In Foro Speramus." loading="lazy"></button>
+        <figcaption>CCTF, seal</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-monke.webp" aria-label="Enlarge: Monke logo"><img src="assets/img/design-monke.webp" width="1200" height="1200" alt="A black monkey head drawn in one sweeping shape, with a grinning face in the negative space." loading="lazy"></button>
+        <figcaption>Monke, logo</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-all-paws-logo.webp" aria-label="Enlarge: All Paws Shelter logo"><img src="assets/img/design-all-paws-logo.webp" width="1200" height="1200" alt="A green paw print with a dog and a cat in silhouette inside the pad, above the words All Paws Shelter, Miami, Florida." loading="lazy"></button>
+        <figcaption>All Paws Shelter, logo</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-head reveal">Print and layout</h3>
+    <div class="gallery gallery-print">
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-music-explorers.webp" aria-label="Enlarge: Music Explorers poster"><img src="assets/img/design-music-explorers.webp" width="1159" height="1500" alt="A bright class poster titled Music Explorers with Ms. Amanda, listing times, price and ages over blue shapes with xylophones and maracas." loading="lazy"></button>
+        <figcaption>Music Explorers, class poster for Velocity Music Academy</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-all-paws-poster.webp" aria-label="Enlarge: All Paws Shelter poster"><img src="assets/img/design-all-paws-poster.webp" width="1061" height="1500" alt="A fundraiser poster with a puppy and a kitten, a dark green band reading Donate today, and a 30 day goal of 15,000 dollars." loading="lazy"></button>
+        <figcaption>All Paws Shelter, fundraiser poster</figcaption>
+      </figure>
+      <figure class="piece reveal">
+        <button class="zoom" type="button" data-zoom="assets/img/design-nature-newsletter.webp" aria-label="Enlarge: Nature Beautiful newsletter layout"><img src="assets/img/design-nature-newsletter.webp" width="1159" height="1500" alt="A newsletter page titled Nature Beautiful, with the word Beautiful filled with flower photographs, two columns of placeholder text and a pull quote." loading="lazy"></button>
+        <figcaption>Nature Beautiful, newsletter layout</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-head reveal">3D models</h3>
+    <p class="sub-note">Low-polygon models built in Blender and textured in Substance Painter. <span class="models-hint">Point at a model, or tap it, to load it in 3D. Then drag to turn it.</span></p>
+    <div class="gallery gallery-models">
+      <figure class="piece model reveal" data-model="assets/models3d/skateboards-lineup.glb" data-view="0.5,0.12">
+        <div class="model-stage"><img src="assets/img/models/skateboards-lineup.webp" width="1600" height="1600" alt="Two skateboards standing on their tails, graphics facing out: a white deck with a red dot logo and a blue deck with a star and bird mark." loading="lazy"></div>
+        <figcaption>Skateboards, two decks with their own graphics</figcaption>
+      </figure>
+      <figure class="piece model reveal" data-model="assets/models3d/fishing-rods-lineup.glb" data-view="0.6,0.5">
+        <div class="model-stage"><img src="assets/img/models/fishing-rods-lineup.webp" width="1600" height="1200" alt="Three fishing rods laid side by side in green, orange and pink, each with a cork grip and a small reel." loading="lazy"></div>
+        <figcaption>Fishing rods, three colorways</figcaption>
+      </figure>
+      <figure class="piece model reveal" data-model="assets/models3d/fishing-rod-green.glb" data-view="1.2,0.38" data-target="0.5,0.5,0.84" data-closeup="3.2">
+        <div class="model-stage"><img src="assets/img/models/fishing-rod-green-reel.webp" width="1600" height="1200" alt="Close view of the green rod's handle: cork grip, black reel seat and a metal reel." loading="lazy"></div>
+        <figcaption>Fishing rod, reel detail</figcaption>
+      </figure>
+      <figure class="piece model reveal" data-model="assets/models3d/japanese-garden-set.glb" data-view="0.55,0.3">
+        <div class="model-stage"><img src="assets/img/models/japanese-garden-set.webp" width="1600" height="1200" alt="An arched wooden garden bridge with red railings, with a small stone lantern and a log railing set in front of it." loading="lazy"></div>
+        <figcaption>Garden set: bridge, stone lantern and log railing</figcaption>
+      </figure>
+      <figure class="piece model reveal" data-model="assets/models3d/kcoffee-set-lineup.glb" data-view="0.45,0.3">
+        <div class="model-stage"><img src="assets/img/models/kcoffee-set-lineup.webp" width="1600" height="1200" alt="A cafe set in red and white: a framed menu sign, cake pop, cupcake, muffin, to-go cup, three iced teas, brownie, croissant and a latte cup, all carrying the K Coffee logo." loading="lazy"></div>
+        <figcaption>K Coffee cafe set, eleven props carrying one logo</figcaption>
+      </figure>
+      <figure class="piece model reveal" data-model="assets/models3d/higanbana-hairpin.glb" data-view="0.3,0.75">
+        <div class="model-stage"><img src="assets/img/models/higanbana-hairpin-top.webp" width="1600" height="1200" alt="A long black hairpin seen from above, topped with a blue spider lily whose thin petals and stamens curl outward." loading="lazy"></div>
+        <figcaption>Spider lily hairpin</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="band band-dark" id="about" aria-labelledby="about-h">
+  <div class="wrap about reveal">
+    <span class="rider rider-ring" aria-hidden="true"></span>
+    <h2 class="display" id="about-h">About</h2>
+    <div class="about-text stagger">
+      <p class="lead-sm">A specification is a piece of writing, and its reader will do exactly what it says.</p>
+      <p>I studied communication at Southern New Hampshire University and began my career in roles centred on clear information: producing a monthly newsletter for more than 1,500 students and families, running front-office systems and training staff.</p>
+      <p>Since 2023 I have also worked as an AI training contractor, evaluating model output and writing rubrics for tone, accuracy and safety. That work taught me where models go wrong and how to brief them precisely, and it shapes how I direct agents today.</p>
+      <div class="actions">
+        <a class="btn" href="resume/Chris-Giannascoli-Resume.pdf" download>Download r&eacute;sum&eacute; (PDF)</a>
+        <a class="btn-quiet" href="resume/Chris-Giannascoli-Resume-Plain.pdf" download>Plain PDF</a>
+        <a class="btn-quiet" href="resume/Chris-Giannascoli-Resume-Plain.docx" download>Word document</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="band band-accent" id="contact" aria-labelledby="contact-h">
+  <span class="contact-disc" aria-hidden="true"></span>
+  <div class="wrap contact reveal">
+    <h2 class="display mega contact-h" id="contact-h">Get in touch</h2>
+    <p class="contact-sub">I am located in Austin, Texas. Email is the most reliable way to reach me.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-action="copy-email" data-done="Email copied">Copy email address</button>
+      <a class="btn-quiet" href="mailto:chris@giannascoli.net">chris@giannascoli.net</a>
+      <a class="btn-quiet" href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a>
+      <a class="btn-quiet" href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a>
+      <a class="btn-quiet" href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="work/upstream-website.html">Upstream website</a></li>
+      <li><a href="work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="work/gathering.html">Gathering</a></li>
+      <li><a href="work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<!-- Under the end of the page. A visitor who keeps scrolling after the page has ended lifts it, and finds Mallow
+     (the mascot of one of the projects) running on his wheel for as long as they keep scrolling. -->
+<div class="encore" id="encore" aria-hidden="true" data-nosnippet>
+  <div class="encore-in wrap">
+    <p class="encore-line">Keep scrolling. Mallow runs while you do.</p>
+    <div class="encore-run">
+      <img class="encore-wheel" src="assets/img/work/mallow-wheel.webp" width="748" height="740" alt="" loading="lazy">
+      <img class="encore-mallow" src="assets/img/work/mallow-character.webp" width="605" height="622" alt="" loading="lazy">
+    </div>
+    <p class="encore-count"><span id="encore-m">0.0</span> metres run</p>
+  </div>
+</div>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "work/mallow.html"}]}</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

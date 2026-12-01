@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Clip Hunter: Local AI video pipeline | Chris Giannascoli</title>
+<meta name="description" content="An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.">
+<meta property="og:title" content="Clip Hunter: Local AI video pipeline | Chris Giannascoli">
+<meta property="og:description" content="An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/clip-hunter.html">
+<meta property="og:url" content="https://chris.giannascoli.net/work/clip-hunter.html">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Clip Hunter", "item": "https://chris.giannascoli.net/work/clip-hunter.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Clip Hunter", "description": "An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}}</script>
+</head>
+<body class="page-case" data-root="../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-clip-hunter; --vt-t: t-clip-hunter">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+    <h1 class="case-title">Clip Hunter</h1>
+    <p class="case-kind">Local AI video pipeline</p>
+    <p class="case-lede">An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Director and product owner. AI agents wrote the code.</dd></div>
+        <div><dt>Timeline</dt><dd>Built 18 to 20 November 2026. In use since.</dd></div>
+        <div><dt>Technology</dt><dd>Node.js, Python, ffmpeg, Ollama (Qwen3), Whisper</dd></div>
+        <div><dt>Status</dt><dd>In daily use. Public uploads await platform review.</dd></div>
+    </dl>
+  </header>
+  <figure class="case-cover case-cover-diagram wrap">
+    <div class="pipeline">
+      <div class="pipeline-head">
+        <img src="../assets/img/clip-hunter-icon.png" width="512" height="512" alt="Clip Hunter icon: a tall yellow frame around the highest bar of a chat activity chart.">
+        <p>One clip, from recording to finished file, on a single desktop computer.</p>
+      </div>
+      <ol class="pipeline-steps">
+        <li>Score the chat replay to find the moments viewers reacted to</li>
+        <li>Download only that segment of the recording</li>
+        <li>Locate the presenter's camera in the frame</li>
+        <li>Transcribe speech word by word with Whisper</li>
+        <li>Label who is speaking and tag sounds</li>
+        <li>Describe frames with a vision model</li>
+        <li>The director model identifies the setup, the event and the reaction</li>
+        <li>Check the cut for muted audio and restricted content</li>
+        <li>Render the vertical edit with captions</li>
+        <li>Check the output for faults and record a reviewer verdict</li>
+      </ol>
+    </div>
+    <figcaption>The pipeline. Interface screenshots are omitted because they contain other creators' footage.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="clip-hunter-s1">
+      <h2 id="clip-hunter-s1">Overview</h2>
+      <div class="prose">
+        <p>Clip Hunter is an unattended pipeline that finds notable moments in livestream recordings and edits them into captioned vertical video. It reads a stream's chat replay to locate the moments viewers reacted to, downloads only those minutes, and produces a finished clip for review.</p>
+        <p>One constraint shaped the whole design: everything runs locally. Speech recognition, speaker and sound labelling, frame description and the editorial decisions are all made by models running on one desktop computer. The specification states that the system must run with no cloud AI service at runtime.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s2">
+      <h2 id="clip-hunter-s2">My role and process</h2>
+      <div class="prose">
+        <p>I wrote the requirements, took the design specification through three revisions and judged the output. Claude Code agents built the system in stages, each on its own branch with tests run locally before merging. The first five stages merged within a single day.</p>
+        <p>From then on my ratings drove the work. I rate each clip good or bad and give a reason, and those ratings feed back into the system in three ways: as lessons the director model reads before its next cut, as examples for the reviewer, and as training data for a future fine-tune.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s3">
+      <h2 id="clip-hunter-s3">Evaluation</h2>
+      <dl class="figures">
+        <div><dt>Clips used to test the reviewer</dt><dd>202</dd></div>
+        <div><dt>Reviewer precision</dt><dd>82%</dd></div>
+        <div><dt>Required to be trusted</dt><dd>90%</dd></div>
+        <div><dt>Automated tests</dt><dd>448</dd></div>
+      </dl>
+      <dl class="components">
+        <div><dt>Director evaluation</dt><dd>Changes to the editing model are scored against six hand-labelled moments before any clip is re-rendered. Replaying 23 saved model answers through alternative cutting rules showed that an eight-second minimum lead-in scored 85 of 115 checks against 80, and reduced "starts too late" errors from 13 to 8.</dd></div>
+        <div><dt>Reviewer evaluation</dt><dd>An AI reviewer rates each clip, but it is not permitted to decide anything until at least 90% of the clips it calls good match my own ratings. Tested on 27 November 2026, it reached 82% and caught 88% of the clips I had rated bad. It therefore remains advisory.</dd></div>
+        <div><dt>A negative result, kept</dt><dd>A text-only "worth posting" score rated all six evaluation moments 9 or 10, including the dull one. The feature is switched off by default, with the reason recorded in the code.</dd></div>
+        <div><dt>Fine-tuning</dt><dd>A fine-tuning kit for the director model is built and smoke-tested, with about 10% of examples held back as a test set. It has not yet been run. The threshold is 150 approved examples, and 133 clips are approved so far.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s4">
+      <h2 id="clip-hunter-s4">Safeguards</h2>
+      <dl class="components">
+        <div><dt>Approval before posting</dt><dd>A clip is posted only after I rate it good. Unrated clips wait, and will continue to wait until the reviewer meets its trust threshold.</dd></div>
+        <div><dt>Muted recordings</dt><dd>Segments whose audio the platform has muted are detected before download and skipped.</dd></div>
+        <div><dt>Restricted content</dt><dd>A vision model checks the frames of every cut. Explicit frames are blurred, a clip that is mostly explicit is not made, and any flagged clip is excluded from automatic upload.</dd></div>
+        <div><dt>Unattended operation</dt><dd>Automatic runs start only within scheduled hours, stop when disk space is low, and report their health to a private channel.</dd></div>
+      </dl>
+      <p class="note">Operating figures: between 18 and 24 November 2026 the system produced 250 clips across 14 automated runs. I rated 204 of them, 133 good and 71 bad.</p>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s5">
+      <h2 id="clip-hunter-s5">Decisions and lessons</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>A misread data field</h3>
+          <p>Cuts kept landing just after the moment they were meant to show. The cause was a platform field that marks where a viewer's clip ends, which had been read as where it begins. Checking it against six hand-labelled moments confirmed the error.</p>
+        </div>
+        <div class="decision">
+          <h3>The wrong model variant</h3>
+          <p>The default vision model was a reasoning variant that took 30 seconds or more per batch. The instruction-tuned variant answered in about 2 seconds for the same work.</p>
+        </div>
+        <div class="decision">
+          <h3>Telling speakers apart</h3>
+          <p>Voice matching alone confused a presenter shouting with a second speaker. Adding stereo width as a second signal resolved it: a presenter's microphone is mono, while game audio and voice chat are mixed in stereo.</p>
+        </div>
+        <div class="decision">
+          <h3>Framing by context</h3>
+          <p>Motion tracking followed on-screen overlays and the presenter's own movement instead of the action. It was replaced by framing based on what the screen shows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s6">
+      <h2 id="clip-hunter-s6">Status</h2>
+      <div class="prose">
+        <p>The system runs daily on my own computer. Uploads to YouTube remain private until the platform completes its review of the application.</p>
+      </div>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../work/gathering.html" style="--vt-t: t-gathering"><span>Next project</span><strong>Gathering</strong><em>Released multiplayer mod</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="../work/upstream-website.html">Upstream website</a></li>
+      <li><a href="../work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="../work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="../work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="../work/gathering.html">Gathering</a></li>
+      <li><a href="../work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../work/mallow.html"}]}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

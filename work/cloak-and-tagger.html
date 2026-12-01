@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Cloak and Tagger: Multiplayer game on a custom engine | Chris Giannascoli</title>
+<meta name="description" content="A cooperative skating and graffiti game for two to eight players, built on a purpose-written Rust engine with a deterministic simulation and Steam networking.">
+<meta property="og:title" content="Cloak and Tagger: Multiplayer game on a custom engine | Chris Giannascoli">
+<meta property="og:description" content="A cooperative skating and graffiti game for two to eight players, built on a purpose-written Rust engine with a deterministic simulation and Steam networking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/cloak-and-tagger.html">
+<meta property="og:url" content="https://chris.giannascoli.net/work/cloak-and-tagger.html">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Cloak and Tagger", "item": "https://chris.giannascoli.net/work/cloak-and-tagger.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cloak and Tagger", "description": "A cooperative skating and graffiti game for two to eight players, built on a purpose-written Rust engine with a deterministic simulation and Steam networking.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}, "image": "https://chris.giannascoli.net/assets/img/work/cloak-night-combo.webp"}</script>
+</head>
+<body class="page-case" data-root="../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-cloak-and-tagger; --vt-t: t-cloak-and-tagger">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+    <h1 class="case-title">Cloak and Tagger</h1>
+    <p class="case-kind">Multiplayer game on a custom engine</p>
+    <p class="case-lede">A cooperative skating and graffiti game for two to eight players, built on a purpose-written Rust engine with a deterministic simulation and Steam networking.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Director. AI agents built the engine, art and documentation.</dd></div>
+        <div><dt>Timeline</dt><dd>4 to 25 November 2026, ongoing</dd></div>
+        <div><dt>Technology</dt><dd>Rust, wgpu, Rapier physics, Steamworks</dd></div>
+        <div><dt>Status</dt><dd>Private test builds. Build 30 is current.</dd></div>
+    </dl>
+  </header>
+  <figure class="case-cover wrap">
+    <img src="../assets/img/work/cloak-night-combo.webp" width="1600" height="900" alt="A cloaked wizard riding a glowing board through a skate park at night, with a combo counter, a heat meter and a timer reading two minutes fifty-eight until dawn.">
+    <figcaption>Skating at night: a combo in progress, with the heat meter and time remaining until dawn.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s1">
+      <h2 id="cloak-and-tagger-s1">Overview</h2>
+      <div class="prose">
+        <p>Cloak and Tagger is a cooperative game for two to eight players in the spirit of Jet Set Radio. A gang of wizards skates, grinds and sprays graffiti across a night-time skate park, and must secure its reputation points before dawn. Players draw their own tags and cloak designs inside the game and share them as short codes.</p>
+        <p>It runs on a purpose-built engine written in Rust over three weeks: 1,306 commits and approximately 283,000 lines across eight components.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s2">
+      <h2 id="cloak-and-tagger-s2">Why a custom engine</h2>
+      <div class="prose">
+        <p>The project's decision log records the reasoning: performance for a simulated world, the strictness of the Rust compiler as a safeguard for AI-written code, and automation hooks that let the agent inspect and test its own work. A browser-based engine was considered and rejected, and an established game engine was kept as the documented fallback.</p>
+        <p>When the project changed direction after early playtesting, the engine had to pass a networking test before it was retained. It passed.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s3">
+      <h2 id="cloak-and-tagger-s3">My role and process</h2>
+      <div class="prose">
+        <p>The project documents describe the arrangement directly: I am the director and do no coding. I set the direction, approve the design documents, play every test build and judge how the game feels. One Claude model coordinates the work, and others build the engine, the art and the documentation.</p>
+        <p>Every decision is logged with its date, its owner and its reason, and is labelled as mine, the lead agent's or still open. The repository holds 10 specifications and 33 implementation plans. Automation hooks allow the agent to position the camera, step the simulation and capture screenshots, so it can verify its own work before I see it.</p>
+        <p>I also adjusted the process as it ran. When a build was being produced after every fix, I consolidated them into fewer, larger builds. When review rounds multiplied without improving the result, I replaced them with broader reviews at milestones.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s4">
+      <h2 id="cloak-and-tagger-s4">Architecture</h2>
+      <dl class="components">
+        <div><dt>Simulation</dt><dd>113,000 lines. Runs without a graphics card at a fixed 120 updates per second, so every movement rule can be tested and replayed without opening a window.</dd></div>
+        <div><dt>Application</dt><dd>118,000 lines. Rendering, input, camera, audio, the drawing screen, the level editor and the animation studio.</dd></div>
+        <div><dt>Networking</dt><dd>17,000 lines. Each player sends position updates 30 times per second through the host. Other players are drawn slightly in the past along smoothed curves.</dd></div>
+        <div><dt>Supporting components</dt><dd>The drawing core, the visual style, the interface kit, the Steam integration and the character foundation.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>The simulation is built to produce identical results on Windows and macOS. Recorded replays are fingerprinted on every update and compared bit for bit, and a dedicated test fails the build if simulation code uses a platform-dependent mathematics function.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/cloak-drawing-screen.webp" aria-label="Enlarge: The in-game drawing screen for tags and cloaks."><img src="../assets/img/work/cloak-drawing-screen.webp" width="1600" height="900" alt="A pixel drawing tool showing a crown, an eye and sparkles on a magenta cloak, with a sixteen-colour palette, a gallery of saved tags and a live preview on a wizard." loading="lazy"></button>
+          <figcaption>The in-game drawing screen for tags and cloaks.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/cloak-level-editor.webp" aria-label="Enlarge: The level editor, with a street under construction."><img src="../assets/img/work/cloak-level-editor.webp" width="1600" height="900" alt="A level editor showing a street with buildings, lamps and benches, with a list of pieces to add, an outliner and budget meters." loading="lazy"></button>
+          <figcaption>The level editor, with a street under construction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s5">
+      <h2 id="cloak-and-tagger-s5">Quality</h2>
+      <dl class="figures">
+        <div><dt>Automated tests passing</dt><dd>3,466</dd></div>
+        <div><dt>Failing</dt><dd>0</dd></div>
+        <div><dt>Lines of Rust</dt><dd>283,000</dd></div>
+        <div><dt>Commits</dt><dd>1,306</dd></div>
+      </dl>
+      <dl class="components">
+        <div><dt>Simulated-network testing</dt><dd>A test harness runs simulated players over a simulated connection. It passed with eight players on a deliberately poor connection (120 milliseconds of delay and 5% packet loss) for ten minutes with voice enabled.</dd></div>
+        <div><dt>A real session</dt><dd>A 100-minute session with a second player over Steam recorded no synchronisation faults and no crashes.</dd></div>
+        <div><dt>Interface regression</dt><dd>The interface is compared against 1,600 reference images on every test run, on both Windows and macOS.</dd></div>
+        <div><dt>Playtest feedback as tests</dt><dd>Complaints from my own play sessions are encoded as automated tests, so a fixed problem cannot quietly return.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s6">
+      <h2 id="cloak-and-tagger-s6">Decisions and lessons</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Divergence between platforms</h3>
+          <p>The macOS build diverged from Windows in the 26th second of a test run. The cause was each platform's own mathematics library. The fix replaced them with a portable implementation, which reversed an earlier research recommendation.</p>
+        </div>
+        <div class="decision">
+          <h3>A precision defect, measured</h3>
+          <p>Characters were sinking slightly into the ground. Measurement traced it to a single 400-metre collision surface losing numerical precision. Dividing it into 100-metre tiles reduced the affected updates from 16,946 to 707.</p>
+        </div>
+        <div class="decision">
+          <h3>Overruling a fix</h3>
+          <p>After a tester used repeated wall kicks to reach extreme speeds, the lead agent capped the speed. I overruled the cap, because building speed through skill was the intended behaviour. The final rule is a boost that diminishes as speed rises.</p>
+        </div>
+        <div class="decision">
+          <h3>Rebuilding instead of tuning</h3>
+          <p>I rated the first skating model 2 out of 10. The lead agent concluded that tuning could not fix it, and the board was given a new movement model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s7">
+      <h2 id="cloak-and-tagger-s7">Selected screens</h2>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/cloak-eight-wizards.webp" aria-label="Enlarge: An eight-player session. The seven additional wizards are simulated copies used for testing."><img src="../assets/img/work/cloak-eight-wizards.webp" width="1600" height="900" alt="Eight wizards in differently coloured cloaks standing in a ring at night, with name tags, a timer and a reputation counter." loading="lazy"></button>
+          <figcaption>An eight-player session. The seven additional wizards are simulated copies used for testing.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/cloak-animation-studio.webp" aria-label="Enlarge: The built-in animation studio."><img src="../assets/img/work/cloak-animation-studio.webp" width="1600" height="900" alt="An animation tool editing a hand gesture, with a keyframe timeline, an easing dialog and sliders for each finger." loading="lazy"></button>
+          <figcaption>The built-in animation studio.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/cloak-day-one.webp" aria-label="Enlarge: The engine on its first day, 4 November 2026."><img src="../assets/img/work/cloak-day-one.webp" width="1600" height="900" alt="A small hooded figure standing on plain blue blocks under a night sky." loading="lazy"></button>
+          <figcaption>The engine on its first day, 4 November 2026.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/cloak-style-frame.webp" aria-label="Enlarge: The approved style frame. Concept art rendered by the agent, not an in-game capture."><img src="../assets/img/cloak-style-frame.webp" width="1800" height="1012" alt="A wizard in a pink cloak on a hover board beside a goblin in a number thirteen jersey, in front of a castle wall covered in graffiti." loading="lazy"></button>
+          <figcaption>The approved style frame. Concept art rendered by the agent, not an in-game capture.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="cloak-and-tagger-s8">
+      <h2 id="cloak-and-tagger-s8">Status</h2>
+      <div class="prose">
+        <p>Test build 30 is current. The level editor supports buildings, streets and street furniture, and terrain is in progress. Builds use Steam's test application identifier and remain private until the game has its own.</p>
+      </div>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../work/clip-hunter.html" style="--vt-t: t-clip-hunter"><span>Next project</span><strong>Clip Hunter</strong><em>Local AI video pipeline</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="../work/upstream-website.html">Upstream website</a></li>
+      <li><a href="../work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="../work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="../work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="../work/gathering.html">Gathering</a></li>
+      <li><a href="../work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../work/mallow.html"}]}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

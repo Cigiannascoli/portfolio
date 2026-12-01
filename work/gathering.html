@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Gathering: Released multiplayer mod | Chris Giannascoli</title>
+<meta name="description" content="An open-source card-table modification for Minecraft, released as version 1.0.0 on two mod loaders, in which hidden information never leaves the server.">
+<meta property="og:title" content="Gathering: Released multiplayer mod | Chris Giannascoli">
+<meta property="og:description" content="An open-source card-table modification for Minecraft, released as version 1.0.0 on two mod loaders, in which hidden information never leaves the server.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/gathering.html">
+<meta property="og:url" content="https://chris.giannascoli.net/work/gathering.html">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  d.classList.add('js');
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Gathering", "item": "https://chris.giannascoli.net/work/gathering.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gathering", "description": "An open-source card-table modification for Minecraft, released as version 1.0.0 on two mod loaders, in which hidden information never leaves the server.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Builds software by directing AI coding agents and helps teams adopt AI. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg"}, "image": "https://chris.giannascoli.net/assets/img/gathering-on-the-block.webp"}</script>
+</head>
+<body class="page-case" data-root="../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../index.html">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-gathering; --vt-t: t-gathering">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../index.html#work">Selected work</a></p>
+    <h1 class="case-title">Gathering</h1>
+    <p class="case-kind">Released multiplayer mod</p>
+    <p class="case-lede">An open-source card-table modification for Minecraft, released as version 1.0.0 on two mod loaders, in which hidden information never leaves the server.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Director, playtester and texture artist. AI agents wrote the code.</dd></div>
+        <div><dt>Timeline</dt><dd>21 August to 28 October 2026</dd></div>
+        <div><dt>Technology</dt><dd>Java 21, NeoForge and Fabric, Minecraft 1.21.1</dd></div>
+        <div><dt>Status</dt><dd>Released. Version 1.0.0, MIT license.</dd></div>
+    </dl>
+    <p class="case-links"><a href="https://www.curseforge.com/minecraft/mc-mods/gathering" rel="noopener">Gathering on CurseForge</a><a href="https://github.com/MeekTheSneak/Gathering" rel="noopener">Source on GitHub</a></p>
+  </header>
+  <figure class="case-cover wrap">
+    <img src="../assets/img/gathering-on-the-block.webp" width="854" height="480" alt="A two-player card game laid out on a felt table block in a Minecraft field, seen from above, with a hand of cards along the bottom of the screen.">
+    <figcaption>A two-player game on the table block. Unofficial fan content: card art belongs to Wizards of the Coast.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="gathering-s1">
+      <h2 id="gathering-s1">Overview</h2>
+      <div class="prose">
+        <p>Gathering lets up to eight players sit at a table inside Minecraft and play a trading-card game with real cards. It deliberately contains no rules engine: as at a physical table, the players move the cards and a game log records who did what. Around the table it adds booster packs, collections, drafts, trading, Swiss-format tournaments and replays.</p>
+        <p>It was released as version 1.0.0 on 28 October 2026 under the MIT license, for both of Minecraft's major mod loaders.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s2">
+      <h2 id="gathering-s2">Two design principles</h2>
+      <dl class="components">
+        <div><dt>No rules enforcement</dt><dd>The mod never decides whether a play is legal. The design brief describes this as permanent, not a limitation of an early version.</dd></div>
+        <div><dt>Hidden information stays on the server</dt><dd>The identity of a hidden card is never sent to a player who is not entitled to see it, so a modified game client has nothing to read.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s3">
+      <h2 id="gathering-s3">My role and process</h2>
+      <div class="prose">
+        <p>I directed the project, playtested it and produced its textures. Claude Code agents wrote the source code under written rules that I maintained in the repository. Four of those rules did most of the work:</p>
+      </div>
+      <ul class="points">
+        <li>Nothing is done until the quality gate passes, and nothing is reported as working that the gate has not confirmed.</li>
+        <li>A bug fix must include a test, and the test must be shown to fail without the fix.</li>
+        <li>Test counts are copied from the run that produced them, never recalled from memory.</li>
+        <li>A scripted run is not a human playtest and must never be described as one.</li>
+      </ul>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s4">
+      <h2 id="gathering-s4">Architecture</h2>
+      <dl class="components">
+        <div><dt>Core</dt><dd>84,000 lines. Pure game logic with no dependency on Minecraft: the game session, card zones, visibility rules, deck parsing and format validation. A build check fails if this module imports any game or loader code.</dd></div>
+        <div><dt>Common</dt><dd>82,000 lines. Minecraft-facing code shared by both loaders: items, blocks, network messages and server logic.</dd></div>
+        <div><dt>Loader modules</dt><dd>NeoForge, 37,000 lines, and Fabric, 2,000 lines. Registration, networking and platform integration.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>Every action is stored as an event, and the board is derived from the list of events. Undo, replay and saving all follow from that one decision.</p>
+        <p>Fairness is handled on the server. Shuffles are generated from a 32-byte secret that is never logged or transmitted, because the standard random number generator cannot represent every ordering of a 100-card deck. Dice are rolled on the server from a separate source, so that repeated rolls cannot reveal the shuffle secret.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/gathering-flat-board.webp" aria-label="Enlarge: The full-screen board."><img src="../assets/img/work/gathering-flat-board.webp" width="854" height="480" alt="A full-screen game board on turn one, with a hand of seven cards, zone counters and buttons to mulligan, shuffle, draw and untap." loading="lazy"></button>
+          <figcaption>The full-screen board.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/gathering-eight.webp" aria-label="Enlarge: Eight players at one table. Other players&#x27; hands show only as card backs."><img src="../assets/img/gathering-eight.webp" width="854" height="480" alt="An eight-player game header listing each player&#x27;s life total, above a fan of face-down cards." loading="lazy"></button>
+          <figcaption>Eight players at one table. Other players' hands show only as card backs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s5">
+      <h2 id="gathering-s5">Quality and security</h2>
+      <dl class="figures">
+        <div><dt>Unit tests at release</dt><dd>2,173</dd></div>
+        <div><dt>In-game tests at release</dt><dd>786</dd></div>
+        <div><dt>Stages in the quality gate</dt><dd>22</dd></div>
+        <div><dt>Commits</dt><dd>902</dd></div>
+      </dl>
+      <dl class="components">
+        <div><dt>One gate</dt><dd>A single 22-stage gate, including 18 static checks, must pass before any work is considered complete.</dd></div>
+        <div><dt>Security review</dt><dd>An internal review on 14 September 2026 found and closed two ways to create cards, a path for stealing a deck and a replay that revealed an opponent's deck during a match.</dd></div>
+        <div><dt>External audit</dt><dd>An outside audit produced 41 findings. When the repository claimed that forty were fixed, an independent re-check found 23 addressed, 15 partial, one regression and one not fixed. Several tests had exercised a helper function instead of the path a player actually takes. The remaining items were then worked through.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s6">
+      <h2 id="gathering-s6">Decisions and lessons</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>One gate, not two</h3>
+          <p>The two loaders originally had separate gates, so a passing result covered only one of them. An audit found the two disagreeing, and they were merged.</p>
+        </div>
+        <div class="decision">
+          <h3>Tests that never ran</h3>
+          <p>A check discovered that 14 property-based tests had never executed because of a quirk in the test framework, and one of them had been wrong for some time. A guard now fails the build if any test is silently skipped.</p>
+        </div>
+        <div class="decision">
+          <h3>Fairness over convenience</h3>
+          <p>Undoing a shuffle would hand a player knowledge of their deck order. Version 1.0.0 therefore requires every player's consent before a shuffle can be taken back.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s7">
+      <h2 id="gathering-s7">Selected screens</h2>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/gathering-reading-a-card.webp" aria-label="Enlarge: Reading a card in full."><img src="../assets/img/work/gathering-reading-a-card.webp" width="854" height="480" alt="An enlarged card with its type line and rules text, and a credit line for the card data source." loading="lazy"></button>
+          <figcaption>Reading a card in full.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/gathering-collection.webp" aria-label="Enlarge: A searchable collection."><img src="../assets/img/work/gathering-collection.webp" width="854" height="480" alt="A collection screen with a search box, colour and rarity filters, and stacks of owned cards." loading="lazy"></button>
+          <figcaption>A searchable collection.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../assets/img/work/gathering-tournament.webp" aria-label="Enlarge: Tournament standings."><img src="../assets/img/work/gathering-tournament.webp" width="854" height="480" alt="A tournament standings table with points, win and loss records and tie-break percentages." loading="lazy"></button>
+          <figcaption>Tournament standings.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="gathering-s8">
+      <h2 id="gathering-s8">Status</h2>
+      <div class="prose">
+        <p>Version 1.0.0 is published on CurseForge, with the source on GitHub. No download figures are recorded in the project, and none are claimed here.</p>
+      </div>
+      <p class="notice">Gathering is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC. Card data and images courtesy of Scryfall. Not an official Minecraft product.</p>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../work/mallow.html" style="--vt-t: t-mallow"><span>Next project</span><strong>Mallow</strong><em>Usage monitor for Claude Code</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Chris Giannascoli</p>
+      <p>Austin, Texas</p>
+      <p><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    </div>
+    <ul class="footer-list" aria-label="Projects">
+      <li><a href="../work/upstream-website.html">Upstream website</a></li>
+      <li><a href="../work/second-opinion.html">Second Opinion</a></li>
+      <li><a href="../work/cloak-and-tagger.html">Cloak and Tagger</a></li>
+      <li><a href="../work/clip-hunter.html">Clip Hunter</a></li>
+      <li><a href="../work/gathering.html">Gathering</a></li>
+      <li><a href="../work/mallow.html">Mallow</a></li>
+    </ul>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Designed from my own LinkedIn banner and built by directing Claude Code.</p>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu" data-lenis-prevent>
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image" data-lenis-prevent>
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../work/upstream-website.html"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../work/second-opinion.html"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../work/cloak-and-tagger.html"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../work/clip-hunter.html"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../work/gathering.html"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../work/mallow.html"}]}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>
