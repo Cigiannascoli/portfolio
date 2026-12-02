@@ -221,9 +221,9 @@ The site is in review before launch.
 
 https://chris.giannascoli.net/work/claude-rollout/
 
-I led the rollout of Claude at Vendidit: took ownership of the company account, connected it to the documents and systems the team works in, wrote a guide for each product, and trained the sales team and its managers to use it.
+I led the rollout of Claude at Vendidit. I connected it to the documents and systems the team works in, wrote a guide for each product, and trained the sales team and its managers to use it.
 
-- Role: Owner of the company Claude account. I lead seats, connected sources, guides, training and support.
+- Role: Owner of the company Claude account. I handle seats, the connected systems, guides, training and support.
 - Timeline: August 2026 to present
 - Tools: Claude, SharePoint, Notion, HubSpot, Granola, ZoomInfo, Slack
 - Status: Ongoing. A third class of account executives starts in December.
@@ -234,23 +234,23 @@ I led the rollout of Claude at Vendidit: took ownership of the company account, 
 
 - Vendidit had a company Claude account that only its engineers used. Sales had no defined use for it.
 - From August 2026 I led the rollout. I connected Claude to our documents and sales systems, built the shared project where reps ask their questions, wrote a guide for each product, and trained 2 classes of account executives along with my managers and other colleagues.
-- The company now gets far more done in a day. Product and pricing answers no longer wait on another person, and research and first drafts are done faster with Claude.
+- The company now gets far more done in a day. Reps get product and pricing answers without waiting on another person, and research and first drafts take less time.
 
 ### Overview
 
 Vendidit sells visual intelligence for physical assets to the public sector, insurers, and retail and logistics companies. In August 2026 it hired its first class of account executives, who needed to answer product and pricing questions within days of starting.
 
-On 3 August I took ownership of the company Claude account and set out to make it the team's first stop for product facts and prospect research. I built the pieces by directing Claude and checked its work myself.
+On 3 August I became owner of the company Claude account and set out to make it the team's first stop for product facts and prospect research. I built the pieces by directing Claude and checked its work myself.
 
-The rollout began with the account executives and spread from there. My managers and other colleagues took up Claude through the same guides and training sessions.
+The rollout began with the account executives and spread to my managers and other colleagues.
 
 ### Impact
 
-The rollout sharply increased how much the company gets done in a day. Before it, nobody outside engineering used Claude. A rep with a product or pricing question needed the right person or the right document, and research and first drafts were done without it. Now each person asks Claude, which reads the 5 systems the team works in and answers from current material.
+The rollout sharply increased how much the company gets done in a day. Before it, a rep with a product or pricing question needed the right person or the right document, and research and first drafts were done without Claude. Now each person asks Claude, which reads the 5 systems the team works in and answers from current material.
 
 The change reached beyond the sales team. My managers and other colleagues learned to use Claude in the training sessions I ran with each class, and they now use it in their own work.
 
-Usage is not metered on the account, so I have no single figure for the increase. The evidence is in what the team produces and in what colleagues report.
+Usage is not metered on the account, so I have no single figure for the increase. This is what I can point to.
 
 - **Answers without waiting**: Reps answer product and pricing questions themselves by asking Ask Vendidit, the shared project I built on the knowledge base. That was the goal set before the first class arrived, and it keeps those questions off a manager's desk.
 - **Adoption**: By November every seat on the account was in use, and each new class of reps has needed more.
@@ -269,7 +269,7 @@ Usage is not metered on the account, so I have no single figure for the increase
 
 | Area | What I did | What others did |
 | --- | --- | --- |
-| Account ownership | Took ownership of the account on 3 August. Requested and assigned seats ahead of each class. | A colleague administered the account before me and granted owner rights. Finance approves seat spending. |
+| Account ownership | Became account owner on 3 August. Requested and assigned seats ahead of each class. | A colleague administered the account before me and granted owner rights. Finance approves seat spending. |
 | Knowledge sources | Set Notion as the quick-facts layer and SharePoint as the full library, then added HubSpot, Granola and ZoomInfo. Built Ask Vendidit, the shared project where reps ask questions against all of it. | A sales lead supplied product documents. The company's Microsoft 365 administrator approved the Microsoft connector. |
 | Product guides | Planned a Claude guide for each product. In November I directed a full audit and rewrite, and reviewed every page. | Claude drafted and edited the pages under my direction. |
 | Training | Ran the Claude training session for the first class, set up each new rep's tools, and took the second class through Claude. | My manager and a sales lead ran the sales training. |
@@ -278,7 +278,7 @@ Usage is not metered on the account, so I have no single figure for the increase
 
 ### The plan
 
-The rollout covered everyone with a seat, starting with the account executives. The goal I set in August was that a rep could answer product and pricing questions without help.
+The rollout covered everyone with a seat, starting with the account executives. The goal, set in August, was that a rep could answer product and pricing questions without help.
 
 1. 3 to 17 August: owner access, Notion and SharePoint connected, a guide planned for each product, and setup material and a training session for the first class.
 2. 17 August to October: support while reps learned the tools. HubSpot was connected by 3 September, ZoomInfo by 24 September and Granola by 12 October.
@@ -291,7 +291,7 @@ The rollout covered everyone with a seat, starting with the account executives. 
 
 ### Communications
 
-Adoption depended on communication more than on software. These are the pieces I wrote or ran, who each was for, and what it had to achieve.
+Most of the work of getting people to use Claude was explaining it. These are the pieces I wrote or ran.
 
 | Piece | Audience | When | Goal |
 | --- | --- | --- | --- |
@@ -336,8 +336,8 @@ Weekly use and time saved are the next measures I want in place.
 
 - **Claude repeats what it finds**: In November one product guide still pointed reps to old pricing. Guides have to change when prices do, which is why archived pages now carry a label and guides link only to current files.
 - **Check access from someone else's seat first**: The sales dashboard needed a seat that not every reader had, and the design system worked only in my own chats. Both took a second attempt.
-- **Start from a problem people already have**: The brand kit skill fixed something colleagues were stuck on, and it was taken up straight away. A skill I built ahead of demand was not.
-- **Most support is about connections**: The requests I can find were rarely about prompting. They were about a connector pointing at the wrong account, or one that had expired.
+- **Start from a problem people already have**: The brand kit skill fixed something colleagues were stuck on, and people started using it right away. A skill I built before anyone asked for it did not catch on.
+- **Most support is about connections**: Most of the requests I can find were about a connector pointing at the wrong account, or one that had expired. Few were about prompting.
 
 ## Sales communications: Sales materials, training and brand system, at Vendidit
 
@@ -354,7 +354,7 @@ I produce the material Vendidit's sales team sells with and trains on: one-pager
 
 ### In short
 
-- I produce the material Vendidit's sales team sells with and trains on, and I keep it current.
+- I make Vendidit's sales and training material and keep it current.
 - Since August 2026 that has meant a 15-document sales set for one product, battlecards, customer decks and videos, partner kits, the training material for 2 classes of new reps, and the brand design system.
 - The material is used in front of customers. One company leader said my customer videos saved him 3 meetings, and a prospect that received a deck and a video from this set has since approved Vendidit as a vendor.
 
@@ -362,13 +362,13 @@ I produce the material Vendidit's sales team sells with and trains on: one-pager
 
 Vendidit sells several products, each to a different buyer. Every product needed its own sales material, and each class of new reps needed training built on that material.
 
-I do the writing, the design and the video myself, by directing AI tools and editing every piece before it goes out. Most of the set is mine from the first draft. A few sales documents began as a draft from one of my managers, which I then rebuilt. When a product, a price or a message changes, I update the set so it stays current.
+I do the writing, the design and the video myself, by directing AI tools and editing every piece before it goes out. Most of the set is mine from the first draft. A few sales documents began as a draft from one of my managers, which I then rebuilt. When a product or a price changes, I update the set.
 
 ### Impact
 
 - **Customer videos**: I produced walkthrough videos of 2 warehouse processes for a logistics customer. One of the company's leaders said, "Those videos honestly saved me 3 meetings worth of effort," and asked for another for his next round of outreach. One of my managers now gives the customer videos to new reps as their introduction to the product.
-- **A customer's request, answered on video**: A manufacturing prospect asked to see the solution working. I produced the video, and the colleague who designed the product called it "a great sales asset". When the customer could not open the first link, I moved the videos to unlisted links the same week. The customer watched it on 3 November, received the first version of an agreement the next day, and has since approved Vendidit as a vendor.
-- **Decks that went straight to customers**: I rebuilt the pilot walkthrough deck for that prospect, and one of my managers sent it to the customer the following day. Of a sales deck for an industrial prospect, he said it was the kind of thing he had wanted all along, and forwarded it to the client.
+- **A customer's request, answered on video**: A manufacturing prospect asked to see the solution working. I produced the video, and the colleague who designed the product called it "a great sales asset." When the customer could not open the first link, I moved the videos to unlisted links the same week. The customer watched it on 3 November, received the first version of an agreement the next day, and has since approved Vendidit as a vendor.
+- **Decks that went straight to customers**: I rebuilt the pilot walkthrough deck for that prospect, and one of my managers sent it to the customer the following day. He said a sales deck I made for an industrial prospect was the kind of thing he had wanted all along, and he forwarded it to the client.
 - **A faster start for new reps**: The second class booked 6 demos and had about 50 connected calls in its first 2 days, which my manager compared to about 3 weeks of the first class's work. He credits better hiring first. My part was the rebuilt training documents, each rep's seed list, the HubSpot setup and the search handout.
 
 ### Sales materials
@@ -386,7 +386,7 @@ I do the writing, the design and the video myself, by directing AI tools and edi
 | Walkthrough videos and an interactive product demo | Prospects and website visitors | October to November | Show the product without a live demo |
 | A video of the proposed solution, produced in Higgsfield | A manufacturing prospect | October | Answer the customer's request to see it working |
 
-3 rules hold across the set. Prices stay out of anything a prospect sees. Where research could not confirm a fact about a competitor, it became a discovery question for reps to ask. New material leads with the company's lead term, visual intelligence.
+The set follows 3 rules. Prices stay out of anything a prospect sees. Where research could not confirm a fact about a competitor, it became a discovery question for reps to ask. New material leads with the company's lead term, visual intelligence.
 
 I edit every piece after Claude drafts it. One battlecard needed a second full pass to remove copy that read as machine-written.
 
@@ -396,13 +396,13 @@ My manager runs the classes. I build the material and run the tools sessions.
 
 - **First class, August**: A SharePoint sales library, the Notion knowledge base, a Claude guide for each product, target account lists loaded for each rep, and a Claude training session that I ran.
 - **What the first class taught us**: In our October review, my manager and I agreed that the first class got too much detail too early, and one rep found the pitch ran long. The second class was built around an opener of 60 to 90 seconds.
-- **Second class, November**: A week before it started I reviewed every class document, corrected factual errors and rebuilt 12 documents that were missing. Each rep received a binder for their own product, a seed list of 75 contacts and a ZoomInfo search handout. I ran the HubSpot session.
+- **Second class, November**: A week before it started I reviewed every class document and corrected the factual errors. I also rebuilt the 12 documents that were missing. Each rep received a binder for their own product, a seed list of 75 contacts and a ZoomInfo search handout. I ran the HubSpot session.
 - **The search handout**: It took several versions. One rewrite returned no results, because ZoomInfo rejects grouped title searches. The current version has 32 searches, each checked against the live tool.
 - **Third class, December**: I lead sections of the schedule my manager built.
 
 ### Brand design system
 
-1. August: a style guide and templates in Dropbox, so documents from different authors matched. A colleague called it a meaningful step toward consistency.
+1. August: a style guide and templates in Dropbox, so documents from different authors matched. A colleague called it a step toward consistency.
 2. September: a color guide built from the live website's own color values, plus a copy audit of the whole site.
 3. October: where the live sites and the brand guide draft disagreed, I followed the guide.
 4. November: design systems in Claude for the company and 3 of its products.
