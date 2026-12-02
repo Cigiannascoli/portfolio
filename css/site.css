@@ -227,7 +227,8 @@ strong { font-weight: 650; }
 .case-hero { padding-top: clamp(40px, 6vw, 96px); padding-bottom: clamp(40px, 5vw, 72px); }
 .crumb { margin-bottom: var(--sp-4); }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-underline-offset: .5em; }
-.case-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-case); line-height: .98; letter-spacing: var(--display-track); text-transform: uppercase; text-wrap: balance; width: fit-content; }
+/* The title never outgrows a narrow screen: 9vw keeps a 14-letter word such as COMMUNICATIONS inside a phone's width. */
+.case-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: min(var(--t-case), 9vw); overflow-wrap: break-word; line-height: .98; letter-spacing: var(--display-track); text-transform: uppercase; text-wrap: balance; width: fit-content; }
 .case-kind { margin-top: var(--sp-3); font-style: italic; color: var(--teal-deep); }
 .case-lede { margin-top: var(--sp-3); max-width: 30em; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.28; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
 .case-meta { margin-top: var(--sp-5); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-3) var(--sp-4); }
@@ -325,7 +326,7 @@ strong { font-weight: 650; }
 .case-next { margin-top: var(--sp-6); margin-bottom: var(--band); }
 .case-next a { display: grid; gap: 10px; justify-items: start; padding-block: var(--sp-5); border-block: 1px solid var(--rule-strong); color: var(--ink); text-decoration: none; }
 .case-next span { font-family: var(--font-display); font-weight: 400; font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
-.case-next strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-display); line-height: 1; letter-spacing: var(--display-track); text-transform: uppercase; transition: color var(--dur-small) ease; }
+.case-next strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: min(var(--t-display), 9vw); overflow-wrap: break-word; line-height: 1; letter-spacing: var(--display-track); text-transform: uppercase; transition: color var(--dur-small) ease; }
 .case-next em { color: var(--ink-muted); }
 .case-next a:hover strong { color: var(--coral-deep); }
 

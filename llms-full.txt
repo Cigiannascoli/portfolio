@@ -48,10 +48,10 @@ Vendidit, business development team
 May 2026 to present. I handle the team's sales materials, training, systems and AI adoption. Customer names are left out.
 
 ### AI rollout
-Led the company-wide rollout of Claude: set up the workspace, connected it to the document libraries in SharePoint and Notion, and wrote the staff guidance.
+Led the company-wide rollout of Claude: set up the workspace, connected it to the document libraries in SharePoint and Notion, and wrote the staff guidance. Read the case study (https://chris.giannascoli.net/work/claude-rollout/).
 
 ### Sales materials and brand
-Write and design one-pagers, competitor comparisons and customer presentations, and am building the product website and its interactive tour (https://chris.giannascoli.net/work/upstream-website/). Built a brand design system so anyone on the team can produce consistent documents.
+Write and design one-pagers, competitor comparisons and customer presentations, and am building the product website and its interactive tour (https://chris.giannascoli.net/work/upstream-website/). Built a brand design system so anyone on the team can produce consistent documents. Read the case study (https://chris.giannascoli.net/work/sales-communications/).
 
 ### Training and systems
 Train each new class of sales hires on the tools and the process. Administer HubSpot and ZoomInfo: permissions, pipelines, workflows, lead routing and reporting.
@@ -216,6 +216,187 @@ I set the structure and message of the site and directed Claude through its desi
 ### Status
 
 The site is in review before launch.
+
+## Claude rollout: AI adoption for a sales team, at Vendidit
+
+https://chris.giannascoli.net/work/claude-rollout/
+
+I took over Vendidit's company Claude account, connected it to the team's documents and sales systems, wrote a guide for each product, and set up each new class of account executives to use it.
+
+- Role: Owner of the company Claude account: seats, connected sources, guides, onboarding and support.
+- Timeline: August 2026 to present
+- Tools: Claude, SharePoint, Notion, HubSpot, Granola, ZoomInfo, Slack
+- Status: Ongoing. A third class of account executives starts in December.
+
+[Picture: A diagram: five systems, SharePoint, Notion, HubSpot, Granola and ZoomInfo, each connected by a line to Claude, which leads on to product facts and prospect research for every account executive.] The setup, drawn as a diagram: the 5 systems Claude reads at Vendidit, and what the sales team uses it for.
+
+### In short
+
+- Vendidit had a company Claude account, but no defined use for it in sales.
+- I took ownership in August 2026, connected it to our documents and sales systems, wrote a Claude guide for each product and set up 2 classes of account executives to use it.
+- Every current account executive now has a seat, and Claude can read 5 of the systems the team works in.
+
+### Overview
+
+Vendidit sells visual intelligence for physical assets to the public sector, insurers, and retail and logistics companies. In August 2026 it hired a class of account executives who needed to answer product and pricing questions within days of starting.
+
+On 3 August I became an owner of the company Claude account. Since then I have made it the place reps go for product facts and prospect research. I built most of the pieces by directing Claude, then checked its work.
+
+### Where things stood before
+
+- The account existed, but nobody had decided what it was for. In the company's own list of software, the entry for how Claude was used held a question mark.
+- Sales knowledge sat in Notion pages. In mid-August I reorganized them and mirrored them in a SharePoint sales folder.
+- A class of new account executives was 2 weeks from starting.
+
+### My role
+
+| Area | What I did | What others did |
+| --- | --- | --- |
+| Account admin | Became owner on 3 August. Requested seats ahead of each class. | A colleague ran the account before me and gave me owner rights. Finance approves seat spending. |
+| Knowledge sources | Set Notion as the quick-facts layer and SharePoint as the full library. Later added HubSpot, Granola and ZoomInfo. | A sales lead supplied product documents. The company's Microsoft 365 administrator approved the Microsoft connector. |
+| Product guides | Planned one Claude guide for each product. In November I had Claude audit and rewrite them, then reviewed each one. | Claude drafted and edited the pages under my direction. |
+| Onboarding | Set up each new rep's tools and took the November class through Claude. | My manager and a sales lead ran the sales training. |
+| Support | Answered Claude questions in Slack and in person. Fixed connector problems. | Reps raised questions as they came up. |
+| Skills and tools | Built a brand kit skill, a meeting-notes skill and a sales dashboard by directing Claude. | Claude wrote the skill files and the dashboard code. I tested them. |
+
+### The plan
+
+The scope was everyone with a seat, account executives first. The goal I set in August was that reps could answer product and pricing questions on their own.
+
+1. 3 to 17 August: owner access, Notion and SharePoint connected, a guide planned for each product, and setup material for the first class.
+2. 17 August to October: support while reps learned the tools. HubSpot was connected by 3 September, ZoomInfo by 24 September and Granola by 12 October.
+3. 27 October to 11 November: seats for the second class, a full audit of the knowledge base on 9 November, then onboarding.
+4. 16 November onward: usage guidance, a fix for the design system, and seats for the December class.
+
+- **Approvals**: Finance for seats, 3 leaders for pricing before it went into Claude, and the Microsoft 365 administrator for the Microsoft connector.
+- **Risks I planned for**: A rep repeating a price or a competitor claim from an out-of-date document. Customer data or contract terms pasted into a prompt. ZoomInfo credits spent by automated pulls. Usage limits stopping someone in the middle of a task. Archived material read as current.
+- **Left out on purpose**: New infrastructure for analysing sales calls. In October the team agreed to do that with the Claude subscription it already had.
+
+### Communications
+
+A rollout is mostly communication. These are the pieces I wrote or ran, who each was for, and what it had to achieve.
+
+| Piece | Audience | When | Goal |
+| --- | --- | --- | --- |
+| A Claude guide for each product, in Notion | Account executives | Planned 12 August, rewritten 9 November | Tested prompts for each stage of a call, plus a list of things never to do |
+| Setup material, as a presentation | The first class of reps | 13 August | Get reps using Claude before their first calls |
+| Connector walkthrough, as a live session | One colleague | 14 August | Connect Outlook so Claude could read calendars |
+| HubSpot connector notice, in Slack | Reps and sales leads | 3 September | Have each rep turn on HubSpot in their own Claude |
+| ZoomInfo credit tip, in Slack | Reps and sales leads | 24 September | Copy contacts without spending credits |
+| A copy-and-paste prompt, in Slack | One rep | 22 October | Let the rep repair their own email sequences |
+| The Claude section of the knowledge base procedure | All staff | 9 November | Prompt rules, and what never goes into a prompt |
+| Tech stack onboarding, in person | The second class of reps | 11 November | Set up SharePoint, Claude and the related tools |
+| Usage guidance, in Slack | The sales team | 16 November | Match the model to the task so nobody runs out of usage mid-task |
+| Dashboard emails | Leadership | 17 November | Share the sales board and how to open it |
+
+### How decisions were made
+
+| Decision | What it rested on | What it changed |
+| --- | --- | --- |
+| Split quick facts from full documents | Reps need short answers on calls and full documents for research. | Claude checks Notion first and SharePoint for depth. |
+| One guide for each product | Each product has its own buyer, price sheet and claims to check. | Reps copy a tested prompt and swap in the details. |
+| Archive old material with labels | One guide still pointed reps to an August playbook with old pricing. | Archived pages carry a label and a banner. Guides link to current files only. |
+| Handle usage limits with model choice | Limits apply to each person, and everyday questions were using them up. | A lighter model for everyday tasks, with the larger one kept for hard ones. |
+| Host the dashboard outside Claude | The board needed a Claude seat connected to HubSpot, which not every reader had. | Readers got a link that works without a login. |
+| Require the brand kit skill | Only the owner's chats could read the design system's files. | Anyone with a seat gets the real colours, fonts and logos. |
+
+### Results
+
+| Measure | Before | Now |
+| --- | --- | --- |
+| Account executives with a seat | None | Every current account executive |
+| Systems Claude can read | None recorded | 5: SharePoint, Notion, HubSpot, Granola and ZoomInfo |
+| Claude guides, one for each product | 0 | 5 live |
+| Classes of account executives set up on Claude | 0 | 2, with a third starting in December |
+| Skills and tools built for the team | 0 | A brand kit skill, a meeting-notes skill and a sales dashboard |
+
+The account's admin pages have no activity report, so these are counts of seats, sources and guides. Weekly use and time saved are the next things I want measured.
+
+### What I learned
+
+- **Claude repeats what it finds**: In November one product guide still pointed reps to old pricing. Guides have to change when prices do, which is why archived pages now carry a label and guides link only to current files.
+- **Check access from someone else's seat first**: The sales dashboard needed a seat that not every reader had, and the design system worked only in my own chats. Both took a second attempt.
+- **Start from a problem people already have**: The brand kit skill fixed something colleagues were stuck on, and it was picked up straight away. A skill I built ahead of demand was not.
+- **Most support is about connections**: The requests I can find were rarely about prompting. They were about a connector pointing at the wrong account, or one that had expired.
+
+## Sales communications: Sales materials, training and brand system, at Vendidit
+
+https://chris.giannascoli.net/work/sales-communications/
+
+I write and design the material Vendidit's sales team sells with and trains on: one-pagers, battlecards, customer decks, partner kits, training material for each class of new reps, and the brand design system.
+
+- Role: Writer and designer of sales materials, training material and brand assets for the sales team.
+- Timeline: August 2026 to present
+- Tools: Claude and its design systems, Word, PowerPoint, SharePoint, Notion, Dropbox, Higgsfield
+- Status: Ongoing. A product demo deck is in progress, and the next class starts in December.
+
+[Picture: An illustration of the set: a one-pager, a battlecard with a comparison grid, a customer deck slide and a row of brand colour swatches, above a double rule and the words one set, kept current.] The kinds of piece in the set, drawn as an illustration. The real documents are internal or carry customer details.
+
+### In short
+
+- I write and design the material Vendidit's sales team sells with and trains on.
+- Since August 2026 that has covered one-pagers, battlecards, customer decks, partner kits, training material for 2 classes of new reps, and the brand design system.
+- Reps now find current material in one SharePoint library, and out-of-date files are labelled as archived.
+
+### Overview
+
+Vendidit sells several products, each to a different buyer. Every product needed its own sales material, and new reps needed training built on that material.
+
+I write and design much of it by directing Claude, then edit each piece myself. Some pieces I wrote from the start and some I rebuilt from a colleague's draft. I also keep the set current when a product, a price or a message changes.
+
+### Sales materials
+
+| Piece | Audience | When | Purpose |
+| --- | --- | --- | --- |
+| A one-pager, a trifold and a demo deck in 2 versions for Upstream | Prospects | August | First meetings, for 2 operating models |
+| The Upstream sales set, including a competitive battlecard, persona maps and an internal pricing sheet | Reps | September | One source for positioning and price |
+| A partner kit: overview, capability sheets, talk track and a case study | Channel partners | September | Material a partner can present without us |
+| Discovery questions and a walkthrough deck | A manufacturing prospect | August to September | Scope a pilot |
+| A sales deck | An industrial prospect | September | Support a proposal |
+| Market one-pagers and email templates | Reps and prospects in 2 markets | October | Outreach written for each market |
+| Battlecards with a competitor grid | Reps | October | Answer competitor questions on calls |
+| Partner 2-pagers, with a PowerPoint version | Partners and the companies they introduce | October | Explain the product in a partner's meeting |
+| Walkthrough videos and an interactive product demo | Prospects and website visitors | October to November | Show the product without a live demo |
+
+3 rules run through the set. Prices stay out of anything a prospect sees. Where research could not confirm a fact about a competitor, it became a discovery question for reps to ask. New material leads with the company's lead term, visual intelligence.
+
+I edit every piece after Claude drafts it. One battlecard needed a second full pass to remove copy that read as machine-written.
+
+### Training new sales hires
+
+My manager runs the classes. I build the material and run the tools sessions.
+
+- **First class, August**: A SharePoint sales folder, the Notion knowledge base, a Claude guide for each product, and target account lists loaded for each rep.
+- **What the first class taught us**: In our October review, my manager and I agreed that the first class got too much detail too early, and one rep found the pitch ran long. The second class was built around an opener of 60 to 90 seconds.
+- **Second class, November**: A week before it started I reviewed every class document, corrected factual errors and rebuilt 12 documents that were missing. Each rep got a binder for their own product, a seed list of 75 contacts and a ZoomInfo search handout. I ran the HubSpot session.
+- **The search handout**: It took several versions. One rewrite returned no results, because ZoomInfo rejects grouped title searches. The current version has 32 searches, each checked against the live tool.
+- **Third class, December**: I lead sections of the schedule my manager built.
+
+### Brand design system
+
+1. August: a style guide and templates in Dropbox, so documents from different authors matched. A colleague called it a meaningful step toward consistency.
+2. September: a colour guide built from the live website's own colour values, plus a copy audit of the whole site.
+3. October: where the live sites and the brand guide draft disagreed, I followed the guide.
+4. November: design systems in Claude for the company and 3 of its products.
+5. Later in November: colleagues could not open those design systems from their own seats, so I packaged the logos, fonts and colours into a brand kit and a skill that every seat now has.
+
+### Results
+
+| Measure | Figure |
+| --- | --- |
+| The Upstream sales set I assembled by late September | 15 documents, 169 pages |
+| Missing class documents found and rebuilt before the second class | 12 |
+| Prospect searches in the handout new reps use | 32, each returning results |
+| Design systems set up in Claude | 4 |
+| Classes of new reps supported | 2, with a third in December |
+
+Deals, reply rates and rep ramp time have not been tied to individual pieces, so I don't claim any.
+
+### What I learned
+
+- **New reps need less at the start**: The first class got complex product detail before the basics were solid, and the pitch ran long. The second class started from a short opener.
+- **Review the whole set before each class**: The November review found 12 missing documents a week before reps arrived.
+- **Test shared tools from another person's account**: The design systems worked for me and failed for colleagues, which is how the brand kit came about.
 
 ## Second Opinion: AI companions for Minecraft
 

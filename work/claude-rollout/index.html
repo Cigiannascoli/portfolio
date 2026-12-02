@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="portfolio-build">
+<title>Claude rollout: AI adoption for a sales team, at Vendidit | Chris Giannascoli</title>
+<meta name="description" content="I took over Vendidit&#x27;s company Claude account, connected it to the team&#x27;s documents and sales systems, wrote a guide for each product, and set up each new class of account executives to use it.">
+<meta property="og:title" content="Claude rollout: AI adoption for a sales team, at Vendidit | Chris Giannascoli">
+<meta property="og:description" content="I took over Vendidit&#x27;s company Claude account, connected it to the team&#x27;s documents and sales systems, wrote a guide for each product, and set up each new class of account executives to use it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Giannascoli">
+<meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg?v=6276875e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://chris.giannascoli.net/work/claude-rollout/">
+<meta property="og:url" content="https://chris.giannascoli.net/work/claude-rollout/">
+<meta name="theme-color" content="#EFE7DA">
+<!-- For AI assistants and other tools: this whole site is also published as plain text at https://chris.giannascoli.net/llms-full.txt (short version: https://chris.giannascoli.net/llms.txt). -->
+<link rel="alternate" type="text/plain" href="../../llms-full.txt" title="This site as plain text">
+<link rel="icon" href="../../assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add(gl ? 'webgl' : 'no-webgl');
+  // A browser driven by a program (a crawler, a screenshot or PDF service, an AI agent) gets the finished page at once:
+  // nothing waits on an animation or on scrolling. Adding ?motion=1 to the address turns the motion back on for testing.
+  var robot = navigator.webdriver && !/[?&]motion=1/.test(location.search);
+  d.classList.add(robot ? 'still' : 'js');   // "js" is what lets parts of the page start hidden and animate in
+  if (!robot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('anim');   // the page will move; js/motion.js adds "motion-ready" once it has set the scenes up
+    setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('anim'); }, 4500);   // if the motion library never arrives, show the still page
+  }
+})();
+</script>
+<link rel="preload" href="../../assets/fonts/LemonMilk-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="../../assets/fonts/C059-Roman.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Claude rollout", "item": "https://chris.giannascoli.net/work/claude-rollout/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude rollout", "description": "I took over Vendidit's company Claude account, connected it to the team's documents and sales systems, wrote a guide for each product, and set up each new class of account executives to use it.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Manages projects and communications, builds software by directing AI coding agents and rolls AI out to teams. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["Project management", "Communications", "AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg?v=6276875e"}, "image": "https://chris.giannascoli.net/assets/img/work/claude-rollout.webp"}</script>
+</head>
+<body class="page-case" data-root="../../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="../../">Chris Giannascoli</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../#approach">AI approach</a>
+      <a href="../../#work">Work</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#design">Design</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-quiet header-copy" href="../../resume/Chris-Giannascoli-Resume.pdf" download>R&eacute;sum&eacute;</a>
+      <button class="btn btn-small" type="button" data-action="open-jump" aria-haspopup="dialog">
+        <span class="jump-label-wide">Menu</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case" style="--vt-m: m-claude-rollout; --vt-t: t-claude-rollout">
+  <header class="case-hero wrap">
+    <p class="crumb"><a href="../../#work">Selected work</a></p>
+    <h1 class="case-title">Claude rollout</h1>
+    <p class="case-kind">AI adoption for a sales team, at Vendidit</p>
+    <p class="case-lede">I took over Vendidit's company Claude account, connected it to the team's documents and sales systems, wrote a guide for each product, and set up each new class of account executives to use it.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Owner of the company Claude account: seats, connected sources, guides, onboarding and support.</dd></div>
+        <div><dt>Timeline</dt><dd>August 2026 to present</dd></div>
+        <div><dt>Tools</dt><dd>Claude, SharePoint, Notion, HubSpot, Granola, ZoomInfo, Slack</dd></div>
+        <div><dt>Status</dt><dd>Ongoing. A third class of account executives starts in December.</dd></div>
+    </dl>
+  </header>
+  <figure class="case-cover wrap">
+    <img src="../../assets/img/work/claude-rollout.webp" width="1600" height="1000" alt="A diagram: five systems, SharePoint, Notion, HubSpot, Granola and ZoomInfo, each connected by a line to Claude, which leads on to product facts and prospect research for every account executive.">
+    <figcaption>The setup, drawn as a diagram: the 5 systems Claude reads at Vendidit, and what the sales team uses it for.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="cs reveal" aria-labelledby="claude-rollout-s1">
+      <h2 id="claude-rollout-s1">In short</h2>
+      <ul class="points">
+        <li>Vendidit had a company Claude account, but no defined use for it in sales.</li>
+        <li>I took ownership in August 2026, connected it to our documents and sales systems, wrote a Claude guide for each product and set up 2 classes of account executives to use it.</li>
+        <li>Every current account executive now has a seat, and Claude can read 5 of the systems the team works in.</li>
+      </ul>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s2">
+      <h2 id="claude-rollout-s2">Overview</h2>
+      <div class="prose">
+        <p>Vendidit sells visual intelligence for physical assets to the public sector, insurers, and retail and logistics companies. In August 2026 it hired a class of account executives who needed to answer product and pricing questions within days of starting.</p>
+        <p>On 3 August I became an owner of the company Claude account. Since then I have made it the place reps go for product facts and prospect research. I built most of the pieces by directing Claude, then checked its work.</p>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s3">
+      <h2 id="claude-rollout-s3">Where things stood before</h2>
+      <ul class="points">
+        <li>The account existed, but nobody had decided what it was for. In the company's own list of software, the entry for how Claude was used held a question mark.</li>
+        <li>Sales knowledge sat in Notion pages. In mid-August I reorganized them and mirrored them in a SharePoint sales folder.</li>
+        <li>A class of new account executives was 2 weeks from starting.</li>
+      </ul>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s4">
+      <h2 id="claude-rollout-s4">My role</h2>
+      <div class="table-wrap cols-3">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">What I did</th><th scope="col">What others did</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Area">Account admin</th><td data-label="What I did">Became owner on 3 August. Requested seats ahead of each class.</td><td data-label="What others did">A colleague ran the account before me and gave me owner rights. Finance approves seat spending.</td></tr>
+          <tr><th scope="row" data-label="Area">Knowledge sources</th><td data-label="What I did">Set Notion as the quick-facts layer and SharePoint as the full library. Later added HubSpot, Granola and ZoomInfo.</td><td data-label="What others did">A sales lead supplied product documents. The company's Microsoft 365 administrator approved the Microsoft connector.</td></tr>
+          <tr><th scope="row" data-label="Area">Product guides</th><td data-label="What I did">Planned one Claude guide for each product. In November I had Claude audit and rewrite them, then reviewed each one.</td><td data-label="What others did">Claude drafted and edited the pages under my direction.</td></tr>
+          <tr><th scope="row" data-label="Area">Onboarding</th><td data-label="What I did">Set up each new rep's tools and took the November class through Claude.</td><td data-label="What others did">My manager and a sales lead ran the sales training.</td></tr>
+          <tr><th scope="row" data-label="Area">Support</th><td data-label="What I did">Answered Claude questions in Slack and in person. Fixed connector problems.</td><td data-label="What others did">Reps raised questions as they came up.</td></tr>
+          <tr><th scope="row" data-label="Area">Skills and tools</th><td data-label="What I did">Built a brand kit skill, a meeting-notes skill and a sales dashboard by directing Claude.</td><td data-label="What others did">Claude wrote the skill files and the dashboard code. I tested them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s5">
+      <h2 id="claude-rollout-s5">The plan</h2>
+      <div class="prose">
+        <p>The scope was everyone with a seat, account executives first. The goal I set in August was that reps could answer product and pricing questions on their own.</p>
+      </div>
+      <ol class="steps-list">
+        <li>3 to 17 August: owner access, Notion and SharePoint connected, a guide planned for each product, and setup material for the first class.</li>
+        <li>17 August to October: support while reps learned the tools. HubSpot was connected by 3 September, ZoomInfo by 24 September and Granola by 12 October.</li>
+        <li>27 October to 11 November: seats for the second class, a full audit of the knowledge base on 9 November, then onboarding.</li>
+        <li>16 November onward: usage guidance, a fix for the design system, and seats for the December class.</li>
+      </ol>
+      <dl class="components">
+        <div><dt>Approvals</dt><dd>Finance for seats, 3 leaders for pricing before it went into Claude, and the Microsoft 365 administrator for the Microsoft connector.</dd></div>
+        <div><dt>Risks I planned for</dt><dd>A rep repeating a price or a competitor claim from an out-of-date document. Customer data or contract terms pasted into a prompt. ZoomInfo credits spent by automated pulls. Usage limits stopping someone in the middle of a task. Archived material read as current.</dd></div>
+        <div><dt>Left out on purpose</dt><dd>New infrastructure for analysing sales calls. In October the team agreed to do that with the Claude subscription it already had.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s6">
+      <h2 id="claude-rollout-s6">Communications</h2>
+      <div class="prose">
+        <p>A rollout is mostly communication. These are the pieces I wrote or ran, who each was for, and what it had to achieve.</p>
+      </div>
+      <div class="table-wrap cols-4">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Piece</th><th scope="col">Audience</th><th scope="col">When</th><th scope="col">Goal</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Piece">A Claude guide for each product, in Notion</th><td data-label="Audience">Account executives</td><td data-label="When">Planned 12 August, rewritten 9 November</td><td data-label="Goal">Tested prompts for each stage of a call, plus a list of things never to do</td></tr>
+          <tr><th scope="row" data-label="Piece">Setup material, as a presentation</th><td data-label="Audience">The first class of reps</td><td data-label="When">13 August</td><td data-label="Goal">Get reps using Claude before their first calls</td></tr>
+          <tr><th scope="row" data-label="Piece">Connector walkthrough, as a live session</th><td data-label="Audience">One colleague</td><td data-label="When">14 August</td><td data-label="Goal">Connect Outlook so Claude could read calendars</td></tr>
+          <tr><th scope="row" data-label="Piece">HubSpot connector notice, in Slack</th><td data-label="Audience">Reps and sales leads</td><td data-label="When">3 September</td><td data-label="Goal">Have each rep turn on HubSpot in their own Claude</td></tr>
+          <tr><th scope="row" data-label="Piece">ZoomInfo credit tip, in Slack</th><td data-label="Audience">Reps and sales leads</td><td data-label="When">24 September</td><td data-label="Goal">Copy contacts without spending credits</td></tr>
+          <tr><th scope="row" data-label="Piece">A copy-and-paste prompt, in Slack</th><td data-label="Audience">One rep</td><td data-label="When">22 October</td><td data-label="Goal">Let the rep repair their own email sequences</td></tr>
+          <tr><th scope="row" data-label="Piece">The Claude section of the knowledge base procedure</th><td data-label="Audience">All staff</td><td data-label="When">9 November</td><td data-label="Goal">Prompt rules, and what never goes into a prompt</td></tr>
+          <tr><th scope="row" data-label="Piece">Tech stack onboarding, in person</th><td data-label="Audience">The second class of reps</td><td data-label="When">11 November</td><td data-label="Goal">Set up SharePoint, Claude and the related tools</td></tr>
+          <tr><th scope="row" data-label="Piece">Usage guidance, in Slack</th><td data-label="Audience">The sales team</td><td data-label="When">16 November</td><td data-label="Goal">Match the model to the task so nobody runs out of usage mid-task</td></tr>
+          <tr><th scope="row" data-label="Piece">Dashboard emails</th><td data-label="Audience">Leadership</td><td data-label="When">17 November</td><td data-label="Goal">Share the sales board and how to open it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s7">
+      <h2 id="claude-rollout-s7">How decisions were made</h2>
+      <div class="table-wrap cols-3">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Decision</th><th scope="col">What it rested on</th><th scope="col">What it changed</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Decision">Split quick facts from full documents</th><td data-label="What it rested on">Reps need short answers on calls and full documents for research.</td><td data-label="What it changed">Claude checks Notion first and SharePoint for depth.</td></tr>
+          <tr><th scope="row" data-label="Decision">One guide for each product</th><td data-label="What it rested on">Each product has its own buyer, price sheet and claims to check.</td><td data-label="What it changed">Reps copy a tested prompt and swap in the details.</td></tr>
+          <tr><th scope="row" data-label="Decision">Archive old material with labels</th><td data-label="What it rested on">One guide still pointed reps to an August playbook with old pricing.</td><td data-label="What it changed">Archived pages carry a label and a banner. Guides link to current files only.</td></tr>
+          <tr><th scope="row" data-label="Decision">Handle usage limits with model choice</th><td data-label="What it rested on">Limits apply to each person, and everyday questions were using them up.</td><td data-label="What it changed">A lighter model for everyday tasks, with the larger one kept for hard ones.</td></tr>
+          <tr><th scope="row" data-label="Decision">Host the dashboard outside Claude</th><td data-label="What it rested on">The board needed a Claude seat connected to HubSpot, which not every reader had.</td><td data-label="What it changed">Readers got a link that works without a login.</td></tr>
+          <tr><th scope="row" data-label="Decision">Require the brand kit skill</th><td data-label="What it rested on">Only the owner's chats could read the design system's files.</td><td data-label="What it changed">Anyone with a seat gets the real colours, fonts and logos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s8">
+      <h2 id="claude-rollout-s8">Results</h2>
+      <div class="table-wrap cols-3">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Measure">Account executives with a seat</th><td data-label="Before">None</td><td data-label="Now">Every current account executive</td></tr>
+          <tr><th scope="row" data-label="Measure">Systems Claude can read</th><td data-label="Before">None recorded</td><td data-label="Now">5: SharePoint, Notion, HubSpot, Granola and ZoomInfo</td></tr>
+          <tr><th scope="row" data-label="Measure">Claude guides, one for each product</th><td data-label="Before">0</td><td data-label="Now">5 live</td></tr>
+          <tr><th scope="row" data-label="Measure">Classes of account executives set up on Claude</th><td data-label="Before">0</td><td data-label="Now">2, with a third starting in December</td></tr>
+          <tr><th scope="row" data-label="Measure">Skills and tools built for the team</th><td data-label="Before">0</td><td data-label="Now">A brand kit skill, a meeting-notes skill and a sales dashboard</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The account's admin pages have no activity report, so these are counts of seats, sources and guides. Weekly use and time saved are the next things I want measured.</p>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="claude-rollout-s9">
+      <h2 id="claude-rollout-s9">What I learned</h2>
+      <dl class="components">
+        <div><dt>Claude repeats what it finds</dt><dd>In November one product guide still pointed reps to old pricing. Guides have to change when prices do, which is why archived pages now carry a label and guides link only to current files.</dd></div>
+        <div><dt>Check access from someone else's seat first</dt><dd>The sales dashboard needed a seat that not every reader had, and the design system worked only in my own chats. Both took a second attempt.</dd></div>
+        <div><dt>Start from a problem people already have</dt><dd>The brand kit skill fixed something colleagues were stuck on, and it was picked up straight away. A skill I built ahead of demand was not.</dd></div>
+        <div><dt>Most support is about connections</dt><dd>The requests I can find were rarely about prompting. They were about a connector pointing at the wrong account, or one that had expired.</dd></div>
+      </dl>
+    </section>
+  </div>
+  <nav class="case-next wrap" aria-label="Next project">
+    <a href="../../work/sales-communications/" style="--vt-t: t-sales-communications"><span>Next project</span><strong>Sales communications</strong><em>Sales materials, training and brand system, at Vendidit</em></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p class="footer-id"><span class="footer-name">Chris Giannascoli</span><span>Austin, Texas</span><a href="mailto:chris@giannascoli.net">chris@giannascoli.net</a></p>
+    <ul class="footer-list" aria-label="Elsewhere">
+      <li><a href="https://www.linkedin.com/in/chris-giannascoli/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Cigiannascoli" rel="noopener">GitHub, professional</a></li>
+      <li><a href="https://github.com/MeekTheSneak" rel="noopener">GitHub, hobby projects</a></li>
+      <li><a href="../../resume/Chris-Giannascoli-Resume.pdf" download>Résumé (PDF)</a></li>
+      <li><a href="../../llms-full.txt">Site as plain text</a></li>
+    </ul>
+    <ul class="footer-list footer-projects" aria-label="Projects">
+      <li><a href="../../work/upstream-website/">Upstream website</a></li>
+      <li><a href="../../work/claude-rollout/">Claude rollout</a></li>
+      <li><a href="../../work/sales-communications/">Sales communications</a></li>
+      <li><a href="../../work/second-opinion/">Second Opinion</a></li>
+      <li><a href="../../work/cloak-and-tagger/">Cloak and Tagger</a></li>
+      <li><a href="../../work/clip-hunter/">Clip Hunter</a></li>
+      <li><a href="../../work/gathering/">Gathering</a></li>
+      <li><a href="../../work/mallow/">Mallow</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="jump" id="jump" aria-label="Menu">
+  <div class="jump-box">
+    <label class="visually-hidden" for="jump-input">Search sections, projects and actions</label>
+    <input id="jump-input" class="jump-input" type="text" autocomplete="off" spellcheck="false" placeholder="Go to a section, a project or an action" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list">
+    <ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>
+    <p class="jump-hint"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to go, <kbd class="kbd">Esc</kbd> to close</p>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged image">
+  <form method="dialog"><button class="btn btn-small viewer-close" type="submit">Close</button></form>
+  <div id="viewer-body" class="viewer-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../../work/upstream-website/"}, {"title": "Claude rollout", "kind": "AI adoption for a sales team, at Vendidit", "href": "../../work/claude-rollout/"}, {"title": "Sales communications", "kind": "Sales materials, training and brand system, at Vendidit", "href": "../../work/sales-communications/"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../../work/second-opinion/"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../../work/cloak-and-tagger/"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../../work/clip-hunter/"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../../work/gathering/"}, {"title": "Mallow", "kind": "Session monitor for Claude Code", "href": "../../work/mallow/"}], "summary": "Chris Giannascoli\nProject management and communications, with experience building and deploying AI. Located in Austin, Texas.\n\nMy work covers project management, sales and training materials, business systems and a company-wide AI rollout.\nI build software by directing AI coding agents (Claude Code, Codex, Gemini and local models), writing the specifications and testing the results without writing the code by hand.\nEducation: BA in Communication, Southern New Hampshire University. Background in graphic design.\nCurrent role: Vendidit, business development team, May 2026 to present. Sales materials, training, business systems and AI adoption, including the company-wide rollout of Claude.\n\nSelected work:\n- Upstream website (Product website and interactive tour, for Vendidit): The marketing website for my employer's warehouse software product, with an interactive tour that lets a visitor run a sample load through the product. https://chris.giannascoli.net/work/upstream-website/\n- Claude rollout (AI adoption for a sales team, at Vendidit): I took over Vendidit's company Claude account, connected it to the team's documents and sales systems, wrote a guide for each product and set up each new class of account executives to use it. https://chris.giannascoli.net/work/claude-rollout/\n- Sales communications (Sales materials, training and brand system, at Vendidit): I write and design the material Vendidit's sales team sells with and trains on, from battlecards and customer decks to partner kits and the brand design system. https://chris.giannascoli.net/work/sales-communications/\n- Second Opinion (AI companions for Minecraft): A Minecraft mod that gives players AI companions: robots with their own personalities that follow orders, build and talk back. Each robot runs on its owner's own AI key. https://chris.giannascoli.net/work/second-opinion/\n- Cloak and Tagger (Multiplayer game on a custom engine): A co-op skating and graffiti game for friend groups, running on its own Rust engine. I direct it without writing code, and AI agents write and test it under a process I designed. https://chris.giannascoli.net/work/cloak-and-tagger/\n- Clip Hunter (Local AI video pipeline): Finds the best moments in livestream recordings and turns them into captioned vertical clips, held for my review before they post. Every model runs on one desktop computer. https://chris.giannascoli.net/work/clip-hunter/\n- Gathering (Released multiplayer mod): A Minecraft mod for playing Magic: The Gathering at a table inside your world, with real decklists, secret hands and up to 8 players. Released as version 1.0.0 on 2 mod loaders. https://chris.giannascoli.net/work/gathering/\n- Mallow (Session monitor for Claude Code): Mission control for Claude Code: one small desktop window that shows every running session and which one needs you. It runs locally and makes no model calls. https://chris.giannascoli.net/work/mallow/\n\nPortfolio: https://chris.giannascoli.net/\nR\u00e9sum\u00e9 (PDF): https://chris.giannascoli.net/resume/Chris-Giannascoli-Resume.pdf\nEmail: chris@giannascoli.net\nLinkedIn: https://www.linkedin.com/in/chris-giannascoli/\nGitHub (professional): https://github.com/Cigiannascoli\nGitHub (hobby projects): https://github.com/MeekTheSneak\nThe whole site as plain text, for AI assistants: https://chris.giannascoli.net/llms-full.txt"}</script>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>
