@@ -129,6 +129,31 @@
       <h2 id="mallow-s3">How it works</h2>
       <div class="prose">
         <p>2 sources feed one local app. A small plugin inside each Claude Code session reports exact state. Where the plugin is missing, the app estimates state from the transcript files Claude Code already writes.</p>
+      </div>
+      <figure class="diagram arch">
+        <figcaption class="d-title">Sessions report to one local app. Nothing leaves the machine.</figcaption>
+        <div class="arch-grid">
+          <div class="d-group arch-session">
+            <p class="d-group-name">Each Claude Code session</p>
+            <div class="d-card"><span class="d-name">Mallow plugin</span><span class="d-text">Status line and a /mallow pane. Sends state changes.</span></div>
+          </div>
+          <p class="d-flow flow-1"><span>Sends state on each change and every 15 s</span></p>
+          <div class="d-card arch-files"><span class="d-name">Transcript files</span><span class="d-text">~/.claude/projects, read only</span></div>
+          <p class="d-flow flow-2"><span>Read where the plugin is missing</span></p>
+          <div class="d-group arch-app">
+            <p class="d-group-name">Mallow app, 127.0.0.1 only</p>
+            <div class="arch-app-grid">
+              <div class="d-card is-wide"><span class="d-name">server.py</span><span class="d-text">Local API with header checks and a strict content security policy</span></div>
+              <div class="d-card"><span class="d-name">live.py</span><span class="d-text">Plugin and transcripts, one record for each session</span></div>
+              <div class="d-card"><span class="d-name">alerts + notify</span><span class="d-text">The only alert rules, and desktop notifications</span></div>
+              <div class="d-card is-wide"><span class="d-name">history.py + saved index</span><span class="d-text">Usage, dollar costs and plan-limit history</span></div>
+            </div>
+          </div>
+          <p class="d-flow flow-3"><span>Serves the page and live data</span></p>
+          <div class="d-card is-main arch-window"><span class="d-name">Desktop window</span><span class="d-text">A room of hamsters, session rows and detail, with History and Settings tabs</span></div>
+        </div>
+      </figure>
+      <div class="prose">
         <p>The plugin only reports. Every rule (alerts, notifications, costs) lives once, in the Python app. The window is a plain web page served by that app, so the same code runs in a native window or a browser on Windows, macOS and Linux.</p>
       </div>
     </section>

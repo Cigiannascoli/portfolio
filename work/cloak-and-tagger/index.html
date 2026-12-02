@@ -171,6 +171,21 @@
       <h2 id="cloak-and-tagger-s5">How decisions were made</h2>
       <div class="prose">
         <p>The decisions that shape the game were mine, made on evidence I could see or play, and written down in my own words. Smaller technical calls I left to the AI lead, which had to label them as its own.</p>
+      </div>
+      <figure class="diagram loop">
+        <figcaption class="d-title">Every feature runs from my words to a build I play, and back</figcaption>
+        <ol class="loop-steps">
+          <li><span class="d-name">My request</span><span class="d-text">Kept word for word in a decisions log</span></li>
+          <li><span class="d-name">The lead AI plans</span><span class="d-text">A design and numbered questions for me</span></li>
+          <li><span class="d-name">My answers</span><span class="d-text">One line each, and they outrank any plan</span></li>
+          <li><span class="d-name">Builder agents</span><span class="d-text">Each with its own workspace, brief and token budget</span></li>
+          <li><span class="d-name">Independent review</span><span class="d-text">An agent that built none of it plays it</span></li>
+          <li><span class="d-name">Fix round</span><span class="d-text">Causes fixed, with before-and-after numbers</span></li>
+          <li><span class="d-name">The gate</span><span class="d-text">3,466 tests, package and launch, on Windows and Mac</span></li>
+          <li class="is-main"><span class="d-name">I play the build</span><span class="d-text">My verdict outranks every reviewer</span><span class="loop-next">Then my next request</span></li>
+        </ol>
+      </figure>
+      <div class="prose">
         <p>Nothing reaches me as a build until it has passed an independent review, a fix round and the gate. What I find by playing becomes my next request.</p>
       </div>
       <dl class="components">
@@ -186,7 +201,6 @@
           <tr><th scope="row" data-label="Date (2026)">10 Nov</th><td data-label="Decision">Drop the open-world RPG for a co-op movement game</td><td data-label="What it rested on">Playtesters loved the movement prototype, and the RPG was too big for the time I have.</td></tr>
           <tr><th scope="row" data-label="Date (2026)">10 Nov</th><td data-label="Decision">Friends only, peer-to-peer</td><td data-label="What it rested on">A game for your own friend group needs no servers and no heavy moderation.</td></tr>
           <tr><th scope="row" data-label="Date (2026)">10 Nov</th><td data-label="Decision">Rebuild the skating toward Tony Hawk's Pro Skater 2</td><td data-label="What it rested on">I played the first skating build and rated it about 2/10.</td></tr>
-          <tr><th scope="row" data-label="Date (2026)">10 to 11 Nov</th><td data-label="Decision">Redesign the wizard as a featureless cloak with a hat brim, and remove the white cloak</td><td data-label="What it rested on">I saw that a white pointed hood could be read as a hate symbol.</td></tr>
           <tr><th scope="row" data-label="Date (2026)">11 Nov</th><td data-label="Decision">Every feature reviewed by 5 independent reviewers until each scores 8/10</td><td data-label="What it rested on">After the 2/10 build, I wanted problems caught before I played.</td></tr>
           <tr><th scope="row" data-label="Date (2026)">24 Nov</th><td data-label="Decision">Cut that to one sweeping review per milestone</td><td data-label="What it rested on">Re-scoring after every fix had used half a week's AI allowance, and a fresh reviewer always finds something.</td></tr>
           <tr><th scope="row" data-label="Date (2026)">25 Nov</th><td data-label="Decision">Add grid terrain blocks to the level editor</td><td data-label="What it rested on">Building levels in test build 29 showed me what the editor lacked.</td></tr>
