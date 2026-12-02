@@ -103,7 +103,7 @@ const download = (href) => () => {
 const commands = [
   { label: 'Approach', kind: 'Section', run: goSection('approach') },
   { label: 'Selected work', kind: 'Section', words: 'projects', run: goSection('work') },
-  { label: 'Experience', kind: 'Section', words: 'vendidit job roles', run: goSection('experience') },
+  { label: 'Experience', kind: 'Section', words: 'vendidit job roles training communications', run: goSection('experience') },
   { label: 'Design', kind: 'Section', words: 'logos posters 3d models', run: goSection('design') },
   { label: 'About', kind: 'Section', run: goSection('about') },
   { label: 'Contact', kind: 'Section', run: goSection('contact') },
