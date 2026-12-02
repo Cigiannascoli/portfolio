@@ -1,5 +1,5 @@
 /* Chris Giannascoli portfolio. Decisions are recorded in DESIGN.md.
-   Light headings, bold colour fields, coral for action and a soft teal for structure. Depth lives only in the 3D scenes; everything else is flat and moves. */
+   Light headings, bold color fields, coral for action and a soft teal for structure. Depth lives only in the 3D scenes; everything else is flat and moves. */
 
 @font-face { font-family: "Lemon Milk"; src: url("../assets/fonts/LemonMilk-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lemon Milk"; src: url("../assets/fonts/LemonMilk-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -18,8 +18,8 @@
 
   /* Background textures (made by _build/make_textures.py). They are painted as part of a band's own background,
      under everything that sits on it: never over text, pictures, cards, diagrams or the header.
-       paper       the cream page: soft fibres, as the sheet everything is printed on
-       grain       the large flat colour fields that work as posters: the green opening and the coral contact band
+       paper       the cream page: soft fibers, as the sheet everything is printed on
+       grain       the large flat color fields that work as posters: the green opening and the coral contact band
        grain-soft  dark bands that carry running text or thin lines, where a strong grain would get in the way */
   --tex-paper: url("../assets/img/texture-paper.png");
   --tex-grain: url("../assets/img/texture-grain.png");
@@ -436,7 +436,7 @@ dialog { color: var(--ink); }
 }
 .page-home main { background: var(--tex-paper), var(--paper); }   /* opaque, so the layer underneath never shows through a section */
 
-/* Diagonal joins between colour fields, after the banner's triangle. */
+/* Diagonal joins between color fields, after the banner's triangle. */
 .slant { display: block; height: clamp(40px, 7vw, 120px); background: var(--tex-grain-soft), linear-gradient(to bottom right, var(--from) calc(50% - .5px), var(--to) calc(50% + .5px)); }
 
 /* ---------- Section heads: one of the banner's shapes rides along the double rule ---------- */
@@ -455,7 +455,7 @@ dialog { color: var(--ink); }
 .step-btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 12px 0; margin: -12px 0; min-height: 44px; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; transition: text-decoration-color var(--dur-small) ease; }
 .step-btn:hover { text-decoration-color: var(--teal); }
 
-/* ---------- Selected work: a grid of cards, one colour each ---------- */
+/* ---------- Selected work: a grid of cards, one color each ---------- */
 .work { padding-bottom: clamp(56px, 8vw, 128px); }
 .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); }
 .work-card { --bg: var(--paper-hi); --fg: var(--ink); --fg-2: rgb(31 26 20 / .8); --line: rgb(31 26 20 / .22); --media: rgb(31 26 20 / .08); grid-column: span 2; min-width: 0; display: grid; }
@@ -633,7 +633,7 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   .js .about.reveal .about-text > :nth-child(3) { transition-delay: 260ms; }
   .js .about.reveal .about-text > :nth-child(4) { transition-delay: 310ms; }
 
-  /* -- Images are unveiled from the top as they arrive: a cover in the page colour slides off each one.
+  /* -- Images are unveiled from the top as they arrive: a cover in the page color slides off each one.
         (The cover is a separate layer on purpose. Clipping the image itself would stop the browser from
         noticing it had come into view, and from loading it.) */
   .js .piece.reveal::after, .js .shot.reveal::after {
@@ -756,7 +756,7 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
 }
 
 /* ==========================================================================================
-   Print and "save as PDF". The page prints as designed, in colour, with everything showing:
+   Print and "save as PDF". The page prints as designed, in color, with everything showing:
    site.js finishes every animation first (see forPaper), and these rules take away what only
    makes sense on a screen.
    ========================================================================================== */

@@ -1,4 +1,4 @@
-// Shared behaviour for every page: copy summary, the quick menu, the image viewer and small motion hooks.
+// Shared behavior for every page: copy summary, the quick menu, the image viewer and small motion hooks.
 // The pages read fine without it. The 3D scenes are loaded separately, only where and when they are needed.
 const root = document.documentElement;
 const body = document.body;

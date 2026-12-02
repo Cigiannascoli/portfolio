@@ -48,9 +48,9 @@ export async function mountModel(fig) {
   // Measure what arrived, so the framing does not depend on how a file was exported.
   const box = new THREE.Box3().setFromObject(model);
   const size = box.getSize(new THREE.Vector3());
-  const centre = box.getCenter(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
   const radius = Math.max(size.length() / 2, 0.001);
-  const target = centre.clone();
+  const target = center.clone();
   if (fig.dataset.target) {
     const [tx, ty, tz] = fig.dataset.target.split(',').map(Number);   // 0..1 across the model's own box
     target.set(box.min.x + size.x * tx, box.min.y + size.y * ty, box.min.z + size.z * tz);
@@ -58,8 +58,8 @@ export async function mountModel(fig) {
   const zoom = Number(fig.dataset.closeup || 1);   // above 1 moves the camera in, for a detail view
 
   const key = new THREE.DirectionalLight(0xffffff, 1.7);
-  key.position.set(centre.x - radius * 1.6, box.max.y + radius * 2.4, centre.z + radius * 2.0);
-  key.target.position.copy(centre);
+  key.position.set(center.x - radius * 1.6, box.max.y + radius * 2.4, center.z + radius * 2.0);
+  key.target.position.copy(center);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -radius * 1.6, right: radius * 1.6, top: radius * 1.6, bottom: -radius * 1.6, near: 0.01, far: radius * 8 });

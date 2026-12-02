@@ -34,7 +34,7 @@ export function initMotion({ isHome }) {
    teal gate sweeps across to verify: as it passes, a letter's blocks fuse into solid lettering and its coral side
    pushes out, as on the banner. The agents then park in a row on the rule.
    After that the visitor directs them. Pointing at a letter sends an agent to repaint it in another of the
-   banner's colours; pressing the disc has the whole name taken down and built again.
+   banner's colors; pressing the disc has the whole name taken down and built again.
    The real heading stays in the page underneath for layout and for screen readers; its letters are made
    transparent while the canvas is drawing them. */
 async function opening() {
@@ -240,7 +240,7 @@ function agentsField(hero, letters, outlines) {
     l.paint = paint;
     wake();
   }
-  // The letter takes its new colour, once, and only from the job that painted it.
+  // The letter takes its new color, once, and only from the job that painted it.
   function finish(j) {
     if (j.done) return;
     j.done = true;
@@ -324,7 +324,7 @@ function agentsField(hero, letters, outlines) {
       ctx.globalAlpha = l.fuse;
       ctx.fillStyle = FACES[l.face];
       ctx.fill(l.path, 'evenodd');
-      if (l.paint) {   // being repainted: the new colour arrives block by block, kept inside the letter's outline
+      if (l.paint) {   // being repainted: the new color arrives block by block, kept inside the letter's outline
         ctx.save(); ctx.clip(l.path, 'evenodd');
         const upto = Math.floor(l.paint.p * l.cells.length);
         if (l.paint.polish) {   // being checked over: a short mustard trail follows the agent and fades
@@ -490,7 +490,7 @@ function approach() {
   const say = (i, when) => tl.to(labels[i], { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, when);
   const show = (i, when) => tl.to(agents[i], { opacity: 1, duration: 0.3, ease: 'none' }, when);
   const hide = (i, when) => tl.to(agents[i], { opacity: 0, duration: 0.25, ease: 'none' }, when);
-  const check = (when, colour) => tl.to(gates, { stroke: colour, duration: 0.14, ease: 'none' }, when).to(gates, { stroke: TEAL, duration: 0.5, ease: 'power1.out' }, when + 0.14);
+  const check = (when, color) => tl.to(gates, { stroke: color, duration: 0.14, ease: 'none' }, when).to(gates, { stroke: TEAL, duration: 0.5, ease: 'power1.out' }, when + 0.14);
 
   gsap.set(q('.f-spec'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' });
   gsap.set(q('.f-specline, .f-lane, .f-gate, .f-fail, .f-out, .f-ring'), { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -564,7 +564,7 @@ function encore() {
   const wheel = $('.encore-wheel', layer);
   const mallow = $('.encore-mallow', layer);
   const count = $('#encore-m', layer);
-  const s = { pull: 0, speed: 0, turn: 0, metres: 0, t: 0 };
+  const s = { pull: 0, speed: 0, turn: 0, meters: 0, t: 0 };
   let running = false, last = 0;
   const max = () => layer.offsetHeight;
   const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
@@ -578,13 +578,13 @@ function encore() {
     s.pull += (-s.pull * 1.9) * dt;                 // the page is always sinking back
     s.speed += (-s.speed * 3.2) * dt;               // and Mallow slows when the scrolling stops
     s.turn += s.speed * dt;
-    s.metres += Math.abs(s.speed) * dt * 0.0052;    // one turn of the wheel is about 1.9 m
+    s.meters += Math.abs(s.speed) * dt * 0.0052;    // one turn of the wheel is about 1.9 m
     s.t += dt * (2 + Math.min(Math.abs(s.speed) / 60, 14));
     lift(Math.max(s.pull, 0));
     wheel.style.rotate = s.turn.toFixed(1) + 'deg';
     mallow.style.translate = `0 ${(Math.sin(s.t * 2.2) * Math.min(Math.abs(s.speed) / 90, 7)).toFixed(1)}px`;
     mallow.style.rotate = (Math.sin(s.t * 1.1) * Math.min(Math.abs(s.speed) / 200, 4)).toFixed(2) + 'deg';
-    count.textContent = s.metres.toFixed(1);
+    count.textContent = s.meters.toFixed(1);
     if (s.pull > 0.4 || Math.abs(s.speed) > 2) requestAnimationFrame(frame);
     else { running = false; s.pull = 0; lift(0); }
   }

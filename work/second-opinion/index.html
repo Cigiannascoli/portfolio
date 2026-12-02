@@ -103,7 +103,7 @@
       <h2 id="second-opinion-s2">What a player gets</h2>
       <dl class="components">
         <div><dt>10 preset robots</dt><dd>Lantern, Lop, Packer, Wide Brim, Kiln, Ember, Diver, Salamander, Mossling and Snowdrift, each with its own look, personality, voice and about 30 facial expressions.</dd></div>
-        <div><dt>A random option</dt><dd>Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared colour palette so every random robot still reads as a single character.</dd></div>
+        <div><dt>A random option</dt><dd>Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared color palette so every random robot still reads as a single character.</dd></div>
         <div><dt>A real body in the world</dt><dd>Robots move, mine, place blocks, follow, and build huts and houses from built-in designs. Fast Java reflexes handle moment-to-moment play, and a slower AI "brain" makes decisions.</dd></div>
         <div><dt>Talk by chat or voice</dt><dd>Optional Simple Voice Chat support, and an addressing system so a robot answers lines meant for it and stays out of conversations between players.</dd></div>
         <div><dt>God Mode</dt><dd>A watch-only observer view with a journal for each robot: what it is doing, its goals, thoughts, relationships, memories and diary.</dd></div>
@@ -132,7 +132,7 @@
           <tbody>
           <tr><th scope="row" data-label="Area">Product</th><td data-label="What I did">Set the goal (a public companion mod), the audience, scope and release bar</td><td data-label="What Claude did">Proposed designs, named options, wrote specs and plans</td></tr>
           <tr><th scope="row" data-label="Area">Design</th><td data-label="What I did">Made the calls: looks, personalities, multiplayer rules, God Mode, controls</td><td data-label="What Claude did">Drafted candidates and trade-offs for each call</td></tr>
-          <tr><th scope="row" data-label="Area">Art direction</th><td data-label="What I did">Set the visual rules, rejected rounds that missed, picked final looks and icons</td><td data-label="What Claude did">Modelled, textured, animated and drew the GUI</td></tr>
+          <tr><th scope="row" data-label="Area">Art direction</th><td data-label="What I did">Set the visual rules, rejected rounds that missed, picked final looks and icons</td><td data-label="What Claude did">Modeled, textured, animated and drew the GUI</td></tr>
           <tr><th scope="row" data-label="Area">Engineering</th><td data-label="What I did">Set quality and testing gates, chose what had to be tested and how</td><td data-label="What Claude did">Wrote all code, tests, build tooling and checkers</td></tr>
           <tr><th scope="row" data-label="Area">Security</th><td data-label="What I did">Made key safety the headline requirement and set the threat bar</td><td data-label="What Claude did">Designed and built the protections and the automated checks</td></tr>
           <tr><th scope="row" data-label="Area">Testing</th><td data-label="What I did">Played the builds, filed bug reports from real sessions</td><td data-label="What Claude did">Turned reports into diagnoses, fix plans and regression tests</td></tr>
@@ -152,7 +152,7 @@
       </div>
       <dl class="components">
         <div><dt>I turned my taste into tools</dt><dd>After seeing flickering where model faces overlapped, I had Claude build a z-fighting checker and made passing it a requirement for every model and every animated pose. It later caught a real overlap on an approved robot's boots and ran clean over 20,000 random part combinations. The parts kit got its own overlap checker for the same reason.</dd></div>
-        <div><dt>Separate builder and reviewer</dt><dd>One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalised.</dd></div>
+        <div><dt>Separate builder and reviewer</dt><dd>One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalized.</dd></div>
         <div><dt>Rules written down once</dt><dd>Visual style, GUI rules, security rules and shared-PC etiquette lived in standing project instructions and shared memory. Each new session started from them, so I did not have to repeat myself.</dd></div>
         <div><dt>Real textures only for UI</dt><dd>AI-written Minecraft GUIs usually draw boxes in code. I banned that: every panel, button and icon is a drawn sprite, and vanilla's own icons are used wherever one exists.</dd></div>
         <div><dt>Security tested by machines</dt><dd>Every build runs a canary scan: fake keys go through a session and the build fails if one shows up in any packet, log or file. There is also a log filter that masks anything shaped like a key, a rate limit on client messages, and debug commands locked behind a config flag. Players bring their own keys, which never leave their own PC.</dd></div>
@@ -188,7 +188,7 @@
         </div>
         <div class="decision">
           <h3>5 rounds of robot designs</h3>
-          <p>I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behaviour land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.</p>
+          <p>I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behavior land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.</p>
         </div>
         <div class="decision">
           <h3>Key security as the headline</h3>
@@ -210,11 +210,11 @@
         </div>
         <div class="decision">
           <h3>Product direction and scope</h3>
-          <p>I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labelled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.</p>
+          <p>I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labeled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.</p>
         </div>
         <div class="decision">
           <h3>Design rulings</h3>
-          <p>Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Colour carries meaning: green for things a robot likes, red for things it can't stand.</p>
+          <p>Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Color carries meaning: green for things a robot likes, red for things it can't stand.</p>
         </div>
         <div class="decision">
           <h3>Art direction</h3>
@@ -226,7 +226,7 @@
         </div>
         <div class="decision">
           <h3>Security and release judgment</h3>
-          <p>I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labelled. Use an All Rights Reserved licence. Keep dedicated servers ops-only by default.</p>
+          <p>I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labeled. Use an All Rights Reserved license. Keep dedicated servers ops-only by default.</p>
         </div>
       </div>
     </section>
@@ -255,11 +255,11 @@
           <figcaption>A build review, left as a scored sign.</figcaption>
         </figure>
         <figure class="shot">
-          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-order-wheel.webp" aria-label="Enlarge: The order wheel, in its three states."><img src="../../assets/img/work/so-order-wheel.webp" width="1600" height="659" alt="Three views of a circular menu of six orders: as shipped, with one option highlighted, and greyed out when no companion is present." loading="lazy" decoding="async"></button>
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-order-wheel.webp" aria-label="Enlarge: The order wheel, in its three states."><img src="../../assets/img/work/so-order-wheel.webp" width="1600" height="659" alt="Three views of a circular menu of six orders: as shipped, with one option highlighted, and grayed out when no companion is present." loading="lazy" decoding="async"></button>
           <figcaption>The order wheel, in its three states.</figcaption>
         </figure>
         <figure class="shot">
-          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-companion-screen.webp" aria-label="Enlarge: The companion screen, redrawn as a book."><img src="../../assets/img/work/so-companion-screen.webp" width="1600" height="900" alt="A companion&#x27;s inventory drawn as a book page, showing the robot in armour, its item slots and side tabs." loading="lazy" decoding="async"></button>
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-companion-screen.webp" aria-label="Enlarge: The companion screen, redrawn as a book."><img src="../../assets/img/work/so-companion-screen.webp" width="1600" height="900" alt="A companion&#x27;s inventory drawn as a book page, showing the robot in armor, its item slots and side tabs." loading="lazy" decoding="async"></button>
           <figcaption>The companion screen, redrawn as a book.</figcaption>
         </figure>
       </div>

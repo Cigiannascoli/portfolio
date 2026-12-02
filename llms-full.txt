@@ -65,18 +65,18 @@ Two decks I made for Vendidit, shown for their design. Customer details are remo
 #### Product demonstration deck
 9 slides that walk a business user through a mobile inventory product, from capture on site to the office view and reporting.
 - Slide: Title slide. A dark navy title slide with a two-line headline in white, a phone mock-up showing a sofa in a capture frame, and a small white card with a total overlapping it. All wording is placeholder text.
-- Slide: A three-step flow. A light slide with three panels joined by chevrons: an illustrated room, a capture card and a dark itemised list, each with a caption beneath.
-- Slide: An annotated scene beside its summary. An illustrated living room with small labelled callouts on leader lines, beside a dark panel listing three groups of items and a large total.
+- Slide: A three-step flow. A light slide with three panels joined by chevrons: an illustrated room, a capture card and a dark itemized list, each with a caption beneath.
+- Slide: An annotated scene beside its summary. An illustrated living room with small labeled callouts on leader lines, beside a dark panel listing three groups of items and a large total.
 - Slide: From the phone to the office view. A cropped phone screen with an arrow leading to a dashboard mock-up with a side menu, two figures and a short list, on a pale lavender panel.
-- Slide: A job card and its status list. A white card with an illustration of a van between two houses, a grid of labelled fields and a three-stage progress line, beside a dark list with coloured status labels.
+- Slide: A job card and its status list. A white card with an illustration of a van between two houses, a grid of labeled fields and a three-stage progress line, beside a dark list with colored status labels.
 
 #### Solution proposal deck
 14 slides proposing a new sorting process for a warehouse: the current process, 3 ways to change it and the product setup.
-- Slide: The process in three stages. A wide illustration in three stages joined by chevrons: mixed boxes on a pallet, boxes passing under a scanner on a conveyor, and labelled cartons on pallets, each with a caption.
+- Slide: The process in three stages. A wide illustration in three stages joined by chevrons: mixed boxes on a pallet, boxes passing under a scanner on a conveyor, and labeled cartons on pallets, each with a caption.
 - Slide: Three options, stepping up. Three cards that rise in height from left to right and darken from pale to navy, each with a small label and an illustration of a workstation.
-- Slide: A before and after comparison. A five-column grid with numbered headings. The top row holds short notes in grey panels and the lower row holds five outlined cards, each with a small illustration.
+- Slide: A before and after comparison. A five-column grid with numbered headings. The top row holds short notes in gray panels and the lower row holds five outlined cards, each with a small illustration.
 - Slide: One source, two outcomes. A dark card with a pallet of boxes on the left, connected by teal lines to two wide white cards on the right, each with an illustration and a short list.
-- Slide: A settings screen. A mock-up of a settings screen with a dark header, four rule rows with coloured markers and toggle switches, beside a pale card with a scanner illustration.
+- Slide: A settings screen. A mock-up of a settings screen with a dark header, four rule rows with colored markers and toggle switches, beside a pale card with a scanner illustration.
 
 ### Earlier roles and education
 - 2023 to present: DataAnnotation. AI training contractor. Evaluating model output and writing evaluation rubrics.
@@ -167,7 +167,7 @@ The site is being produced entirely by directing Claude. It is in review before 
 - **Marketing site**: A home page, 6 product pages, 7 audience pages, company and resource pages, and the legal and accessibility pages. The product and audience pages share 2 templates.
 - **Scroll-driven home page**: Statements that hold in place and change as the visitor scrolls, a 5-stage track that moves sideways while a sample record fills in, and product cards with small animated screens that can be replayed.
 - **Product tour**: A guided walk through a model of the product, embedded in the home page and able to open full screen.
-- **Privacy and consent**: A consent banner with everything optional switched off by default. Analytics load only after consent, and the browser's Global Privacy Control signal is honoured.
+- **Privacy and consent**: A consent banner with everything optional switched off by default. Analytics load only after consent, and the browser's Global Privacy Control signal is honored.
 - **Booking**: A booking form that loads only when it is needed, with a fallback link if it does not load.
 
 [Picture: A product page on a teal ground. A large headline reads 3 photos and the serial you already use, beside an example card with two photographs of headphones, a barcode label and a confirmation line.] A product page. Each page pairs one statement with a working example of the product screen.
@@ -176,7 +176,7 @@ The site is being produced entirely by directing Claude. It is in review before 
 
 The home page explains the product in the order a warehouse meets it: what arrives, what it costs to leave it unidentified, how one record follows an item from the dock to its destination, and which parts of the product do the work. The motion follows the scroll position, so the visitor controls the pace.
 
-[Picture: A dark navy screen with one large white sentence about naming an item from a scan, a photo or the manifest. Two words are boxed and labelled Match confirmed.] One of 4 statements that hold in place and change on scroll.
+[Picture: A dark navy screen with one large white sentence about naming an item from a scan, a photo or the manifest. Two words are boxed and labeled Match confirmed.] One of 4 statements that hold in place and change on scroll.
 [Picture: A light screen showing stage 2 of 5, Identify, with three example photographs and a dark record card that is half filled in.] The stage track. The record on the right fills in as the stages pass.
 [Picture: A teal card titled Identify with a short description, beside a small product screen showing two photographs, a barcode and an identified item with its storage location.] A product card. Its small screen plays once and can be replayed.
 
@@ -207,7 +207,7 @@ The site and the tour each have a dedicated phone layout. On a phone the tour's 
 - **No framework and no build step**: The site is plain HTML, one stylesheet and two small scripts. Anyone on the team can open a page, change a sentence and publish it, without installing anything.
 - **Show the product working**: Wherever a page makes a claim, an example of the product screen sits beside it. The tour extends that idea to the whole process.
 - **Motion with a fallback**: Visitors who ask their device for reduced motion get the same content as ordinary stacked sections, with nothing pinned or animated.
-- **Examples labelled as examples**: Sample screens are marked as examples, and the tour states that its clients, products and prices are illustrative.
+- **Examples labeled as examples**: Sample screens are marked as examples, and the tour states that its clients, products and prices are illustrative.
 
 ### My role and process
 
@@ -451,7 +451,7 @@ The mod grew out of a private companion mod I had Claude build first. Second Opi
 ### What a player gets
 
 - **10 preset robots**: Lantern, Lop, Packer, Wide Brim, Kiln, Ember, Diver, Salamander, Mossling and Snowdrift, each with its own look, personality, voice and about 30 facial expressions.
-- **A random option**: Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared colour palette so every random robot still reads as a single character.
+- **A random option**: Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared color palette so every random robot still reads as a single character.
 - **A real body in the world**: Robots move, mine, place blocks, follow, and build huts and houses from built-in designs. Fast Java reflexes handle moment-to-moment play, and a slower AI "brain" makes decisions.
 - **Talk by chat or voice**: Optional Simple Voice Chat support, and an addressing system so a robot answers lines meant for it and stays out of conversations between players.
 - **God Mode**: A watch-only observer view with a journal for each robot: what it is doing, its goals, thoughts, relationships, memories and diary.
@@ -468,7 +468,7 @@ I was the director, product owner and lead tester. I did not write the Java. I w
 | --- | --- | --- |
 | Product | Set the goal (a public companion mod), the audience, scope and release bar | Proposed designs, named options, wrote specs and plans |
 | Design | Made the calls: looks, personalities, multiplayer rules, God Mode, controls | Drafted candidates and trade-offs for each call |
-| Art direction | Set the visual rules, rejected rounds that missed, picked final looks and icons | Modelled, textured, animated and drew the GUI |
+| Art direction | Set the visual rules, rejected rounds that missed, picked final looks and icons | Modeled, textured, animated and drew the GUI |
 | Engineering | Set quality and testing gates, chose what had to be tested and how | Wrote all code, tests, build tooling and checkers |
 | Security | Made key safety the headline requirement and set the threat bar | Designed and built the protections and the automated checks |
 | Testing | Played the builds, filed bug reports from real sessions | Turned reports into diagnoses, fix plans and regression tests |
@@ -481,7 +481,7 @@ Claude also proposed things I adopted. The name "Second Opinion" was its pick fr
 The common pattern with AI coding tools is one chat, one prompt at a time, and accepting output that compiles. I treated Claude more like a studio team that needed direction, standards and checks.
 
 - **I turned my taste into tools**: After seeing flickering where model faces overlapped, I had Claude build a z-fighting checker and made passing it a requirement for every model and every animated pose. It later caught a real overlap on an approved robot's boots and ran clean over 20,000 random part combinations. The parts kit got its own overlap checker for the same reason.
-- **Separate builder and reviewer**: One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalised.
+- **Separate builder and reviewer**: One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalized.
 - **Rules written down once**: Visual style, GUI rules, security rules and shared-PC etiquette lived in standing project instructions and shared memory. Each new session started from them, so I did not have to repeat myself.
 - **Real textures only for UI**: AI-written Minecraft GUIs usually draw boxes in code. I banned that: every panel, button and icon is a drawn sprite, and vanilla's own icons are used wherever one exists.
 - **Security tested by machines**: Every build runs a canary scan: fake keys go through a session and the build fails if one shows up in any packet, log or file. There is also a log filter that masks anything shaped like a key, a rate limit on client messages, and debug commands locked behind a config flag. Players bring their own keys, which never leave their own PC.
@@ -503,18 +503,18 @@ My process was the same for nearly every feature: ask for options, judge them ag
 5. Play it, then report what broke. Playtests produced plain-language bug lists that became ranked fix plans.
 
 - **Stopping the preview treadmill**: While building a character for a separate addon, the agents spent about 19 hours polishing rendered preview movies when the model should already have been in the game. I asked directly whether this was real code or a movie, and set a rule from then on: once I pick something, it goes into the mod on a branch and gets built, tested and filmed in Minecraft. Renders are only for choosing between ideas. That rule saved more time than any single feature.
-- **5 rounds of robot designs**: I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behaviour land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.
+- **5 rounds of robot designs**: I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behavior land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.
 - **Key security as the headline**: When multiplayer came up, I set one non-negotiable requirement before any code: nobody, even with a hacked client, can get another person's key. Claude turned that into 13 concrete requirements and an automated check. It also raised an honest limit, that malware on the owner's own PC can always read a key, and I accepted that limit openly.
 - **Balancing quality and progress**: I asked for 9/10 quality across the mod, then noticed that bar was causing endless pixel-level fix rounds. I narrowed it: real quality in what players see, without getting stuck on tiny issues. Knowing when to relax a standard was as important as setting it.
 
 ### Skills I used
 
 - **Managing AI agents**: I ran the project as several parallel workstreams, each a separate Claude session with its own goal, branch and notes, plus a coordinator. I set the working rules they followed: one builder and a separate reviewer, a devlog for every build, a shared project memory so a new session never had to ask me the same question twice, and rules for working on a PC that other people and projects share.
-- **Product direction and scope**: I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labelled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.
-- **Design rulings**: Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Colour carries meaning: green for things a robot likes, red for things it can't stand.
+- **Product direction and scope**: I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labeled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.
+- **Design rulings**: Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Color carries meaning: green for things a robot likes, red for things it can't stand.
 - **Art direction**: I held the whole mod to one visual standard: it has to look like it belongs in vanilla Minecraft. I wrote that down as rules (16x16 textures, cuboid models, hard pixel edges, light from the top-left, GUI drawn as real textures) and enforced them by rejecting work. I made none of the art myself. I worked closely with Claude on every piece, through mock-ups, trials and repeated rounds. I turned down a highly articulated robot as "overly animated", a second pitch as too close to a real player, then 2 more rounds outright, before landing on 10 designs I liked. Later I reversed one of my own icon rules when hand-drawn tab icons beat the vanilla items, and I made Claude compare its icons against published pixel art before showing them to me.
 - **Playtesting**: I played the builds in real survival worlds and wrote bug reports from what I saw in the game. One session on 25 November 2026 with a single robot was "pretty rough": it ignored the axe I gave it, couldn't finish a house and leaked raw JSON into chat. That report became a ranked diagnosis, a fix plan and a branch of fixes, each with a new automated test.
-- **Security and release judgment**: I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labelled. Use an All Rights Reserved licence. Keep dedicated servers ops-only by default.
+- **Security and release judgment**: I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labeled. Use an All Rights Reserved license. Keep dedicated servers ops-only by default.
 
 ### Where it stands
 
@@ -530,8 +530,8 @@ As of December 2026, Second Opinion is a release candidate. All 4 main screens h
 | Security checks run on every build | Key log filter, canary key scan, privacy scan |
 
 [Picture: A wooden sign beside a plank cabin door carrying a score of seven out of ten and a short comment.] A build review, left as a scored sign.
-[Picture: Three views of a circular menu of six orders: as shipped, with one option highlighted, and greyed out when no companion is present.] The order wheel, in its three states.
-[Picture: A companion's inventory drawn as a book page, showing the robot in armour, its item slots and side tabs.] The companion screen, redrawn as a book.
+[Picture: Three views of a circular menu of six orders: as shipped, with one option highlighted, and grayed out when no companion is present.] The order wheel, in its three states.
+[Picture: A companion's inventory drawn as a book page, showing the robot in armor, its item slots and side tabs.] The companion screen, redrawn as a book.
 
 ### What I learned
 
@@ -569,7 +569,7 @@ You and your friends are a gang of wizards out to become the top crew in a castl
 - **Playable in the test builds**: Moving on foot and on the board, with grinds, tricks, combos and bails. Spells, including the rope. Spraying tags, and drawing your own tag and cloak. A night out, alone or with friends. A warehouse skate park. A level editor with buildings, streets, hills, lamps and street furniture. An animation studio and a clip recorder.
 - **Still ahead**: Odd jobs, rival gangs and the weekly showdown. The music. The finished city art. Terrain blocks for the level editor. Playing your own levels with friends.
 
-[Picture: A pixel drawing tool showing a crown, an eye and sparkles on a magenta cloak, with a sixteen-colour palette, a gallery of saved tags and a live preview on a wizard.] The in-game drawing screen for tags and cloaks.
+[Picture: A pixel drawing tool showing a crown, an eye and sparkles on a magenta cloak, with a sixteen-color palette, a gallery of saved tags and a live preview on a wizard.] The in-game drawing screen for tags and cloaks.
 [Picture: A level editor showing a street with buildings, lamps and benches, with a list of pieces to add, an outliner and budget meters.] The level editor, with a street under construction.
 
 ### My role
@@ -676,7 +676,7 @@ The "fix the cause" rule shows up as before-and-after numbers. These 6 are from 
 | One step of the game in a district of 1,600 buildings | 0.41 ms | 0.12 ms |
 
 [Picture: A cloaked wizard riding a glowing board through a skate park at night, with a combo counter, a heat meter and a timer reading two minutes fifty-eight until dawn.] Skating at night: a combo in progress, with the heat meter and time remaining until dawn.
-[Picture: Eight wizards in differently coloured cloaks standing in a ring at night, with name tags, a timer and a reputation counter.] An eight-player session. The seven additional wizards are simulated copies used for testing.
+[Picture: Eight wizards in differently colored cloaks standing in a ring at night, with name tags, a timer and a reputation counter.] An eight-player session. The seven additional wizards are simulated copies used for testing.
 [Picture: An animation tool editing a hand gesture, with a keyframe timeline, an easing dialog and sliders for each finger.] The built-in animation studio.
 [Picture: A small hooded figure standing on plain blue blocks under a night sky.] The engine on its first day, 4 November 2026.
 [Picture: A wizard in a pink cloak on a hover board beside a goblin in a number thirteen jersey, in front of a castle wall covered in graffiti.] The approved style frame. Concept art rendered by the agent, not an in-game capture.
@@ -753,7 +753,7 @@ I have a communications background and do not write code by hand. On this projec
 
 - **Specification first**: Each stage started from a written design I had approved before any code was written.
 - **Tests before fixes**: Every bug fix started with a test that reproduced the failure, so the same bug cannot quietly return. The project has 448 automated tests.
-- **Measured changes**: Changes to how the director cuts are scored against hand-labelled moments before any clip is re-rendered. One replay of saved answers showed that an 8-second minimum lead-in cut "starts too late" errors from 13 to 8.
+- **Measured changes**: Changes to how the director cuts are scored against hand-labeled moments before any clip is re-rendered. One replay of saved answers showed that an 8-second minimum lead-in cut "starts too late" errors from 13 to 8.
 - **Fixing the cause**: Cuts that kept landing after the moment turned out to be a platform field that marks where a viewer's clip ends, read as where it begins. A render that failed with an audio error was really a blur too wide for a narrow strip of the frame. Both were fixed at the source.
 - **Human judgment stays in charge**: The system is designed so that every change the AI makes can be seen, undone and checked against my ratings.
 
@@ -889,7 +889,7 @@ By release, measuring came first by default. The last performance batch before 1
 Version 1.0.0 was released on 28 October 2026 for NeoForge and Fabric. The mod is about 131,000 lines of Java, with about 74,000 more in tests. The scripted client tour passed all 404 of its steps on both loaders.
 
 [Picture: An enlarged card with its type line and rules text, and a credit line for the card data source.] Reading a card in full.
-[Picture: A collection screen with a search box, colour and rarity filters, and stacks of owned cards.] A searchable collection.
+[Picture: A collection screen with a search box, color and rarity filters, and stacks of owned cards.] A searchable collection.
 [Picture: A tournament standings table with points, win and loss records and tie-break percentages.] Tournament standings.
 
 ### What's still open
@@ -1000,7 +1000,7 @@ I built Mallow 2.0 with Claude Code as the engineering team and myself as produc
 | Unlimited model spend | I measured token use (about 44M tokens for phases 1 and 2), then switched to a leaner setup: cheaper models plan and build, and the top model only does final reviews. |
 | Merge whatever the AI produces | Stacked branches, one pull request per phase. Agents may never merge. I review and merge in order. |
 
-UI work followed a written design direction and an accessibility bar: WCAG 2.2 AA contrast pairs computed, keyboard paths for every pointer action, and state never shown by colour alone. Writing for readers, like the README, gets a pass to remove AI writing patterns.
+UI work followed a written design direction and an accessibility bar: WCAG 2.2 AA contrast pairs computed, keyboard paths for every pointer action, and state never shown by color alone. Writing for readers, like the README, gets a pass to remove AI writing patterns.
 
 ### Skills this project shows
 
