@@ -76,11 +76,11 @@
     <p class="case-lede">Mission control for Claude Code: one small desktop window that shows every running session at a glance. Version 2.0 is a measured rebuild of the first release.</p>
     <dl class="case-meta">
         <div><dt>Role</dt><dd>Product owner, architect and reviewer. AI agents wrote the code.</dd></div>
-        <div><dt>Timeline</dt><dd>1.0 released in October 2026. 2.0 in progress, December 2026.</dd></div>
+        <div><dt>Timeline</dt><dd>1.0 released in October 2026. 2.0 built in December 2026.</dd></div>
         <div><dt>Technology</dt><dd>Python 3.9+ standard library, plain JavaScript, a TypeScript plugin for Claude Code</dd></div>
-        <div><dt>Status</dt><dd>1.0 is public under the MIT license. In 2.0, phases 1 and 2 are in review and phase 3 is being built.</dd></div>
+        <div><dt>Status</dt><dd>1.0 is public under the MIT license. All 5 phases of 2.0 are built and reviewed, and open as pull requests.</dd></div>
     </dl>
-    <p class="case-links"><a href="https://github.com/MeekTheSneak/Mallow-Claude-Helper" rel="noopener">Mallow on GitHub</a></p>
+    <p class="case-links"><a href="https://github.com/MeekTheSneak/Mallow-Claude-Helper" rel="noopener">Mallow on GitHub</a><a href="https://github.com/MeekTheSneak/Mallow-Claude-Helper/pulls" rel="noopener">The 2.0 pull requests</a></p>
   </header>
   <figure class="case-cover case-cover-mascot wrap">
     <div class="mascot-row">
@@ -97,6 +97,16 @@
         <p>Mallow is mission control for Claude Code: one small desktop window that shows every running Claude Code session at a glance. Each session is a hamster in a room, and what the hamster does is the session's state: running on the wheel while it works, holding up a sign when it needs your OK, waving when it is your turn, asleep when idle.</p>
         <p>Under the room sit plain rows with the numbers that matter: context used, the prompt-cache timer, the 5-hour and weekly plan limits, and a history of where usage went. Everything stays on the machine. Mallow reads Claude Code's transcript files and receives reports from a small Claude Code plugin. It never calls a model and never sends data anywhere.</p>
         <p>It started in October 2026 as a hamster companion (1.0). Mallow 2.0, the subject of this case study, is a measured rebuild of that idea into a tool people can rely on.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/mallow-live.webp" aria-label="Enlarge: The Live tab with 8 demo sessions. The hamster holding the sign is the session that needs an OK."><img src="../../assets/img/work/mallow-live.webp" width="1240" height="900" alt="The Mallow window: a cartoon room with eight hamsters, one holding up a sign, above a list of sessions marked Working, Needs your OK and Your turn, with a detail panel for the selected session." loading="lazy" decoding="async"></button>
+          <figcaption>The Live tab with 8 demo sessions. The hamster holding the sign is the session that needs an OK.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/mallow-history.webp" aria-label="Enlarge: The History tab, on demo data: API-equivalent cost, plan-limit peaks and where usage went."><img src="../../assets/img/work/mallow-history.webp" width="1240" height="900" alt="The History tab: totals for sessions, API-equivalent cost and cache hits, a chart of daily plan-limit peaks over a month, and a list of where usage went." loading="lazy" decoding="async"></button>
+          <figcaption>The History tab, on demo data: API-equivalent cost, plan-limit peaks and where usage went.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -215,7 +225,7 @@
           <tr><th scope="row" data-label="Common AI coding practice">The same agent judges its own work</th><td data-label="What I did">A separate reviewer per phase, and a final whole-branch review on the strongest model.</td></tr>
           <tr><th scope="row" data-label="Common AI coding practice">Decisions live in the chat and vanish</th><td data-label="What I did">A ledger file records progress and every judgment call as a "ruling" with its cost if wrong, so work survives context resets.</td></tr>
           <tr><th scope="row" data-label="Common AI coding practice">Test on your real data</th><td data-label="What I did">Every test and screenshot runs against a temporary home folder. The app never touches real files during development.</td></tr>
-          <tr><th scope="row" data-label="Common AI coding practice">"It looks fine to me"</th><td data-label="What I did">A headless browser screenshots the window at 3 sizes and 3 themes and fails the build if the height rule breaks.</td></tr>
+          <tr><th scope="row" data-label="Common AI coding practice">"It looks fine to me"</th><td data-label="What I did">A headless browser screenshots the window at 2 sizes and 3 themes and fails the build if the height rule breaks.</td></tr>
           <tr><th scope="row" data-label="Common AI coding practice">Unlimited model spend</th><td data-label="What I did">I measured token use (about 44M tokens for phases 1 and 2), then switched to a leaner setup: cheaper models plan and build, and the top model only does final reviews.</td></tr>
           <tr><th scope="row" data-label="Common AI coding practice">Merge whatever the AI produces</th><td data-label="What I did">Stacked branches, one pull request per phase. Agents may never merge. I review and merge in order.</td></tr>
           </tbody>
@@ -242,9 +252,9 @@
           <tr><th scope="row" data-label="Skill">Technical specification</th><td data-label="Where it shows">A 384-line design spec: architecture, plugin protocol, state rules, limits, phased delivery.</td></tr>
           <tr><th scope="row" data-label="Skill">Software architecture</th><td data-label="Where it shows">Splitting one 1,840-line file into modules, one home for each rule, a local HTTP protocol between plugin and app.</td></tr>
           <tr><th scope="row" data-label="Skill">Privacy and security design</th><td data-label="Where it shows">Local-only by design: a localhost-only API with header checks, a strict content security policy, size-capped and validated input.</td></tr>
-          <tr><th scope="row" data-label="Skill">Quality engineering</th><td data-label="Where it shows">Test suites grown from 16 to about 175 tests, temporary-home sandboxing, an automated visual and height check.</td></tr>
+          <tr><th scope="row" data-label="Skill">Quality engineering</th><td data-label="Where it shows">Test suites grown from 16 to over 400 tests across Python, JavaScript and the plugin, temporary-home sandboxing, an automated visual and height check.</td></tr>
           <tr><th scope="row" data-label="Skill">Accessibility</th><td data-label="Where it shows">WCAG 2.2 AA contrast, listbox and tablist keyboard patterns, screen-reader announcements.</td></tr>
-          <tr><th scope="row" data-label="Skill">Release engineering</th><td data-label="Where it shows">Stacked branches and pull requests, CI on Windows, macOS and Linux, a packaged Windows build (phase 5).</td></tr>
+          <tr><th scope="row" data-label="Skill">Release engineering</th><td data-label="Where it shows">Stacked branches and pull requests, CI on Windows, macOS and Linux, a packaged Windows build.</td></tr>
           </tbody>
         </table>
       </div>
@@ -252,7 +262,7 @@
     </section>
 
     <section class="cs reveal" aria-labelledby="mallow-s7">
-      <h2 id="mallow-s7">Results so far</h2>
+      <h2 id="mallow-s7">Results</h2>
       <div class="prose">
         <p>Phase 1 alone cut the next-start history load from 39 s to 1.0 s and removed a 32-second background job that ran every minute. These were measured on the same machine on 1 December 2026.</p>
       </div>
@@ -264,14 +274,18 @@
           <tr><th scope="row" data-label="What">Background usage replay</th><td data-label="1.0">32 s, about every minute</td><td data-label="2.0">Removed</td></tr>
           <tr><th scope="row" data-label="What">Alerts on screen</th><td data-label="1.0">50 stacked, card 9,463 px tall</td><td data-label="2.0">At most 3 per live session, cleared after 12 h</td></tr>
           <tr><th scope="row" data-label="What">Alerts the rules would raise on 98 real sessions</th><td data-label="1.0">37 of 50 were re-read noise</td><td data-label="2.0">7 in total</td></tr>
-          <tr><th scope="row" data-label="What">Page height at 1240 x 900</th><td data-label="1.0">14,721 px</td><td data-label="2.0">Fixed to the window (phase 3)</td></tr>
-          <tr><th scope="row" data-label="What">Automated tests</th><td data-label="1.0">16</td><td data-label="2.0">About 175 Python plus 29 JavaScript</td></tr>
+          <tr><th scope="row" data-label="What">Page height at 1240 x 900</th><td data-label="1.0">14,721 px</td><td data-label="2.0">Fixed to the window, checked by an automated browser test</td></tr>
+          <tr><th scope="row" data-label="What">History build peak memory</th><td data-label="1.0">451 MB (phase 1)</td><td data-label="2.0">117 MB</td></tr>
+          <tr><th scope="row" data-label="What">History data sent to the page</th><td data-label="1.0">1.9 MB report</td><td data-label="2.0">About 3 KB summary, with rows loaded on demand</td></tr>
+          <tr><th scope="row" data-label="What">Automated tests</th><td data-label="1.0">16</td><td data-label="2.0">316 Python, 46 JavaScript, 61 plugin</td></tr>
           </tbody>
         </table>
       </div>
       <div class="prose">
-        <p>Phases 1 and 2 (the engine clean-up and the Claude Code plugin) are in review as pull requests. Phase 3, the new window, is being built now. Phase 4 adds real dollar costs from official prices and plan-limit history. Phase 5 adds CI, a packaged Windows build and a README with an animated demo.</p>
+        <p>All 5 phases are built, reviewed and open as stacked pull requests (#1 to #5): the engine clean-up, the Claude Code plugin, the new window, History and Settings with API-equivalent dollar costs, and packaging with CI, a Windows release build and the README.</p>
+        <p>Every phase got a separate review, and the final whole-branch reviews caught real bugs before merge: false "finished" notifications, a history refresh that took 14.5 s while sessions were live, and a test setup that would have failed CI on Windows and macOS.</p>
       </div>
+      <p class="note">Still to measure: the next start through the app, and the 30-day dollar total on my real data.</p>
     </section>
   </div>
   <nav class="case-next wrap" aria-label="Next project">
