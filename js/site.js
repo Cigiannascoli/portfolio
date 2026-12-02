@@ -49,7 +49,7 @@ async function copyText(text) {
 function summaryText() {
   const home = new URL(ROOT || './', location.href).href;
   return [
-    'Chris Giannascoli builds software by directing AI coding agents (Claude Code, Codex, Gemini and local models) and helps teams adopt AI. BA in Communication, graphic design background, located in Austin, Texas.',
+    'Chris Giannascoli manages projects and communications, builds software by directing AI coding agents (Claude Code, Codex, Gemini and local models) and rolls AI out to teams. BA in Communication, graphic design background, located in Austin, Texas.',
     '',
     'Selected work:',
     '- Second Opinion: AI companions for Minecraft. 85,000 lines of Java, 414 unit tests and 179 in-game tests, with spending limits and credential protection.',
