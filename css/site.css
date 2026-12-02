@@ -16,6 +16,14 @@
   color-scheme: light;
   --mustard: #EAB71E;
 
+  /* Background textures (made by _build/make_textures.py). They are painted as part of a band's own background,
+     under everything that sits on it: never over text, pictures, cards, diagrams or the header.
+       paper       the cream page: soft fibres, as the sheet everything is printed on
+       grain       the large flat colour fields that work as posters: the green opening and the coral contact band
+       grain-soft  dark bands that carry running text or thin lines, where a strong grain would get in the way */
+  --tex-paper: url("../assets/img/texture-paper.png");
+  --tex-grain: url("../assets/img/texture-grain.png");
+  --tex-grain-soft: url("../assets/img/texture-grain-soft.png");
   --paper: #EFE7DA;        /* page ground */
   --paper-tint: #E6DCCB;   /* alternate bands and image grounds */
   --paper-hi: #F7F2E8;     /* dialogs */
@@ -58,7 +66,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--header-h) + 24px); scrollbar-color: var(--ink-muted) var(--paper); -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; background: var(--tex-paper), var(--paper); color: var(--ink);
   font-family: var(--font-text); font-size: var(--t-body); line-height: 1.65;
   font-optical-sizing: auto; font-variant-numeric: lining-nums;
   caret-color: var(--coral-deep); overflow-x: clip;
@@ -112,9 +120,9 @@ strong { font-weight: 650; }
 
 /* ---------- Bands and section heads ---------- */
 .band { padding-block: var(--band); }
-.band-tint { background: var(--paper-tint); --curtain: var(--paper-tint); }
-.band-dark { background: var(--green-deep); color: var(--paper); --rule: rgb(239 231 218 / .22); --rule-strong: rgb(239 231 218 / .5); --ink-muted: rgb(239 231 218 / .82); --accent-line: var(--teal); }
-.band-accent { background: var(--coral); overflow: clip; display: grid; align-items: center; padding-block: clamp(40px, 8vh, 96px);
+.band-tint { background: var(--tex-paper), var(--paper-tint); --curtain: var(--paper-tint); }
+.band-dark { background: var(--tex-grain-soft), var(--green-deep); color: var(--paper); --rule: rgb(239 231 218 / .22); --rule-strong: rgb(239 231 218 / .5); --ink-muted: rgb(239 231 218 / .82); --accent-line: var(--teal); }
+.band-accent { background: var(--tex-grain), var(--coral); overflow: clip; display: grid; align-items: center; padding-block: clamp(40px, 8vh, 96px);
   min-height: calc(100svh - var(--header-h) - var(--footer-h, 176px));   /* with the footer, exactly one screen under the header: the page ends on this band */
   --accent-line: var(--ink); }
 .section-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--sp-4); row-gap: var(--sp-3); align-items: end; margin-bottom: clamp(48px, 7vw, 112px); }
@@ -201,12 +209,12 @@ strong { font-weight: 650; }
 .lead-sm { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem); line-height: 1.22; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; margin-bottom: var(--sp-4); }
 .contact-sub { margin-top: var(--sp-4); font-size: 1.375rem; line-height: 1.4; max-width: 34ch; }
 .band-accent .btn-quiet:hover { color: var(--paper-hi); }
-.contact-disc { display: none; position: absolute; z-index: -2; left: 50%; top: 100%; translate: -50% 0; width: 170vmax; aspect-ratio: 1; border-radius: 50%; background: var(--coral); }
-.motion-ready .band-accent { background: var(--paper-tint); }
+.contact-disc { display: none; position: absolute; z-index: -2; left: 50%; top: 100%; translate: -50% 0; width: 170vmax; aspect-ratio: 1; border-radius: 50%; background: var(--tex-grain), var(--coral); }
+.motion-ready .band-accent { background: var(--tex-paper), var(--paper-tint); }
 .motion-ready .contact-disc { display: block; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ink); color: var(--paper); padding-block: var(--sp-2); font-size: var(--t-small); }
+.site-footer { background: var(--tex-grain-soft), var(--ink); color: var(--paper); padding-block: var(--sp-2); font-size: var(--t-small); }
 .footer-grid { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-5); align-items: center; }
 .footer-id, .footer-list { display: flex; flex-wrap: wrap; align-items: center; column-gap: 22px; }
 .footer-list { justify-content: flex-end; }
@@ -364,15 +372,15 @@ dialog { color: var(--ink); }
 
 /* ---------- Opening: one screen on the banner's green ---------- */
 .hero { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: var(--header-h);
-  background-color: var(--green-deep); color: var(--paper); }
+  background-color: var(--green-deep); background-image: var(--tex-grain); color: var(--paper); }
 .namefield { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
 .motion-ready .namefield { display: block; }
 .hero-curtain { display: none; position: absolute; inset: 0; z-index: 4; background: var(--coral); }
 .anim .hero-curtain { display: block; }   /* covers the opening until the script wipes it away; never shown without motion */
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .shape { position: absolute; display: block; }
-.shape-slab { left: 27%; top: 0; width: clamp(110px, 14vw, 260px); height: 27%; background: #2B5E42; }
-.shape-tri { left: 0; bottom: 0; width: clamp(110px, 15vw, 260px); height: 44%; background: #2B5E42; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.shape-slab { left: 27%; top: 0; width: clamp(110px, 14vw, 260px); height: 27%; background: var(--tex-grain), #2B5E42; }
+.shape-tri { left: 0; bottom: 0; width: clamp(110px, 15vw, 260px); height: 44%; background: var(--tex-grain), #2B5E42; clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .name {
   --name-size: calc((100vw - 2 * var(--gutter)) / 8.04);
   position: relative; align-self: center; margin: 0; padding-inline: var(--gutter);
@@ -425,10 +433,10 @@ dialog { color: var(--ink); }
   .encore-line { display: none; }
   .encore-run { width: min(30svh, 200px); }
 }
-.page-home main { background: var(--paper); }   /* opaque, so the layer underneath never shows through a section */
+.page-home main { background: var(--tex-paper), var(--paper); }   /* opaque, so the layer underneath never shows through a section */
 
 /* Diagonal joins between colour fields, after the banner's triangle. */
-.slant { display: block; height: clamp(40px, 7vw, 120px); background: linear-gradient(to bottom right, var(--from) calc(50% - .5px), var(--to) calc(50% + .5px)); }
+.slant { display: block; height: clamp(40px, 7vw, 120px); background: var(--tex-grain-soft), linear-gradient(to bottom right, var(--from) calc(50% - .5px), var(--to) calc(50% + .5px)); }
 
 /* ---------- Section heads: one of the banner's shapes rides along the double rule ---------- */
 .section-head, .about { position: relative; }
@@ -515,7 +523,7 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
 .deck-thumb[aria-current="true"]::after { scale: 1 1; }
 
 /* ---------- About on ink, contact at full width ---------- */
-.band-ink { background: var(--ink); color: var(--paper); --rule: rgb(239 231 218 / .22); --rule-strong: rgb(239 231 218 / .5); --ink-muted: rgb(239 231 218 / .8); --accent-line: var(--teal); --curtain: var(--ink); }
+.band-ink { background: var(--tex-grain-soft), var(--ink); color: var(--paper); --rule: rgb(239 231 218 / .22); --rule-strong: rgb(239 231 218 / .5); --ink-muted: rgb(239 231 218 / .8); --accent-line: var(--teal); --curtain: var(--ink); }
 .band-ink :focus-visible { outline-color: var(--teal); }
 .band-ink .btn-quiet, .band-dark .btn-quiet { color: var(--paper); }
 .band-ink .btn-quiet:hover, .band-dark .btn-quiet:hover { color: var(--teal); }
@@ -751,6 +759,7 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   @page { margin: 12mm; }
   *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+  :root { --tex-paper: none; --tex-grain: none; --tex-grain-soft: none; }
   .site-header, .jump, .viewer, .toast, .case-next, .encore, .hero-curtain, .hero-bg, .namefield, .rider, .contact-disc, .model-go,
   .actions-hint, button[data-action], a.btn[href^="#"] { display: none !important; }
   main, .site-footer { translate: none !important; }
