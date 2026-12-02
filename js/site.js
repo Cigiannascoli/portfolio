@@ -101,7 +101,7 @@ const download = (href) => () => {
 };
 
 const commands = [
-  { label: 'Approach', kind: 'Section', run: goSection('approach') },
+  { label: 'AI approach', kind: 'Section', words: 'process method agents', run: goSection('approach') },
   { label: 'Selected work', kind: 'Section', words: 'projects', run: goSection('work') },
   { label: 'Experience', kind: 'Section', words: 'vendidit job roles training communications', run: goSection('experience') },
   { label: 'Design', kind: 'Section', words: 'logos posters 3d models', run: goSection('design') },

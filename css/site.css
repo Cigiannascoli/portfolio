@@ -406,8 +406,10 @@ dialog { color: var(--ink); }
 .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-title); line-height: 1.04; letter-spacing: var(--display-track); text-transform: uppercase; text-wrap: balance; }
 .work-card .title { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); line-height: 1; }
 .title a { display: inline-block; padding-block: 10px; color: inherit; text-decoration: none; }
-.title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card opens the case study */
-.work-card-in { position: relative; }
+/* The whole card opens the case study. The link that does it is its own layer over the card, above the text and
+   the picture, so a tap anywhere lands on it. The title stays a normal link for keyboards and screen readers. */
+.work-card-in { position: relative; isolation: isolate; }
+.card-cover { position: absolute; inset: 0; z-index: 2; }
 .kind { font-size: var(--t-small); font-style: italic; color: var(--teal-deep); margin: 10px 0 var(--sp-3); }
 .work-card .kind { color: var(--fg-2); margin: 2px 0 var(--sp-3); font-size: 1rem; }
 .blurb { max-width: 36rem; }
@@ -417,8 +419,8 @@ dialog { color: var(--ink); }
 .facts dt, .case-meta dt, .figures dt, .components dt, .when { font-family: var(--font-display); font-weight: 400; font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
 .work-card .facts dt { color: var(--fg-2); }
 .facts dd { margin-top: 6px; font-size: var(--t-small); line-height: 1.4; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-.work-card .more { color: var(--fg); margin-top: var(--sp-2); position: relative; z-index: 1; }
-.work-card .more:hover { color: var(--fg); text-decoration-thickness: 2px; }
+.work-card .more { color: var(--fg); margin-top: var(--sp-2); }   /* stays under the card's link, so a tap on it opens the case study */
+.work-card:hover .more { color: var(--fg); text-decoration-thickness: 2px; }
 .work-card :focus-visible { outline-color: var(--fg); }
 .work-card.span-third .facts { display: none; }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-underline-offset: .5em; }
