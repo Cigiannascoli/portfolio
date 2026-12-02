@@ -556,6 +556,10 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   .rider { scale: .8; }
   .deck-thumb { padding-block: 5px 13px; }
 }
+/* On the narrowest phones the 5 deck thumbnails fell just under the 44 px tap size, so the gaps close up a little. */
+@media (max-width: 350px) {
+  .deck-thumbs { gap: 10px; }
+}
 
 /* ==========================================================================================
    Motion. Every hidden starting state needs scripting (.js), is inside "no-preference" and is
