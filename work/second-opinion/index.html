@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="portfolio-build">
 <title>Second Opinion: AI companions for Minecraft | Chris Giannascoli</title>
-<meta name="description" content="A Minecraft modification in which each player&#x27;s robot companion reasons on that player&#x27;s own API key, with spending limits and credential protection built in.">
+<meta name="description" content="A Minecraft mod that gives players AI companions: small robots with their own personalities that follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate.">
 <meta property="og:title" content="Second Opinion: AI companions for Minecraft | Chris Giannascoli">
-<meta property="og:description" content="A Minecraft modification in which each player&#x27;s robot companion reasons on that player&#x27;s own API key, with spending limits and credential protection built in.">
+<meta property="og:description" content="A Minecraft mod that gives players AI companions: small robots with their own personalities that follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chris Giannascoli">
 <meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293">
@@ -43,7 +43,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Second Opinion", "item": "https://chris.giannascoli.net/work/second-opinion/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Second Opinion", "description": "A Minecraft modification in which each player's robot companion reasons on that player's own API key, with spending limits and credential protection built in.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Manages projects and communications, builds software by directing AI coding agents and rolls AI out to teams. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["Project management", "Communications", "AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293"}, "image": "https://chris.giannascoli.net/assets/img/second-opinion-lineup.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Second Opinion", "description": "A Minecraft mod that gives players AI companions: small robots with their own personalities that follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Manages projects and communications, builds software by directing AI coding agents and rolls AI out to teams. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["Project management", "Communications", "AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293"}, "image": "https://chris.giannascoli.net/assets/img/second-opinion-lineup.webp"}</script>
 </head>
 <body class="page-case" data-root="../../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,12 +73,12 @@
     <p class="crumb"><a href="../../#work">Selected work</a></p>
     <h1 class="case-title">Second Opinion</h1>
     <p class="case-kind">AI companions for Minecraft</p>
-    <p class="case-lede">A Minecraft modification in which each player's robot companion reasons on that player's own API key, with spending limits and credential protection built in.</p>
+    <p class="case-lede">A Minecraft mod that gives players AI companions: small robots with their own personalities that follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate.</p>
     <dl class="case-meta">
-        <div><dt>Role</dt><dd>Director and product owner. AI agents wrote the code.</dd></div>
-        <div><dt>Timeline</dt><dd>26 October to 1 December 2026, ongoing</dd></div>
-        <div><dt>Technology</dt><dd>Java 21, NeoForge, Claude API, speech recognition and synthesis</dd></div>
-        <div><dt>Status</dt><dd>Pre-release, version 0.1.0. Private until launch.</dd></div>
+        <div><dt>Role</dt><dd>Director, product owner and lead tester. Claude wrote the code, models, textures and most of the documents.</dd></div>
+        <div><dt>Timeline</dt><dd>About 7 weeks in October and November 2026, and roughly 100 hours of my time</dd></div>
+        <div><dt>Technology</dt><dd>Java 21, NeoForge 1.21.1, Claude API, speech recognition and synthesis</dd></div>
+        <div><dt>Status</dt><dd>Release candidate. Not released yet.</dd></div>
     </dl>
   </header>
   <figure class="case-cover wrap">
@@ -90,92 +90,163 @@
     <section class="cs reveal" aria-labelledby="second-opinion-s1">
       <h2 id="second-opinion-s1">Overview</h2>
       <div class="prose">
-        <p>Second Opinion is a modification for Minecraft that gives each player a robot companion. The companion has a body that mines, crafts, builds and fights, and a language model that converses, takes instructions and reviews the player's builds, leaving a scored verdict on a sign. Ten designed characters are supplemented by procedurally generated robots.</p>
-        <p>The central design decision is where the AI runs. Each companion reasons on its owner's own API key, from the owner's own computer. No player pays for another player's companion, and no key is ever sent to the game server.</p>
+        <p>Second Opinion is a Minecraft mod (NeoForge 1.21.1) that gives players AI companions: small robots with their own personalities that live in your world, follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate over about 7 weeks in October and November 2026, in roughly 100 hours of my own time.</p>
+        <p>Claude, Anthropic's AI model, wrote the code, models, textures and most of the documents. I set the goals, made the product and design calls, played it, rejected what wasn't good enough and decided what was safe to ship.</p>
+        <p>The mod grew out of a private companion mod I had Claude build first. Second Opinion is the public version of that idea, rebuilt so anyone can use it with their own key.</p>
       </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="second-opinion-s2">
-      <h2 id="second-opinion-s2">My role and process</h2>
-      <div class="prose">
-        <p>I set the product direction, wrote or approved each specification, tested every build and made the release decisions. Claude Code agents wrote the code.</p>
-        <p>Work ran in parallel copies of the repository, one per feature, so that agent sessions never edited the same files. Separate review sessions audited each branch before it merged. One review of the first hardening pass found twelve issues; two successive reviews of God Mode, the observer view, found ten and then twenty. I required every piece of work to be scored out of ten, with nothing shipped below nine.</p>
-      </div>
-    </section>
-
-    <section class="cs reveal" aria-labelledby="second-opinion-s3">
-      <h2 id="second-opinion-s3">How a companion responds</h2>
-      <ol class="steps-list">
-        <li>A player types or speaks. Speech is transcribed on the speaker's own computer.</li>
-        <li>A rules-based check decides whether the line was addressed to the companion. It is designed to favour silence, and refers only ambiguous cases to the least expensive model.</li>
-        <li>The server assembles what the companion can perceive and sends it to the owner's game. The request carries no key, provider or model setting.</li>
-        <li>The owner's game calls the model, subject to request limits and the daily budget.</li>
-        <li>The reply is treated as untrusted input. It is parsed defensively and validated by the server before the body acts on it.</li>
-        <li>Companions take turns to speak, and any moderation mod installed on the server can cancel or rewrite a line before it is heard.</li>
-      </ol>
+      <h2 id="second-opinion-s2">What a player gets</h2>
+      <dl class="components">
+        <div><dt>10 preset robots</dt><dd>Lantern, Lop, Packer, Wide Brim, Kiln, Ember, Diver, Salamander, Mossling and Snowdrift, each with its own look, personality, voice and about 30 facial expressions.</dd></div>
+        <div><dt>A random option</dt><dd>Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared colour palette so every random robot still reads as a single character.</dd></div>
+        <div><dt>A real body in the world</dt><dd>Robots move, mine, place blocks, follow, and build huts and houses from built-in designs. Fast Java reflexes handle moment-to-moment play, and a slower AI "brain" makes decisions.</dd></div>
+        <div><dt>Talk by chat or voice</dt><dd>Optional Simple Voice Chat support, and an addressing system so a robot answers lines meant for it and stays out of conversations between players.</dd></div>
+        <div><dt>God Mode</dt><dd>A watch-only observer view with a journal for each robot: what it is doing, its goals, thoughts, relationships, memories and diary.</dd></div>
+        <div><dt>Multiplayer rules</dt><dd>Players bring their own AI key, the owner pays for their own robot, and server operators set limits. The defaults are 20 robots per server and 1 per player.</dd></div>
+      </dl>
       <div class="shots">
-        <figure class="shot">
-          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-brain-screen.webp" aria-label="Enlarge: The key and budget screen. Keys are pasted, never typed or displayed."><img src="../../assets/img/work/so-brain-screen.webp" width="1600" height="900" alt="A settings screen drawn as a paper page: provider, API key marked not set, main and fast model choices, a daily cap slider at one dollar, and voice key controls." loading="lazy" decoding="async"></button>
-          <figcaption>The key and budget screen. Keys are pasted, never typed or displayed.</figcaption>
-        </figure>
         <figure class="shot">
           <button class="zoom" type="button" data-zoom="../../assets/img/work/so-voice-chat.webp" aria-label="Enlarge: A spoken instruction, transcribed locally, and the companion&#x27;s reply."><img src="../../assets/img/work/so-voice-chat.webp" width="1584" height="900" alt="Several robots standing in a field, with the chat log showing a spoken instruction to one robot and its two replies." loading="lazy" decoding="async"></button>
           <figcaption>A spoken instruction, transcribed locally, and the companion's reply.</figcaption>
         </figure>
+        <figure class="shot">
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-god-mode.webp" aria-label="Enlarge: God Mode, the observer view: one companion&#x27;s current activity and thought."><img src="../../assets/img/work/so-god-mode.webp" width="1600" height="900" alt="An overhead view of robots in a snowy village, with a panel showing one robot&#x27;s current activity and thought, a story feed and a key bar." loading="lazy" decoding="async"></button>
+          <figcaption>God Mode, the observer view: one companion's current activity and thought.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s3">
+      <h2 id="second-opinion-s3">My role</h2>
+      <div class="prose">
+        <p>I was the director, product owner and lead tester. I did not write the Java. I want to be clear about that, because the interesting part of this project is how far AI-built software can go when a person is steering it hard, and what that steering involves.</p>
+      </div>
+      <div class="table-wrap cols-3">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">What I did</th><th scope="col">What Claude did</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Area">Product</th><td data-label="What I did">Set the goal (a public companion mod), the audience, scope and release bar</td><td data-label="What Claude did">Proposed designs, named options, wrote specs and plans</td></tr>
+          <tr><th scope="row" data-label="Area">Design</th><td data-label="What I did">Made the calls: looks, personalities, multiplayer rules, God Mode, controls</td><td data-label="What Claude did">Drafted candidates and trade-offs for each call</td></tr>
+          <tr><th scope="row" data-label="Area">Art direction</th><td data-label="What I did">Set the visual rules, rejected rounds that missed, picked final looks and icons</td><td data-label="What Claude did">Modelled, textured, animated and drew the GUI</td></tr>
+          <tr><th scope="row" data-label="Area">Engineering</th><td data-label="What I did">Set quality and testing gates, chose what had to be tested and how</td><td data-label="What Claude did">Wrote all code, tests, build tooling and checkers</td></tr>
+          <tr><th scope="row" data-label="Area">Security</th><td data-label="What I did">Made key safety the headline requirement and set the threat bar</td><td data-label="What Claude did">Designed and built the protections and the automated checks</td></tr>
+          <tr><th scope="row" data-label="Area">Testing</th><td data-label="What I did">Played the builds, filed bug reports from real sessions</td><td data-label="What Claude did">Turned reports into diagnoses, fix plans and regression tests</td></tr>
+          <tr><th scope="row" data-label="Area">Project management</th><td data-label="What I did">Ran several parallel Claude workstreams, set rules for how they worked</td><td data-label="What Claude did">Executed, reviewed each other's work, kept logs and handoff notes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>Claude also proposed things I adopted. The name "Second Opinion" was its pick from a shortlist it checked for conflicts, and the bring-your-own-key architecture was its recommendation. In those cases my part was choosing.</p>
       </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="second-opinion-s4">
-      <h2 id="second-opinion-s4">Quality and safety</h2>
-      <dl class="figures">
-        <div><dt>Unit tests</dt><dd>414</dd></div>
-        <div><dt>In-game tests</dt><dd>179</dd></div>
-        <div><dt>Lines of Java</dt><dd>85,000</dd></div>
-        <div><dt>Commits on main</dt><dd>357</dd></div>
-      </dl>
+      <h2 id="second-opinion-s4">How I worked with AI</h2>
+      <div class="prose">
+        <p>The common pattern with AI coding tools is one chat, one prompt at a time, and accepting output that compiles. I treated Claude more like a studio team that needed direction, standards and checks.</p>
+      </div>
       <dl class="components">
-        <div><dt>In-game tests on every build</dt><dd>The tests run on a headless game server as part of the build, each run starting from a new world, and a single failure fails the build.</dd></div>
-        <div><dt>Privacy scan</dt><dd>Every pushed commit and every finished build artifact is scanned for credential formats and private patterns. A match blocks the push.</dd></div>
-        <div><dt>Canary scan</dt><dd>Fake keys are planted during testing, and the build fails if one appears in a world save, a log or a crash report. On 24 November 2026 this caught a real defect: the log filter was letting every line through.</dd></div>
-        <div><dt>Spending controls</dt><dd>The default cap is one dollar per player per day. At 80% the companion switches to the faster model. At 100% the model stops and the body continues to work. A model with no known price is charged at the most expensive known rate.</dd></div>
-        <div><dt>Server protection</dt><dd>A per-player message limit disconnects clients that flood the server, and a turn shaped only by strangers can speak but cannot act.</dd></div>
+        <div><dt>I turned my taste into tools</dt><dd>After seeing flickering where model faces overlapped, I had Claude build a z-fighting checker and made passing it a requirement for every model and every animated pose. It later caught a real overlap on an approved robot's boots and ran clean over 20,000 random part combinations. The parts kit got its own overlap checker for the same reason.</dd></div>
+        <div><dt>Separate builder and reviewer</dt><dd>One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalised.</dd></div>
+        <div><dt>Rules written down once</dt><dd>Visual style, GUI rules, security rules and shared-PC etiquette lived in standing project instructions and shared memory. Each new session started from them, so I did not have to repeat myself.</dd></div>
+        <div><dt>Real textures only for UI</dt><dd>AI-written Minecraft GUIs usually draw boxes in code. I banned that: every panel, button and icon is a drawn sprite, and vanilla's own icons are used wherever one exists.</dd></div>
+        <div><dt>Security tested by machines</dt><dd>Every build runs a canary scan: fake keys go through a session and the build fails if one shows up in any packet, log or file. There is also a log filter that masks anything shaped like a key, a rate limit on client messages, and debug commands locked behind a config flag. Players bring their own keys, which never leave their own PC.</dd></div>
+        <div><dt>Private and public code kept apart</dt><dd>The earlier private companion stays private. The public mod has no trace of it, and a git pre-push hook blocks any push that mentions the private mod's id or package.</dd></div>
+        <div><dt>Devlogs for every build</dt><dd>Each build keeps a dated diary of decisions, rejected ideas, bugs and fixes, with screenshots. It documents why things are the way they are, which matters when the author of the code is a model that won't remember.</dd></div>
+        <div><dt>In-game proof, then a person playing it</dt><dd>"Tests pass" was never the finish line. Changes were filmed in the real game, and I played them before merging.</dd></div>
+        <div><dt>I checked the claims</dt><dd>When an agent told me something couldn't be done (using a ChatGPT plan as a brain), I pushed back, and it turned out I was right. AI confidence isn't evidence.</dd></div>
       </dl>
-      <p class="note">Performance, as recorded in the development log: on a dedicated server with 3 players and 27 companions, average tick time was 8.7 to 9.7 milliseconds at a steady 20 ticks per second. A two-hour soak test with 42 companions held 5.3 to 7.5 milliseconds with no growth in memory use.</p>
+      <div class="shots">
+        <figure class="shot shot-wide">
+          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-brain-screen.webp" aria-label="Enlarge: The key and budget screen. Keys are pasted, never typed or displayed."><img src="../../assets/img/work/so-brain-screen.webp" width="1600" height="900" alt="A settings screen drawn as a paper page: provider, API key marked not set, main and fast model choices, a daily cap slider at one dollar, and voice key controls." loading="lazy" decoding="async"></button>
+          <figcaption>The key and budget screen. Keys are pasted, never typed or displayed.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="second-opinion-s5">
-      <h2 id="second-opinion-s5">Decisions and lessons</h2>
+      <h2 id="second-opinion-s5">How I made decisions</h2>
+      <div class="prose">
+        <p>My process was the same for nearly every feature: ask for options, judge them against the rules I'd set, decide in writing, and check the result in the real game.</p>
+      </div>
+      <ol class="steps-list">
+        <li>Ask for real options, with a recommendation. I had Claude lay out 2 to 4 candidates with trade-offs and pick one, so I was reacting to concrete proposals.</li>
+        <li>Judge against written rules. Vanilla look, real textures for UI, keys never leave the owner's machine. Having the rules written down made calls fast and consistent across sessions.</li>
+        <li>Decide in one sentence and record it. Each ruling went into project memory with the date, so every later session built on it and a settled decision was not re-argued.</li>
+        <li>See it in the game. A design round counted as done only once it was in the mod and running in Minecraft.</li>
+        <li>Play it, then report what broke. Playtests produced plain-language bug lists that became ranked fix plans.</li>
+      </ol>
       <div class="decisions">
         <div class="decision">
-          <h3>Direct HTTPS instead of the vendor library</h3>
-          <p>The official software library and its dependencies would have added 47 MB to a mod of a few megabytes. The model is called over plain HTTPS instead, which reversed the original plan.</p>
+          <h3>Stopping the preview treadmill</h3>
+          <p>While building a character for a separate addon, the agents spent about 19 hours polishing rendered preview movies when the model should already have been in the game. I asked directly whether this was real code or a movie, and set a rule from then on: once I pick something, it goes into the mod on a branch and gets built, tested and filmed in Minecraft. Renders are only for choosing between ideas. That rule saved more time than any single feature.</p>
         </div>
         <div class="decision">
-          <h3>Measure before optimising</h3>
-          <p>Profiling showed that one server tick in a hundred took 100 to 325 milliseconds, with 83% of server time spent on route searching. A shared search budget reduced the slow tick to 12 to 48 milliseconds.</p>
+          <h3>5 rounds of robot designs</h3>
+          <p>I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behaviour land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.</p>
         </div>
         <div class="decision">
-          <h3>Tests that had been passing by luck</h3>
-          <p>The in-game tests had been passing because the test world retained companions left behind by earlier runs. Each run now starts from a new world, which exposed the failures that the old arrangement had hidden.</p>
+          <h3>Key security as the headline</h3>
+          <p>When multiplayer came up, I set one non-negotiable requirement before any code: nobody, even with a hacked client, can get another person's key. Claude turned that into 13 concrete requirements and an automated check. It also raised an honest limit, that malware on the owner's own PC can always read a key, and I accepted that limit openly.</p>
         </div>
         <div class="decision">
-          <h3>An assumption, checked</h3>
-          <p>A test long marked optional was diagnosed properly: it failed nine runs in ten. The defect was in the test itself, which was corrected and made mandatory.</p>
-        </div>
-        <div class="decision">
-          <h3>Real use found what the agent missed</h3>
-          <p>When I tested with a real voice-service key, the paste button rejected it. The agent's made-up test key had a different shape from a real one, so the check had never been exercised correctly.</p>
+          <h3>Balancing quality and progress</h3>
+          <p>I asked for 9/10 quality across the mod, then noticed that bar was causing endless pixel-level fix rounds. I narrowed it: real quality in what players see, without getting stuck on tiny issues. Knowing when to relax a standard was as important as setting it.</p>
         </div>
       </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="second-opinion-s6">
-      <h2 id="second-opinion-s6">Selected screens</h2>
+      <h2 id="second-opinion-s6">Skills I used</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Managing AI agents</h3>
+          <p>I ran the project as several parallel workstreams, each a separate Claude session with its own goal, branch and notes, plus a coordinator. I set the working rules they followed: one builder and a separate reviewer, a devlog for every build, a shared project memory so a new session never had to ask me the same question twice, and rules for working on a PC that other people and projects share.</p>
+        </div>
+        <div class="decision">
+          <h3>Product direction and scope</h3>
+          <p>I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labelled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.</p>
+        </div>
+        <div class="decision">
+          <h3>Design rulings</h3>
+          <p>Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Colour carries meaning: green for things a robot likes, red for things it can't stand.</p>
+        </div>
+        <div class="decision">
+          <h3>Art direction</h3>
+          <p>I held the whole mod to one visual standard: it has to look like it belongs in vanilla Minecraft. I wrote that down as rules (16x16 textures, cuboid models, hard pixel edges, light from the top-left, GUI drawn as real textures) and enforced them by rejecting work. I made none of the art myself. I worked closely with Claude on every piece, through mock-ups, trials and repeated rounds. I turned down a highly articulated robot as "overly animated", a second pitch as too close to a real player, then 2 more rounds outright, before landing on 10 designs I liked. Later I reversed one of my own icon rules when hand-drawn tab icons beat the vanilla items, and I made Claude compare its icons against published pixel art before showing them to me.</p>
+        </div>
+        <div class="decision">
+          <h3>Playtesting</h3>
+          <p>I played the builds in real survival worlds and wrote bug reports from what I saw in the game. One session on 25 November 2026 with a single robot was "pretty rough": it ignored the axe I gave it, couldn't finish a house and leaked raw JSON into chat. That report became a ranked diagnosis, a fix plan and a branch of fixes, each with a new automated test.</p>
+        </div>
+        <div class="decision">
+          <h3>Security and release judgment</h3>
+          <p>I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labelled. Use an All Rights Reserved licence. Keep dedicated servers ops-only by default.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="second-opinion-s7">
+      <h2 id="second-opinion-s7">Where it stands</h2>
+      <div class="prose">
+        <p>As of December 2026, Second Opinion is a release candidate. All 4 main screens have been hand-redrawn in the God Mode style, the companion fixes from my last playtest are written and pass every automated test, and the remaining step before release is me playing that build.</p>
+      </div>
+      <div class="table-wrap cols-2">
+        <table class="cs-table">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-label="Measure">Unit tests passing (latest UI build)</th><td data-label="Figure">414</td></tr>
+          <tr><th scope="row" data-label="Measure">In-game automated tests passing</th><td data-label="Figure">179 on the UI branch, 186 on the fix branch, run 10 times</td></tr>
+          <tr><th scope="row" data-label="Measure">Preset robots</th><td data-label="Figure">10, each with a personality, voice and about 30 expressions</td></tr>
+          <tr><th scope="row" data-label="Measure">Random parts kit</th><td data-label="Figure">50 heads, 50 bodies, 50 legs, 100 modifiers</td></tr>
+          <tr><th scope="row" data-label="Measure">Z-fight check on the kit</th><td data-label="Figure">Clean over 20,000 random robots</td></tr>
+          <tr><th scope="row" data-label="Measure">Security checks run on every build</th><td data-label="Figure">Key log filter, canary key scan, privacy scan</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="shots">
-        <figure class="shot">
-          <button class="zoom" type="button" data-zoom="../../assets/img/work/so-god-mode.webp" aria-label="Enlarge: God Mode, the observer view: one companion&#x27;s current activity and thought."><img src="../../assets/img/work/so-god-mode.webp" width="1600" height="900" alt="An overhead view of robots in a snowy village, with a panel showing one robot&#x27;s current activity and thought, a story feed and a key bar." loading="lazy" decoding="async"></button>
-          <figcaption>God Mode, the observer view: one companion's current activity and thought.</figcaption>
-        </figure>
         <figure class="shot">
           <button class="zoom" type="button" data-zoom="../../assets/img/work/so-review-sign.webp" aria-label="Enlarge: A build review, left as a scored sign."><img src="../../assets/img/work/so-review-sign.webp" width="1584" height="900" alt="A wooden sign beside a plank cabin door carrying a score of seven out of ten and a short comment." loading="lazy" decoding="async"></button>
           <figcaption>A build review, left as a scored sign.</figcaption>
@@ -191,11 +262,14 @@
       </div>
     </section>
 
-    <section class="cs reveal" aria-labelledby="second-opinion-s7">
-      <h2 id="second-opinion-s7">Status</h2>
-      <div class="prose">
-        <p>The mod is at version 0.1.0 and remains private until release. Outstanding work includes the administration screen and first-use guidance. An experimental option to sign in with a ChatGPT plan instead of an API key requires approval from its provider before it can be distributed.</p>
-      </div>
+    <section class="cs reveal" aria-labelledby="second-opinion-s8">
+      <h2 id="second-opinion-s8">What I learned</h2>
+      <ul class="points">
+        <li>AI can carry a large, real project, but the quality comes from the person deciding what "done" means and refusing to accept less.</li>
+        <li>Specific rejections beat vague feedback. "Too close to a real player" moved the work forward. "Make it better" wouldn't have.</li>
+        <li>Turn repeated feedback into a rule or a tool. Once a standard is a checker or a written rule, I stop having to enforce it by hand.</li>
+        <li>Watch where the effort is going. The biggest waste in this project was good work aimed at the wrong target, like polishing previews when the game was what mattered.</li>
+      </ul>
     </section>
   </div>
   <nav class="case-next wrap" aria-label="Next project">
@@ -238,7 +312,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../../work/upstream-website/"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../../work/second-opinion/"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../../work/cloak-and-tagger/"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../../work/clip-hunter/"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../../work/gathering/"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../../work/mallow/"}]}</script>
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../../work/upstream-website/"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../../work/second-opinion/"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../../work/cloak-and-tagger/"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../../work/clip-hunter/"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../../work/gathering/"}, {"title": "Mallow", "kind": "Session monitor for Claude Code", "href": "../../work/mallow/"}]}</script>
 <script type="module" src="../../js/site.js"></script>
 </body>
 </html>

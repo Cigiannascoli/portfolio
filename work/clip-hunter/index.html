@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="portfolio-build">
 <title>Clip Hunter: Local AI video pipeline | Chris Giannascoli</title>
-<meta name="description" content="An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.">
+<meta name="description" content="A system that finds the best moments in livestream recordings and turns them into captioned vertical clips, on one desktop computer with no cloud AI service. I directed the whole build.">
 <meta property="og:title" content="Clip Hunter: Local AI video pipeline | Chris Giannascoli">
-<meta property="og:description" content="An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.">
+<meta property="og:description" content="A system that finds the best moments in livestream recordings and turns them into captioned vertical clips, on one desktop computer with no cloud AI service. I directed the whole build.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chris Giannascoli">
 <meta property="og:image" content="https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293">
@@ -43,7 +43,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Selected work", "item": "https://chris.giannascoli.net/#work"}, {"@type": "ListItem", "position": 2, "name": "Clip Hunter", "item": "https://chris.giannascoli.net/work/clip-hunter/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Clip Hunter", "description": "An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Manages projects and communications, builds software by directing AI coding agents and rolls AI out to teams. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["Project management", "Communications", "AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Clip Hunter", "description": "A system that finds the best moments in livestream recordings and turns them into captioned vertical clips, on one desktop computer with no cloud AI service. I directed the whole build.", "author": {"@type": "Person", "name": "Chris Giannascoli", "description": "Manages projects and communications, builds software by directing AI coding agents and rolls AI out to teams. BA in Communication, graphic design background.", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Southern New Hampshire University"}, "worksFor": {"@type": "Organization", "name": "Vendidit"}, "knowsAbout": ["Project management", "Communications", "AI coding agents", "Claude Code", "AI adoption", "Sales operations", "Graphic design"], "sameAs": ["https://www.linkedin.com/in/chris-giannascoli/", "https://github.com/Cigiannascoli", "https://github.com/MeekTheSneak"], "url": "https://chris.giannascoli.net/", "image": "https://chris.giannascoli.net/assets/img/social-card.jpg?v=fcf80293"}}</script>
 </head>
 <body class="page-case" data-root="../../" data-email="chris@giannascoli.net" data-github="https://github.com/Cigiannascoli" data-github-hobby="https://github.com/MeekTheSneak" data-linkedin="https://www.linkedin.com/in/chris-giannascoli/" data-location="Austin, Texas">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,12 +73,12 @@
     <p class="crumb"><a href="../../#work">Selected work</a></p>
     <h1 class="case-title">Clip Hunter</h1>
     <p class="case-kind">Local AI video pipeline</p>
-    <p class="case-lede">An unattended pipeline that finds highlights in livestream recordings and edits them into captioned short-form video, with every model running on local hardware.</p>
+    <p class="case-lede">A system that finds the best moments in livestream recordings and turns them into captioned vertical clips, on one desktop computer with no cloud AI service. I directed the whole build.</p>
     <dl class="case-meta">
-        <div><dt>Role</dt><dd>Director and product owner. AI agents wrote the code.</dd></div>
-        <div><dt>Timeline</dt><dd>Built 18 to 20 November 2026. In use since.</dd></div>
+        <div><dt>Role</dt><dd>Product owner, editor and quality lead. AI coding agents wrote the code.</dd></div>
+        <div><dt>Timeline</dt><dd>Built 18 to 20 November 2026. In daily use since.</dd></div>
         <div><dt>Technology</dt><dd>Node.js, Python, ffmpeg, Ollama (Qwen3), Whisper</dd></div>
-        <div><dt>Status</dt><dd>In daily use. Public uploads await platform review.</dd></div>
+        <div><dt>Status</dt><dd>In daily use. Public posting on YouTube waits on Google's review of the app.</dd></div>
     </dl>
   </header>
   <figure class="case-cover case-cover-diagram wrap">
@@ -107,72 +107,119 @@
     <section class="cs reveal" aria-labelledby="clip-hunter-s1">
       <h2 id="clip-hunter-s1">Overview</h2>
       <div class="prose">
-        <p>Clip Hunter is an unattended pipeline that finds notable moments in livestream recordings and edits them into captioned vertical video. It reads a stream's chat replay to locate the moments viewers reacted to, downloads only those minutes, and produces a finished clip for review.</p>
-        <p>One constraint shaped the whole design: everything runs locally. Speech recognition, speaker and sound labelling, frame description and the editorial decisions are all made by models running on one desktop computer. The specification states that the system must run with no cloud AI service at runtime.</p>
+        <p>Clip Hunter finds the best moments in livestream recordings and turns them into captioned vertical clips for YouTube Shorts, Facebook Reels and Instagram. It runs on one desktop computer with no cloud AI service. Every night it picks streams, finds the moments viewers reacted to, edits each one, and holds the result for my review.</p>
+        <p>Clips I approve post on a schedule. Clips I reject are deleted, but my reasons are kept and used to teach the system. I directed the whole build. AI coding agents wrote the code. I wrote the requirements, made the product and quality decisions, and judged every result.</p>
       </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="clip-hunter-s2">
-      <h2 id="clip-hunter-s2">My role and process</h2>
+      <h2 id="clip-hunter-s2">The problem</h2>
       <div class="prose">
-        <p>I wrote the requirements, took the design specification through three revisions and judged the output. Claude Code agents built the system in stages, each on its own branch with tests run locally before merging. The first five stages merged within a single day.</p>
-        <p>From then on my ratings drove the work. I rate each clip good or bad and give a reason, and those ratings feed back into the system in three ways: as lessons the director model reads before its next cut, as examples for the reviewer, and as training data for a future fine-tune.</p>
+        <p>Clipping channels need volume. A good channel posts dozens of clips a day, and each one means watching hours of stream, finding the moment, cutting it so the setup and the payoff are both there, framing it for a phone screen, adding captions, writing a title and posting it to 3 platforms.</p>
+        <p>Existing tools help with the editing, but they expect you to bring the video and pick the moment. The slow part, finding the moments across many streams, was still manual. My goal was a system that does the whole chain on its own, to a standard I would sign off on, and that gets better from my feedback.</p>
       </div>
     </section>
 
     <section class="cs reveal" aria-labelledby="clip-hunter-s3">
-      <h2 id="clip-hunter-s3">Evaluation</h2>
-      <dl class="figures">
-        <div><dt>Clips used to test the reviewer</dt><dd>202</dd></div>
-        <div><dt>Reviewer precision</dt><dd>82%</dd></div>
-        <div><dt>Required to be trusted</dt><dd>90%</dd></div>
-        <div><dt>Automated tests</dt><dd>448</dd></div>
-      </dl>
-      <dl class="components">
-        <div><dt>Director evaluation</dt><dd>Changes to the editing model are scored against six hand-labelled moments before any clip is re-rendered. Replaying 23 saved model answers through alternative cutting rules showed that an eight-second minimum lead-in scored 85 of 115 checks against 80, and reduced "starts too late" errors from 13 to 8.</dd></div>
-        <div><dt>Reviewer evaluation</dt><dd>An AI reviewer rates each clip, but it is not permitted to decide anything until at least 90% of the clips it calls good match my own ratings. Tested on 27 November 2026, it reached 82% and caught 88% of the clips I had rated bad. It therefore remains advisory.</dd></div>
-        <div><dt>A negative result, kept</dt><dd>A text-only "worth posting" score rated all six evaluation moments 9 or 10, including the dull one. The feature is switched off by default, with the reason recorded in the code.</dd></div>
-        <div><dt>Fine-tuning</dt><dd>A fine-tuning kit for the director model is built and smoke-tested, with about 10% of examples held back as a test set. It has not yet been run. The threshold is 150 approved examples, and 133 clips are approved so far.</dd></div>
-      </dl>
+      <h2 id="clip-hunter-s3">What it does</h2>
+      <ol class="steps-list">
+        <li>Finds moments. It scores each stream's chat replay to find where viewers reacted, and adds moments that viewers clipped themselves.</li>
+        <li>Understands them. For each moment it downloads only those minutes, transcribes the speech word by word, tells the streamer's voice apart from game audio and other people, tags sounds like screams and laughter, and describes the frames with a vision model.</li>
+        <li>Edits. A local language model acting as "director" decides the setup, the event and the reaction, and where to cut. The clip is rendered vertically with the streamer's camera on top, captions, a title, sound effects and a credit linking to the streamer's channel.</li>
+        <li>Checks. Each clip is checked for muted audio, cuts that end mid-sentence and nudity. Nudity is blurred, with a short caption saying what happens behind the blur.</li>
+        <li>Waits for review. Clips sit in an inbox for a day. I rate them good or bad, note what is wrong, or press "Fix it" so the director re-edits from my note.</li>
+        <li>Posts. Approved clips post in evening slots, spread out across the day, to every platform I switch on. Once a clip is posted everywhere, its video file is deleted to save space.</li>
+      </ol>
     </section>
 
     <section class="cs reveal" aria-labelledby="clip-hunter-s4">
-      <h2 id="clip-hunter-s4">Safeguards</h2>
-      <dl class="components">
-        <div><dt>Approval before posting</dt><dd>A clip is posted only after I rate it good. Unrated clips wait, and will continue to wait until the reviewer meets its trust threshold.</dd></div>
-        <div><dt>Muted recordings</dt><dd>Segments whose audio the platform has muted are detected before download and skipped.</dd></div>
-        <div><dt>Restricted content</dt><dd>A vision model checks the frames of every cut. Explicit frames are blurred, a clip that is mostly explicit is not made, and any flagged clip is excluded from automatic upload.</dd></div>
-        <div><dt>Unattended operation</dt><dd>Automatic runs start only within scheduled hours, stop when disk space is low, and report their health to a private channel.</dd></div>
-      </dl>
-      <p class="note">Operating figures: between 18 and 24 November 2026 the system produced 250 clips across 14 automated runs. I rated 204 of them, 133 good and 71 bad.</p>
+      <h2 id="clip-hunter-s4">My role</h2>
+      <div class="prose">
+        <p>I have a communications background and do not write code by hand. On this project I acted as product owner, editor and quality lead.</p>
+      </div>
+      <ul class="points">
+        <li>Wrote the requirements and took the design specification through 3 revisions.</li>
+        <li>Split the build into stages, each with its own branch and a test suite run before merging.</li>
+        <li>Reviewed and rated hundreds of clips, and turned recurring problems into rules.</li>
+        <li>Made every policy call: what may be posted, what counts as nudity, when the AI is trusted to decide.</li>
+        <li>Handled the platform side: Meta app setup, Google's app verification, a domain, a public homepage, privacy policy and terms.</li>
+      </ul>
     </section>
 
     <section class="cs reveal" aria-labelledby="clip-hunter-s5">
-      <h2 id="clip-hunter-s5">Decisions and lessons</h2>
+      <h2 id="clip-hunter-s5">How I worked with AI</h2>
+      <dl class="components">
+        <div><dt>Specification first</dt><dd>Each stage started from a written design I had approved before any code was written.</dd></div>
+        <div><dt>Tests before fixes</dt><dd>Every bug fix started with a test that reproduced the failure, so the same bug cannot quietly return. The project has 448 automated tests.</dd></div>
+        <div><dt>Measured changes</dt><dd>Changes to how the director cuts are scored against hand-labelled moments before any clip is re-rendered. One replay of saved answers showed that an 8-second minimum lead-in cut "starts too late" errors from 13 to 8.</dd></div>
+        <div><dt>Fixing the cause</dt><dd>Cuts that kept landing after the moment turned out to be a platform field that marks where a viewer's clip ends, read as where it begins. A render that failed with an audio error was really a blur too wide for a narrow strip of the frame. Both were fixed at the source.</dd></div>
+        <div><dt>Human judgment stays in charge</dt><dd>The system is designed so that every change the AI makes can be seen, undone and checked against my ratings.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s6">
+      <h2 id="clip-hunter-s6">Key decisions</h2>
       <div class="decisions">
         <div class="decision">
-          <h3>A misread data field</h3>
-          <p>Cuts kept landing just after the moment they were meant to show. The cause was a platform field that marks where a viewer's clip ends, which had been read as where it begins. Checking it against six hand-labelled moments confirmed the error.</p>
+          <h3>Everything runs locally</h3>
+          <p>Speech recognition, speaker labels, sound tagging, frame description and editing decisions all run on one PC with open models (Qwen3 and Whisper). There is no per-clip cost and no footage leaves the computer. The trade-off is a smaller model. I accepted it, and later turned down both a cloud model and a larger local model, because the failures I was seeing came from what the model was shown. Fixing that gave bigger gains than a bigger model would have.</p>
         </div>
         <div class="decision">
-          <h3>The wrong model variant</h3>
-          <p>The default vision model was a reasoning variant that took 30 seconds or more per batch. The instruction-tuned variant answered in about 2 seconds for the same work.</p>
+          <h3>The AI has to earn its authority</h3>
+          <p>An AI reviewer rates every clip, but it may not decide anything until at least 90% of the clips it calls good match my ratings. On its first test it reached 82%, so it stays advisory. Until it passes, nothing I have not approved is posted.</p>
         </div>
         <div class="decision">
-          <h3>Telling speakers apart</h3>
-          <p>Voice matching alone confused a presenter shouting with a second speaker. Adding stereo width as a second signal resolved it: a presenter's microphone is mono, while game audio and voice chat are mixed in stereo.</p>
+          <h3>A day of review before anything posts</h3>
+          <p>Clips wait in the inbox for 24 hours. That gives me time to rate, correct and teach, and every correction improves the next night's clips.</p>
         </div>
         <div class="decision">
-          <h3>Framing by context</h3>
-          <p>Motion tracking followed on-screen overlays and the presenter's own movement instead of the action. It was replaced by framing based on what the screen shows.</p>
+          <h3>Feedback becomes rules</h3>
+          <p>My ratings and notes become lessons the director reads before each new cut. Titles I rewrite become examples of the style I want. Fixes I keep asking for are suggested as standing "house rules".</p>
+        </div>
+        <div class="decision">
+          <h3>Guardrails on the AI's own fixes</h3>
+          <p>Early on, asked only to fix a caption over a blur, the director also removed every zoom and sound effect on 4 clips. Since then it may change only what my note mentions, a fix can be compared with the version before it, and one click undoes it.</p>
+        </div>
+        <div class="decision">
+          <h3>Honest limits</h3>
+          <p>The fine-tuning kit is built but not run, because it waits for 150 approved examples. A "worth posting" score that rated every test moment 9 or 10 is switched off, with the reason written down. A test of a model trained on viewer clips is set up as an experiment and is not presented as a feature.</p>
         </div>
       </div>
     </section>
 
-    <section class="cs reveal" aria-labelledby="clip-hunter-s6">
-      <h2 id="clip-hunter-s6">Status</h2>
+    <section class="cs reveal" aria-labelledby="clip-hunter-s7">
+      <h2 id="clip-hunter-s7">Skills this project demonstrates</h2>
+      <dl class="components">
+        <div><dt>Evaluation design</dt><dd>Measuring the AI against my own ratings before giving it any authority.</dd></div>
+        <div><dt>Requirements and specification writing</dt><dd>Precise enough that agents could build stages independently.</dd></div>
+        <div><dt>Product ownership</dt><dd>Defining what "done" means for an unattended system, and deciding what to leave out.</dd></div>
+        <div><dt>Editorial judgment</dt><dd>Knowing what makes a short clip work (setup before payoff, ending on a finished sentence) and stating it as rules a machine can follow.</dd></div>
+        <div><dt>Risk and compliance</dt><dd>Content rules for 3 platforms, copyright-muted audio, privacy and data handling, and the paperwork platforms require.</dd></div>
+        <div><dt>Root-cause problem solving</dt><dd>Tracing faults to their source instead of patching symptoms.</dd></div>
+        <div><dt>Plain communication</dt><dd>Every screen, error message and note in the app is written for a non-technical reader.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s8">
+      <h2 id="clip-hunter-s8">Results</h2>
+      <dl class="figures">
+        <div><dt>Built in</dt><dd>3 days</dd></div>
+        <div><dt>Automated tests</dt><dd>448</dd></div>
+        <div><dt>Clips approved</dt><dd>133</dd></div>
+        <div><dt>Instagram views, first days</dt><dd>2,000+</dd></div>
+      </dl>
+      <ul class="points">
+        <li>Built from 18 to 20 November 2026, and in daily use since.</li>
+        <li>133 clips approved toward the fine-tuning threshold of 150.</li>
+        <li>Clips posted to Instagram passed 2,000 views in the first days, while YouTube uploads were still held private by the platform.</li>
+        <li>YouTube public posting waits on Google's review of the app, which is in progress.</li>
+      </ul>
+    </section>
+
+    <section class="cs reveal" aria-labelledby="clip-hunter-s9">
+      <h2 id="clip-hunter-s9">What I would do next</h2>
       <div class="prose">
-        <p>The system runs daily on my own computer. Uploads to YouTube remain private until the platform completes its review of the application.</p>
+        <p>Fine-tune the director on my approved clips once there are 150, test a model trained on viewer clips as a replacement for the chat-based picker, and switch YouTube to public posting once Google approves the app.</p>
       </div>
     </section>
   </div>
@@ -216,7 +263,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../../work/upstream-website/"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../../work/second-opinion/"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../../work/cloak-and-tagger/"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../../work/clip-hunter/"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../../work/gathering/"}, {"title": "Mallow", "kind": "Usage monitor for Claude Code", "href": "../../work/mallow/"}]}</script>
+<script type="application/json" id="site-data">{"projects": [{"title": "Upstream website", "kind": "Product website and interactive tour, for Vendidit", "href": "../../work/upstream-website/"}, {"title": "Second Opinion", "kind": "AI companions for Minecraft", "href": "../../work/second-opinion/"}, {"title": "Cloak and Tagger", "kind": "Multiplayer game on a custom engine", "href": "../../work/cloak-and-tagger/"}, {"title": "Clip Hunter", "kind": "Local AI video pipeline", "href": "../../work/clip-hunter/"}, {"title": "Gathering", "kind": "Released multiplayer mod", "href": "../../work/gathering/"}, {"title": "Mallow", "kind": "Session monitor for Claude Code", "href": "../../work/mallow/"}]}</script>
 <script type="module" src="../../js/site.js"></script>
 </body>
 </html>
