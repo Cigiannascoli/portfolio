@@ -1,0 +1,833 @@
+# Chris Giannascoli: portfolio site, full text
+
+> Project management and communications, with experience building and deploying AI. Located in Austin, Texas.
+
+This file is the whole of https://chris.giannascoli.net/ as plain text: the home page, then each project's case study. It is generated from the same content as the pages and says nothing the pages do not. The site is written in the first person by Chris Giannascoli. Last built on 2026-12-02.
+
+My work covers project management, sales and training materials, business systems and a company-wide AI rollout.
+I build software by directing AI coding agents (Claude Code, Codex, Gemini and local models), writing the specifications and testing the results without writing the code by hand.
+Education: BA in Communication, Southern New Hampshire University. Background in graphic design.
+Current role: Vendidit, business development team, May 2026 to present. Sales materials, training, business systems and AI adoption, including the company-wide rollout of Claude.
+
+- Portfolio: https://chris.giannascoli.net/
+- Résumé (PDF): https://chris.giannascoli.net/resume/Chris-Giannascoli-Resume.pdf
+- Email: chris@giannascoli.net
+- LinkedIn: https://www.linkedin.com/in/chris-giannascoli/
+- GitHub (professional): https://github.com/Cigiannascoli
+- GitHub (hobby projects): https://github.com/MeekTheSneak
+
+# Home page
+
+## Chris Giannascoli
+Project management and communications, with experience building and deploying AI.
+My work covers project management, sales and training materials, business systems and a company-wide AI rollout. I build software by directing AI coding agents, writing the specifications and testing the results without writing the code by hand. I hold a BA in Communication and have a background in graphic design.
+
+## AI approach
+Every project I build with AI agents goes through the same four stages, from a 283,000-line game engine to a tool built in a day.
+[Diagram: one specification divides into three parallel agent sessions, passes a verification gate where failures are sent back, then merges into one reviewed result.]
+### Specify
+Each project starts with a written specification: scope, exclusions and acceptance criteria. Nothing is built until it is approved.
+### Divide
+The build is split into independent workstreams. Each agent session has its own copy of the code and its own files, so they work in parallel without conflicts.
+### Verify
+Nothing merges until it passes its gates: automated tests, static checks and, where needed, custom checks such as a scan that fails the build if a credential could leak.
+### Review
+I test each build myself and decide what ships. Separate review sessions audit the work, and an AI reviewer is trusted only once it has been measured against my own judgments.
+**Project and business systems**: HubSpot, ZoomInfo, Microsoft 365, SharePoint, Notion, Slack
+**Design and media**: Illustrator, Photoshop, InDesign, Blender, Substance Painter, Premiere Pro, Canva
+**Coding agents**: Claude Code, OpenAI Codex, Gemini
+**Agent tooling**: MCP servers, Claude skills, hooks, scheduled tasks, git worktrees
+**AI in the product**: Claude API, vision models, speech recognition, speech synthesis
+**Local models**: Qwen3 and Whisper through Ollama, QLoRA fine-tuning with Unsloth
+
+## Selected work
+Each project went from a written brief to a working product.
+
+## Experience
+Vendidit, business development team
+May 2026 to present. I handle the team's sales materials, training, systems and AI adoption. Customer names are left out.
+
+### AI rollout
+Led the company-wide rollout of Claude: set up the workspace, connected it to the document libraries in SharePoint and Notion, and wrote the staff guidance.
+
+### Sales materials and brand
+Write and design one-pagers, competitor comparisons and customer presentations, and am building the product website and its interactive tour (https://chris.giannascoli.net/work/upstream-website/). Built a brand design system so anyone on the team can produce consistent documents.
+
+### Training and systems
+Train each new class of sales hires on the tools and the process. Administer HubSpot and ZoomInfo: permissions, pipelines, workflows, lead routing and reporting.
+
+### Automation
+Built AI automations that take manual work out of the sales process, such as logging meeting notes to the CRM and moving new leads over from the prospecting database.
+
+### Sales presentations
+Two decks I made for Vendidit, shown for their design. Customer details are removed and the wording is placeholder text.
+
+#### Product demonstration deck
+9 slides that walk a business user through a mobile inventory product, from capture on site to the office view and reporting.
+- Slide: Title slide. A dark navy title slide with a two-line headline in white, a phone mock-up showing a sofa in a capture frame, and a small white card with a total overlapping it. All wording is placeholder text.
+- Slide: A three-step flow. A light slide with three panels joined by chevrons: an illustrated room, a capture card and a dark itemised list, each with a caption beneath.
+- Slide: An annotated scene beside its summary. An illustrated living room with small labelled callouts on leader lines, beside a dark panel listing three groups of items and a large total.
+- Slide: From the phone to the office view. A cropped phone screen with an arrow leading to a dashboard mock-up with a side menu, two figures and a short list, on a pale lavender panel.
+- Slide: A job card and its status list. A white card with an illustration of a van between two houses, a grid of labelled fields and a three-stage progress line, beside a dark list with coloured status labels.
+
+#### Solution proposal deck
+14 slides proposing a new sorting process for a warehouse: the current process, 3 ways to change it and the product setup.
+- Slide: The process in three stages. A wide illustration in three stages joined by chevrons: mixed boxes on a pallet, boxes passing under a scanner on a conveyor, and labelled cartons on pallets, each with a caption.
+- Slide: Three options, stepping up. Three cards that rise in height from left to right and darken from pale to navy, each with a small label and an illustration of a workstation.
+- Slide: A before and after comparison. A five-column grid with numbered headings. The top row holds short notes in grey panels and the lower row holds five outlined cards, each with a small illustration.
+- Slide: One source, two outcomes. A dark card with a pallet of boxes on the left, connected by teal lines to two wide white cards on the right, each with an illustration and a short list.
+- Slide: A settings screen. A mock-up of a settings screen with a dark header, four rule rows with coloured markers and toggle switches, beside a pale card with a scanner illustration.
+
+### Earlier roles and education
+- 2023 to present: DataAnnotation. AI training contractor. Evaluating model output and writing evaluation rubrics.
+- 2025: Southern New Hampshire University. Bachelor of Arts in Communication
+- 2024 to 2025: The Esports Cave. Head shift lead
+- 2023 to 2024: Black Ops Agency. Project manager and marketing specialist intern
+- 2023: Mount Lemmon Lodge. Reception lead and technology coordinator
+- 2022 to 2023: Velocity Music Academy. Lesson coordinator and digital designer
+
+## Design
+Graphic design came before the software work and still shapes it.
+[Picture: LinkedIn banner: cream ground, green rectangle, teal double rule, dot grid, pink triangle, and the name in mustard letters with a coral extrusion.]
+LinkedIn banner. This site's design comes from it.
+
+### Identity
+[Picture: A coral letter K whose arms are two coffee leaves.]
+K Coffee, logo
+[Picture: The same K mark in white on black.]
+K Coffee, one color
+[Picture: A round seal: a white line-drawn steam locomotive on a blue disc, crossed by a band reading CCTF, ringed with the words World Government and In Foro Speramus.]
+CCTF, seal
+[Picture: A black monkey head drawn in one sweeping shape, with a grinning face in the negative space.]
+Monke, logo
+[Picture: A green paw print with a dog and a cat in silhouette inside the pad, above the words All Paws Shelter, Miami, Florida.]
+All Paws Shelter, logo
+
+### Print and layout
+[Picture: A bright class poster titled Music Explorers with Ms. Amanda, listing times, price and ages over blue shapes with xylophones and maracas.]
+Music Explorers, class poster for Velocity Music Academy
+[Picture: A fundraiser poster with a puppy and a kitten, a dark green band reading Donate today, and a 30 day goal of 15,000 dollars.]
+All Paws Shelter, fundraiser poster
+[Picture: A newsletter page titled Nature Beautiful, with the word Beautiful filled with flower photographs, two columns of placeholder text and a pull quote.]
+Nature Beautiful, newsletter layout
+
+### 3D models
+Low-polygon models, built in Blender and textured in Substance Painter. Point at one or tap it to load it in 3D, then drag to turn it.
+[Picture: Two skateboards standing on their tails, graphics facing out: a white deck with a red dot logo and a blue deck with a star and bird mark.]
+Skateboards, two decks with their own graphics
+[Picture: Three fishing rods laid side by side in green, orange and pink, each with a cork grip and a small reel.]
+Fishing rods, three colorways
+[Picture: Close view of the green rod's handle: cork grip, black reel seat and a metal reel.]
+Fishing rod, reel detail
+[Picture: An arched wooden garden bridge with red railings, with a small stone lantern and a log railing set in front of it.]
+Garden set: bridge, stone lantern and log railing
+[Picture: A cafe set in red and white: a framed menu sign, cake pop, cupcake, muffin, to-go cup, three iced teas, brownie, croissant and a latte cup, all carrying the K Coffee logo.]
+K Coffee cafe set, eleven props carrying one logo
+[Picture: A long black hairpin seen from above, topped with a blue spider lily whose thin petals and stamens curl outward.]
+Spider lily hairpin
+
+## About
+I came to AI through communications.
+I studied communication at Southern New Hampshire University, and my early roles were about clear information: a monthly newsletter for more than 1,500 students and families, staff training, and project management and campaign outreach at a marketing agency.
+Since 2023 I have also been an AI training contractor, evaluating model output and writing rubrics for tone, accuracy and safety. It taught me where models go wrong and how to brief them precisely, which is the same skill as briefing a team.
+Download résumé (PDF) (https://chris.giannascoli.net/resume/Chris-Giannascoli-Resume.pdf) Plain PDF (https://chris.giannascoli.net/resume/Chris-Giannascoli-Resume-Plain.pdf) Word document (https://chris.giannascoli.net/resume/Chris-Giannascoli-Resume-Plain.docx)
+
+## Get in touch
+I am located in Austin, Texas. Email is the best way to reach me.
+chris@giannascoli.net (chris@giannascoli.net) LinkedIn (https://www.linkedin.com/in/chris-giannascoli/) GitHub, professional (https://github.com/Cigiannascoli) GitHub, hobby projects (https://github.com/MeekTheSneak)
+
+# Projects
+
+## Upstream website: Product website and interactive tour, for Vendidit
+
+https://chris.giannascoli.net/work/upstream-website/
+
+A 24-page marketing website for a warehouse software product, with a 17-step interactive product tour built in. Produced for my employer by directing Claude.
+
+- Role: Design and build lead. AI agents wrote the code.
+- Timeline: 2026, in progress
+- Technology: HTML, CSS and JavaScript with no framework. GSAP and Lenis for scroll motion.
+- Status: In review before launch.
+
+[Video: A recording of the Upstream home page being scrolled from the top to the product tour.] The home page, scrolled from the top to the product tour.
+
+### Overview
+
+Upstream is Vendidit's product for identifying the inventory that arrives at a warehouse and deciding where each item goes next. I am building its marketing website, including an interactive product tour that lets a visitor run a sample load through the product before speaking to anyone.
+
+The site is being produced entirely by directing Claude. It is in review before launch, so it is shown here as a recording and screenshots.
+
+- Pages: 24
+- Tour steps: 17
+- Tour chapters: 5
+- Frameworks: None
+
+### What was built
+
+- **Marketing site**: A home page, 6 product pages, 7 audience pages, company and resource pages, and the legal and accessibility pages. The product and audience pages share 2 templates.
+- **Scroll-driven home page**: Statements that hold in place and change as the visitor scrolls, a 5-stage track that moves sideways while a sample record fills in, and product cards with small animated screens that can be replayed.
+- **Product tour**: A guided walk through a model of the product, embedded in the home page and able to open full screen.
+- **Privacy and consent**: A consent banner with everything optional switched off by default. Analytics load only after consent, and the browser's Global Privacy Control signal is honoured.
+- **Booking**: A booking form that loads only when it is needed, with a fallback link if it does not load.
+
+[Picture: A product page on a teal ground. A large headline reads 3 photos and the serial you already use, beside an example card with two photographs of headphones, a barcode label and a confirmation line.] A product page. Each page pairs one statement with a working example of the product screen.
+
+### The home page
+
+The home page explains the product in the order a warehouse meets it: what arrives, what it costs to leave it unidentified, how one record follows an item from the dock to its destination, and which parts of the product do the work. The motion follows the scroll position, so the visitor controls the pace.
+
+[Picture: A dark navy screen with one large white sentence about naming an item from a scan, a photo or the manifest. Two words are boxed and labelled Match confirmed.] One of 4 statements that hold in place and change on scroll.
+[Picture: A light screen showing stage 2 of 5, Identify, with three example photographs and a dark record card that is half filled in.] The stage track. The record on the right fills in as the stages pass.
+[Picture: A teal card titled Identify with a short description, beside a small product screen showing two photographs, a barcode and an identified item with its storage location.] A product card. Its small screen plays once and can be replayed.
+
+### The product tour
+
+The tour follows one mixed load, 3 pallets and 105 items, from the receiving dock to a shipped order and a client report. It has 17 steps in 5 chapters. Each step highlights one control and explains it in a sentence, and choosing the control plays that step.
+
+- **Two ways through**: A visitor can step through at their own pace or let it play. The arrow keys also move between steps.
+- **Narration**: Optional voice narration, off by default, with a clip for nearly every step.
+- **Direct links**: Each chapter has its own address, so a sales conversation can open the tour at the relevant part.
+- **One file**: The tour is a single file with its images and sound inside it, so it can be embedded or sent on its own.
+
+[Picture: A navy section headed Run a load through Upstream yourself, with the tour embedded below it showing its opening card and two buttons, Start the tour and Watch it play.] The tour embedded in the home page, on its opening card.
+[Picture: A routing screen in the model product: three items on the left connected by dotted lines to five destinations on the right, with a panel of client rules below and a tooltip marked 7 of 17.] Step 7 of 17. Items are routed by each client's own rules.
+[Picture: A put-away screen in the model product: a plan of warehouse aisles beside a handheld scanner showing a pick number, with a tooltip marked 12 of 17.] Step 12 of 17. A floor plan beside the handheld screen.
+
+All clients, products and prices in the tour are examples.
+
+### On a phone
+
+The site and the tour each have a dedicated phone layout. On a phone the tour's model product becomes a single column, the view moves to the highlighted control, and the guide sits beneath it.
+
+[Picture: The home page on a phone: a compact menu bar, the headline, the introduction and two stacked buttons on a teal ground.] The home page.
+[Picture: The tour on a phone: three pallets waiting to be checked in, a highlighted button, and the guide for step 1 of 17 across the bottom.] Step 1 of the tour.
+
+### Design decisions
+
+- **No framework and no build step**: The site is plain HTML, one stylesheet and two small scripts. Anyone on the team can open a page, change a sentence and publish it, without installing anything.
+- **Show the product working**: Wherever a page makes a claim, an example of the product screen sits beside it. The tour extends that idea to the whole process.
+- **Motion with a fallback**: Visitors who ask their device for reduced motion get the same content as ordinary stacked sections, with nothing pinned or animated.
+- **Examples labelled as examples**: Sample screens are marked as examples, and the tour states that its clients, products and prices are illustrative.
+
+### My role and process
+
+I set the structure and message of the site and directed Claude through its design and build. Claude wrote all of the code. The work also covers the search and sharing information on each page, the consent flow, and the accessibility and legal pages.
+
+### Status
+
+The site is in review before launch.
+
+## Second Opinion: AI companions for Minecraft
+
+https://chris.giannascoli.net/work/second-opinion/
+
+A Minecraft mod that gives players AI companions: small robots with their own personalities that follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate.
+
+- Role: Director, product owner and lead tester. Claude wrote the code, models, textures and most of the documents.
+- Timeline: About 7 weeks in October and November 2026, and roughly 100 hours of my time
+- Technology: Java 21, NeoForge 1.21.1, Claude API, speech recognition and synthesis
+- Status: Release candidate. Not released yet.
+
+[Picture: Twenty blocky robot characters in two rows: the ten designed characters with their names, and ten randomly generated robots.] The ten designed characters, and ten robots generated from the parts kit.
+
+### Overview
+
+Second Opinion is a Minecraft mod (NeoForge 1.21.1) that gives players AI companions: small robots with their own personalities that live in your world, follow orders, take on jobs, build, talk back and rate your builds. I directed it from first idea to release candidate over about 7 weeks in October and November 2026, in roughly 100 hours of my own time.
+
+Claude, Anthropic's AI model, wrote the code, models, textures and most of the documents. I set the goals, made the product and design calls, played it, rejected what wasn't good enough and decided what was safe to ship.
+
+The mod grew out of a private companion mod I had Claude build first. Second Opinion is the public version of that idea, rebuilt so anyone can use it with their own key.
+
+### What a player gets
+
+- **10 preset robots**: Lantern, Lop, Packer, Wide Brim, Kiln, Ember, Diver, Salamander, Mossling and Snowdrift, each with its own look, personality, voice and about 30 facial expressions.
+- **A random option**: Built from a parts kit of 50 heads, 50 bodies, 50 legs and 100 modifiers, with one shared colour palette so every random robot still reads as a single character.
+- **A real body in the world**: Robots move, mine, place blocks, follow, and build huts and houses from built-in designs. Fast Java reflexes handle moment-to-moment play, and a slower AI "brain" makes decisions.
+- **Talk by chat or voice**: Optional Simple Voice Chat support, and an addressing system so a robot answers lines meant for it and stays out of conversations between players.
+- **God Mode**: A watch-only observer view with a journal for each robot: what it is doing, its goals, thoughts, relationships, memories and diary.
+- **Multiplayer rules**: Players bring their own AI key, the owner pays for their own robot, and server operators set limits. The defaults are 20 robots per server and 1 per player.
+
+[Picture: Several robots standing in a field, with the chat log showing a spoken instruction to one robot and its two replies.] A spoken instruction, transcribed locally, and the companion's reply.
+[Picture: An overhead view of robots in a snowy village, with a panel showing one robot's current activity and thought, a story feed and a key bar.] God Mode, the observer view: one companion's current activity and thought.
+
+### My role
+
+I was the director, product owner and lead tester. I did not write the Java. I want to be clear about that, because the interesting part of this project is how far AI-built software can go when a person is steering it hard, and what that steering involves.
+
+| Area | What I did | What Claude did |
+| --- | --- | --- |
+| Product | Set the goal (a public companion mod), the audience, scope and release bar | Proposed designs, named options, wrote specs and plans |
+| Design | Made the calls: looks, personalities, multiplayer rules, God Mode, controls | Drafted candidates and trade-offs for each call |
+| Art direction | Set the visual rules, rejected rounds that missed, picked final looks and icons | Modelled, textured, animated and drew the GUI |
+| Engineering | Set quality and testing gates, chose what had to be tested and how | Wrote all code, tests, build tooling and checkers |
+| Security | Made key safety the headline requirement and set the threat bar | Designed and built the protections and the automated checks |
+| Testing | Played the builds, filed bug reports from real sessions | Turned reports into diagnoses, fix plans and regression tests |
+| Project management | Ran several parallel Claude workstreams, set rules for how they worked | Executed, reviewed each other's work, kept logs and handoff notes |
+
+Claude also proposed things I adopted. The name "Second Opinion" was its pick from a shortlist it checked for conflicts, and the bring-your-own-key architecture was its recommendation. In those cases my part was choosing.
+
+### How I worked with AI
+
+The common pattern with AI coding tools is one chat, one prompt at a time, and accepting output that compiles. I treated Claude more like a studio team that needed direction, standards and checks.
+
+- **I turned my taste into tools**: After seeing flickering where model faces overlapped, I had Claude build a z-fighting checker and made passing it a requirement for every model and every animated pose. It later caught a real overlap on an approved robot's boots and ran clean over 20,000 random part combinations. The parts kit got its own overlap checker for the same reason.
+- **Separate builder and reviewer**: One agent built a piece and a different one reviewed it before I saw it. Agents tend to approve their own work, and a second pass catches what the first one rationalised.
+- **Rules written down once**: Visual style, GUI rules, security rules and shared-PC etiquette lived in standing project instructions and shared memory. Each new session started from them, so I did not have to repeat myself.
+- **Real textures only for UI**: AI-written Minecraft GUIs usually draw boxes in code. I banned that: every panel, button and icon is a drawn sprite, and vanilla's own icons are used wherever one exists.
+- **Security tested by machines**: Every build runs a canary scan: fake keys go through a session and the build fails if one shows up in any packet, log or file. There is also a log filter that masks anything shaped like a key, a rate limit on client messages, and debug commands locked behind a config flag. Players bring their own keys, which never leave their own PC.
+- **Private and public code kept apart**: The earlier private companion stays private. The public mod has no trace of it, and a git pre-push hook blocks any push that mentions the private mod's id or package.
+- **Devlogs for every build**: Each build keeps a dated diary of decisions, rejected ideas, bugs and fixes, with screenshots. It documents why things are the way they are, which matters when the author of the code is a model that won't remember.
+- **In-game proof, then a person playing it**: "Tests pass" was never the finish line. Changes were filmed in the real game, and I played them before merging.
+- **I checked the claims**: When an agent told me something couldn't be done (using a ChatGPT plan as a brain), I pushed back, and it turned out I was right. AI confidence isn't evidence.
+
+[Picture: A settings screen drawn as a paper page: provider, API key marked not set, main and fast model choices, a daily cap slider at one dollar, and voice key controls.] The key and budget screen. Keys are pasted, never typed or displayed.
+
+### How I made decisions
+
+My process was the same for nearly every feature: ask for options, judge them against the rules I'd set, decide in writing, and check the result in the real game.
+
+1. Ask for real options, with a recommendation. I had Claude lay out 2 to 4 candidates with trade-offs and pick one, so I was reacting to concrete proposals.
+2. Judge against written rules. Vanilla look, real textures for UI, keys never leave the owner's machine. Having the rules written down made calls fast and consistent across sessions.
+3. Decide in one sentence and record it. Each ruling went into project memory with the date, so every later session built on it and a settled decision was not re-argued.
+4. See it in the game. A design round counted as done only once it was in the mod and running in Minecraft.
+5. Play it, then report what broke. Playtests produced plain-language bug lists that became ranked fix plans.
+
+- **Stopping the preview treadmill**: While building a character for a separate addon, the agents spent about 19 hours polishing rendered preview movies when the model should already have been in the game. I asked directly whether this was real code or a movie, and set a rule from then on: once I pick something, it goes into the mod on a branch and gets built, tested and filmed in Minecraft. Renders are only for choosing between ideas. That rule saved more time than any single feature.
+- **5 rounds of robot designs**: I could have accepted round 1, which was technically impressive. I rejected it because a model that looks like it belongs in vanilla Minecraft makes the AI's behaviour land harder, and an over-animated one looks like every other mod. Each rejection came with a specific reason: too close to a player, loses that it is a full creature, no floating object over the head. Specific reasons are what let the next round improve.
+- **Key security as the headline**: When multiplayer came up, I set one non-negotiable requirement before any code: nobody, even with a hacked client, can get another person's key. Claude turned that into 13 concrete requirements and an automated check. It also raised an honest limit, that malware on the owner's own PC can always read a key, and I accepted that limit openly.
+- **Balancing quality and progress**: I asked for 9/10 quality across the mod, then noticed that bar was causing endless pixel-level fix rounds. I narrowed it: real quality in what players see, without getting stuck on tiny issues. Knowing when to relax a standard was as important as setting it.
+
+### Skills I used
+
+- **Managing AI agents**: I ran the project as several parallel workstreams, each a separate Claude session with its own goal, branch and notes, plus a coordinator. I set the working rules they followed: one builder and a separate reviewer, a devlog for every build, a shared project memory so a new session never had to ask me the same question twice, and rules for working on a PC that other people and projects share.
+- **Product direction and scope**: I decided what Second Opinion is and, just as often, what it isn't. When I chose to support any AI provider, I also ruled that only Claude would be built and tested by us. Other providers come in only as reviewed community contributions, labelled as untested. When the first multiplayer design capped companions at 10 per world, I removed the hard cap and moved limits to server operators. I ruled that God Mode would only watch and never steer: no needs bars, no nudge button, no time speed-up. That one rule kept a large feature from turning into a second game.
+- **Design rulings**: Most of my work was making clear, specific calls that Claude could build against. Players talking to each other must not trigger replies, which became an addressing system with certain-yes cues (name, @, whisper), certain-no cues (another player's name, a reply to a player) and a scored middle band. With Simple Voice Chat installed, it becomes the only microphone and the mod's own push-to-talk is hidden, so the same speech is never heard twice. God Mode is a command instead of a key, and its full-visibility mode is admin-only on servers for fairness. Colour carries meaning: green for things a robot likes, red for things it can't stand.
+- **Art direction**: I held the whole mod to one visual standard: it has to look like it belongs in vanilla Minecraft. I wrote that down as rules (16x16 textures, cuboid models, hard pixel edges, light from the top-left, GUI drawn as real textures) and enforced them by rejecting work. I made none of the art myself. I worked closely with Claude on every piece, through mock-ups, trials and repeated rounds. I turned down a highly articulated robot as "overly animated", a second pitch as too close to a real player, then 2 more rounds outright, before landing on 10 designs I liked. Later I reversed one of my own icon rules when hand-drawn tab icons beat the vanilla items, and I made Claude compare its icons against published pixel art before showing them to me.
+- **Playtesting**: I played the builds in real survival worlds and wrote bug reports from what I saw in the game. One session on 25 November 2026 with a single robot was "pretty rough": it ignored the axe I gave it, couldn't finish a house and leaked raw JSON into chat. That report became a ranked diagnosis, a fix plan and a branch of fixes, each with a new automated test.
+- **Security and release judgment**: I made key safety the headline requirement before any multiplayer code existed: even a player with a hacked client must never be able to get anyone's AI or voice key. I also made the release calls. Publish on CurseForge and GitHub only, because Modrinth's rules exclude primarily AI-made projects. Ship the experimental ChatGPT sign-in clearly labelled. Use an All Rights Reserved licence. Keep dedicated servers ops-only by default.
+
+### Where it stands
+
+As of December 2026, Second Opinion is a release candidate. All 4 main screens have been hand-redrawn in the God Mode style, the companion fixes from my last playtest are written and pass every automated test, and the remaining step before release is me playing that build.
+
+| Measure | Figure |
+| --- | --- |
+| Unit tests passing (latest UI build) | 414 |
+| In-game automated tests passing | 179 on the UI branch, 186 on the fix branch, run 10 times |
+| Preset robots | 10, each with a personality, voice and about 30 expressions |
+| Random parts kit | 50 heads, 50 bodies, 50 legs, 100 modifiers |
+| Z-fight check on the kit | Clean over 20,000 random robots |
+| Security checks run on every build | Key log filter, canary key scan, privacy scan |
+
+[Picture: A wooden sign beside a plank cabin door carrying a score of seven out of ten and a short comment.] A build review, left as a scored sign.
+[Picture: Three views of a circular menu of six orders: as shipped, with one option highlighted, and greyed out when no companion is present.] The order wheel, in its three states.
+[Picture: A companion's inventory drawn as a book page, showing the robot in armour, its item slots and side tabs.] The companion screen, redrawn as a book.
+
+### What I learned
+
+- AI can carry a large, real project, but the quality comes from the person deciding what "done" means and refusing to accept less.
+- Specific rejections beat vague feedback. "Too close to a real player" moved the work forward. "Make it better" wouldn't have.
+- Turn repeated feedback into a rule or a tool. Once a standard is a checker or a written rule, I stop having to enforce it by hand.
+- Watch where the effort is going. The biggest waste in this project was good work aimed at the wrong target, like polishing previews when the game was what mattered.
+
+## Cloak and Tagger: Multiplayer game on a custom engine
+
+https://chris.giannascoli.net/work/cloak-and-tagger/
+
+A co-op skating and graffiti game for friend groups, running on its own engine, that I direct without writing code. In 3 weeks it reached 30 numbered test builds for Windows and Mac.
+
+- Role: Director. AI agents wrote and tested the code under a process I designed.
+- Timeline: 4 to 25 November 2026, ongoing
+- Technology: Rust with wgpu for the engine, Blender, FL Studio, GitHub with my own Mac as a build runner
+- Status: In development, with no release date. Test build 30 is current.
+
+[Picture: A wizard in a blue cloak and pointed hat riding a glowing hover board through a purple skate park at night. The screen shows a Safe spot marker, a gang reputation counter at 2,695, a spell bar with the rope selected and a list of on-board controls.] On the board in the warehouse skate park, with the rope spell selected and the on-board controls showing.
+
+### Overview
+
+Cloak and Tagger is a co-op skating and graffiti game for friend groups, running on its own engine, that I direct without writing code. In 3 weeks it reached 30 numbered test builds for Windows and Mac.
+
+I made the calls that define the game and judged it by playing its builds. AI agents wrote and tested the code under a process I designed.
+
+### The game
+
+You and your friends are a gang of wizards out to become the top crew in a castle city. You skate, grind, surf steep roofs, ride walls, swing on a rope spell and spray tags you draw yourself, while the guards heat up. It is in the spirit of Jet Set Radio, with skating aimed at the arcade feel of Tony Hawk's Pro Skater 2.
+
+- **Friends only**: It is peer-to-peer and invite-only. A game for your own friend group needs no servers from me and no heavy moderation.
+- **The look**: It mixes 2 styles: a graffiti, drum and bass crew style, and the retro dark fantasy of early-2000s games.
+- **Momentum is the point**: Speed is never capped, falls are forgiving, and the rope catches on almost anything.
+- **Playable in the test builds**: Moving on foot and on the board, with grinds, tricks, combos and bails. Spells, including the rope. Spraying tags, and drawing your own tag and cloak. A night out, alone or with friends. A warehouse skate park. A level editor with buildings, streets, hills, lamps and street furniture. An animation studio and a clip recorder.
+- **Still ahead**: Odd jobs, rival gangs and the weekly showdown. The music. The finished city art. Terrain blocks for the level editor. Playing your own levels with friends.
+
+[Picture: A pixel drawing tool showing a crown, an eye and sparkles on a magenta cloak, with a sixteen-colour palette, a gallery of saved tags and a live preview on a wizard.] The in-game drawing screen for tags and cloaks.
+[Picture: A level editor showing a street with buildings, lamps and benches, with a list of pieces to add, an outliner and budget meters.] The level editor, with a street under construction.
+
+### My role
+
+I am the director, and I did not write the code. I am not a programmer, so I ran the project by outcomes and evidence instead of by reading code.
+
+| Mine | The AI's |
+| --- | --- |
+| The idea, the rules of the game, the look and the sound | Proposing technical designs for me to approve, change or reject |
+| The decisions that shape the game, logged in my own words | Writing and testing all the code: about 283,000 lines of Rust, tests included |
+| Playing the builds and judging them | First-pass art and models, for me to accept or send back |
+| The order of work, and what gets cut | Independent review of its own work by separate agents |
+| The process the AI team works under | Keeping the records: decisions log, backlog, build notes |
+| Running my MacBook as the Mac build machine, and sharing builds with friends | Building, packaging and checking each test build |
+
+The engine design, the networking and the level editor's internals were proposed by the AI lead. My part was to set the constraints, ask why, and say yes or no.
+
+Tools: Claude as a lead model coordinating builder and reviewer agents, Rust with wgpu for the engine, Blender for models, FL Studio for music, and GitHub with my own Mac as a build runner.
+
+### How I worked with AI
+
+A common way to build with AI is one chat, one request at a time, and trust in whatever comes back. I ran it like a small studio with records, roles and proof.
+
+| The common habit | What I did | Why it mattered |
+| --- | --- | --- |
+| Requests live in a chat and get paraphrased | My decisions are logged word for word, and the log outranks every plan | The AI cannot drift from what I actually said. |
+| One AI does everything in one conversation | A lead AI coordinates. Separate builder agents each work in their own copy of the code, from a written brief, with a hard token budget and a running ledger | Work survives interruptions and has a cost ceiling. An outage mid-build lost nothing. |
+| The AI that wrote it says it works | Independent reviewer agents that built none of it must run the game and use it the way I would | They found the worst bug in every part of the level editor before I played it. |
+| "Done" means the code compiles | "Done" means the full test run passes, the packaged game launches, and a screenshot of it was looked at. Every report lists what was not checked | I get honest status, gaps included. |
+| Patch the symptom | "Fix the cause": no speed caps, no timed resets, and before-and-after numbers for every fix | Fixes hold, and I can see that they worked. |
+| Generate assets in batches | One finished test first, judged against references, before any batch | A rejected look costs 1 asset where a batch would have cost 50. |
+| Build on a tool the AI cannot see into | The engine has hooks that let the AI drive the game, take screenshots and replay inputs | The AI tests what it built instead of guessing. |
+| Feel is described in adjectives | Design rules are written so a test can check them: the same inputs give the same result on Windows and Mac, and on-screen wording follows a set word list | The rules survive more than a thousand changes. |
+| Scope is whatever was asked last | Everything deferred goes into a tracked backlog, and open questions wait in one list | Nothing I asked for gets lost. |
+| Cost is ignored until the limit hits | I measured what each step cost and changed the process when the numbers said to | The project kept moving inside a fixed allowance. |
+
+### How decisions were made
+
+The decisions that shape the game were mine, made on evidence I could see or play, and written down in my own words. Smaller technical calls I left to the AI lead, which had to label them as its own.
+
+Every feature runs from my words to a build I play, and back
+- My request. Kept word for word in a decisions log.
+- The lead AI plans. A design and numbered questions for me.
+- My answers. One line each, and they outrank any plan.
+- Builder agents. Each with its own workspace, brief and token budget.
+- Independent review. An agent that built none of it plays it.
+- Fix round. Causes fixed, with before-and-after numbers.
+- The gate. 3,466 tests, package and launch, on Windows and Mac.
+- I play the build. My verdict outranks every reviewer. Then my next request
+
+Nothing reaches me as a build until it has passed an independent review, a fix round and the gate. What I find by playing becomes my next request.
+
+- **My words are the record**: Each decision is logged word for word, and the log outranks every plan the AI writes.
+- **Questions come with a recommendation**: The AI asks numbered questions, each with its own pick, so I can decide in one line from my phone.
+- **One finished test first**: For anything visual I judge a single finished example before a batch gets made.
+- **Playing outranks reviewing**: My verdict from playing a build beats every reviewer's score.
+
+| Date (2026) | Decision | What it rested on |
+| --- | --- | --- |
+| 10 Nov | Drop the open-world RPG for a co-op movement game | Playtesters loved the movement prototype, and the RPG was too big for the time I have. |
+| 10 Nov | Friends only, peer-to-peer | A game for your own friend group needs no servers and no heavy moderation. |
+| 10 Nov | Rebuild the skating toward Tony Hawk's Pro Skater 2 | I played the first skating build and rated it about 2/10. |
+| 11 Nov | Every feature reviewed by 5 independent reviewers until each scores 8/10 | After the 2/10 build, I wanted problems caught before I played. |
+| 24 Nov | Cut that to one sweeping review per milestone | Re-scoring after every fix had used half a week's AI allowance, and a fresh reviewer always finds something. |
+| 25 Nov | Add grid terrain blocks to the level editor | Building levels in test build 29 showed me what the editor lacked. |
+
+### Skills I used
+
+These are the skills of directing a game, and they would carry over to a human team unchanged.
+
+| Skill | What I did with it |
+| --- | --- |
+| Process design | Designed how the AI team works: a decisions log, written briefs, separate workspaces, independent reviews and a test gate. Then cut my own review process when it cost too much. |
+| Technical direction | Set the constraints the engineering had to meet: friends-only peer-to-peer, Windows and Mac, and tools I can use myself, including a level editor modeled on Roblox Studio. |
+| Budgeting | Treated a fixed weekly AI allowance as the budget: token caps per agent, fewer and larger builds, and pausing work when the numbers said to. |
+| Product ownership | Dropped an open-world RPG for this game after 6 days, because playtesters loved the movement prototype and the RPG was too big. Set the order of work and kept about 300 items in a tracked backlog. |
+| Game design | Set the core loop, the tone and the rules of feel: speed is never capped, falls are forgiving, the rope catches on almost anything. |
+| Creative and art direction | Wrote the look into a style bible, generated a 268-sheet reference library as the baseline, and approved or rejected every asset. I sent back 8 character models in a row and paused modeling instead of accepting a look I did not believe in. |
+| Playtesting and QA | Played the builds and gave specific verdicts. My first note on the skating was "about 2/10": "It just feels like you are sliding on a board that slides on anything." I also found bugs the tests missed, such as flying through a wall at the top of a wall ride. |
+| Operations | Ran my own MacBook as the Mac build machine, shipped builds to friends, kept the repository private and the licensing clean: free-license sounds only, and study references never committed. |
+| Music and sound direction | Set the sound as grimy drum and bass, gave notes on 3 AI-made test tracks, then ruled that no track gets made without my own ears and material. |
+| Communication | Wrote requirements in plain words, answered numbered questions with one-line decisions, and corrected the AI when it misread me. |
+
+### Results in numbers
+
+In 22 days the project went from an empty folder to 30 test builds of a game on its own engine. All figures come from the project's repository and build reports.
+
+- Numbered test builds: 30
+- Automated tests passing: 3,466
+- Lines of Rust: 283,000
+- Commits: 1,306
+
+The working period was 4 to 25 November 2026. The code is in 534 files, tests included. The decisions log has 166 entries. Builds run on Windows and on Apple-silicon Mac, built on my own MacBook.
+
+The "fix the cause" rule shows up as before-and-after numbers. These 6 are from the level editor's review rounds.
+
+| What was wrong | Before | After |
+| --- | --- | --- |
+| Surfing off a roof's edge | Stopped dead in 33 of 96 test runs | 0 of 96 |
+| Crossing the corner line of a roof | Reached the next face in 0 of 36 runs | 36 of 36 |
+| Riding the board into a lamp post at 30 m/s | 0 m/s, pinned in place | At least 99% of speed kept |
+| Streets clicked onto flat ground | About 4 in 10 refused | All placed |
+| One edit in a district of 400 buildings | 149 ms | 7.9 ms |
+| One step of the game in a district of 1,600 buildings | 0.41 ms | 0.12 ms |
+
+[Picture: A cloaked wizard riding a glowing board through a skate park at night, with a combo counter, a heat meter and a timer reading two minutes fifty-eight until dawn.] Skating at night: a combo in progress, with the heat meter and time remaining until dawn.
+[Picture: Eight wizards in differently coloured cloaks standing in a ring at night, with name tags, a timer and a reputation counter.] An eight-player session. The seven additional wizards are simulated copies used for testing.
+[Picture: An animation tool editing a hand gesture, with a keyframe timeline, an easing dialog and sliders for each finger.] The built-in animation studio.
+[Picture: A small hooded figure standing on plain blue blocks under a night sky.] The engine on its first day, 4 November 2026.
+[Picture: A wizard in a pink cloak on a hover board beside a goblin in a number thirteen jersey, in front of a castle wall covered in graffiti.] The approved style frame. Concept art rendered by the agent, not an in-game capture.
+
+### What I learned
+
+The hard part of building with AI is knowing what is true and deciding what is worth the cost. Getting code written is the easy part.
+
+- **Review has diminishing returns**: A fresh reviewer always finds something, so scoring again after every fix never ends. One sweeping review per milestone caught the serious bugs for a fraction of the cost.
+- **Evidence beats assurance**: The AI once told me a setting was in the editor when it only existed in a test hook. A feature is real when I can click it.
+- **Don't polish what players can't see**: Several rounds went into a body hidden under a cloak before I stopped them.
+- **Show 1 before making 50**: Every look I rejected cost a single asset.
+- **Decide by playing**: My lowest score and my best feature requests both came from playing a build. Neither came from reading a report.
+
+Next: terrain blocks for the level editor, playing custom levels with friends, then the jobs, the rival gangs and the music.
+
+## Clip Hunter: Local AI video pipeline
+
+https://chris.giannascoli.net/work/clip-hunter/
+
+A system that finds the best moments in livestream recordings and turns them into captioned vertical clips, on one desktop computer with no cloud AI service. I directed the whole build.
+
+- Role: Product owner, editor and quality lead. AI coding agents wrote the code.
+- Timeline: Built 18 to 20 November 2026. In daily use since.
+- Technology: Node.js, Python, ffmpeg, Ollama (Qwen3), Whisper
+- Status: In daily use. Public posting on YouTube waits on Google's review of the app.
+
+[Picture: Clip Hunter icon: a tall yellow frame around the highest bar of a chat activity chart.]
+One clip, from recording to finished file, on a single desktop computer.
+- Score the chat replay to find the moments viewers reacted to
+- Download only that segment of the recording
+- Locate the presenter's camera in the frame
+- Transcribe speech word by word with Whisper
+- Label who is speaking and tag sounds
+- Describe frames with a vision model
+- The director model identifies the setup, the event and the reaction
+- Check the cut for muted audio and restricted content
+- Render the vertical edit with captions
+- Check the output for faults and record a reviewer verdict
+The pipeline. Interface screenshots are omitted because they contain other creators' footage.
+
+### Overview
+
+Clip Hunter finds the best moments in livestream recordings and turns them into captioned vertical clips for YouTube Shorts, Facebook Reels and Instagram. It runs on one desktop computer with no cloud AI service. Every night it picks streams, finds the moments viewers reacted to, edits each one, and holds the result for my review.
+
+Clips I approve post on a schedule. Clips I reject are deleted, but my reasons are kept and used to teach the system. I directed the whole build. AI coding agents wrote the code. I wrote the requirements, made the product and quality decisions, and judged every result.
+
+### The problem
+
+Clipping channels need volume. A good channel posts dozens of clips a day, and each one means watching hours of stream, finding the moment, cutting it so the setup and the payoff are both there, framing it for a phone screen, adding captions, writing a title and posting it to 3 platforms.
+
+Existing tools help with the editing, but they expect you to bring the video and pick the moment. The slow part, finding the moments across many streams, was still manual. My goal was a system that does the whole chain on its own, to a standard I would sign off on, and that gets better from my feedback.
+
+### What it does
+
+1. Finds moments. It scores each stream's chat replay to find where viewers reacted, and adds moments that viewers clipped themselves.
+2. Understands them. For each moment it downloads only those minutes, transcribes the speech word by word, tells the streamer's voice apart from game audio and other people, tags sounds like screams and laughter, and describes the frames with a vision model.
+3. Edits. A local language model acting as "director" decides the setup, the event and the reaction, and where to cut. The clip is rendered vertically with the streamer's camera on top, captions, a title, sound effects and a credit linking to the streamer's channel.
+4. Checks. Each clip is checked for muted audio, cuts that end mid-sentence and nudity. Nudity is blurred, with a short caption saying what happens behind the blur.
+5. Waits for review. Clips sit in an inbox for a day. I rate them good or bad, note what is wrong, or press "Fix it" so the director re-edits from my note.
+6. Posts. Approved clips post in evening slots, spread out across the day, to every platform I switch on. Once a clip is posted everywhere, its video file is deleted to save space.
+
+### My role
+
+I have a communications background and do not write code by hand. On this project I acted as product owner, editor and quality lead.
+
+- Wrote the requirements and took the design specification through 3 revisions.
+- Split the build into stages, each with its own branch and a test suite run before merging.
+- Reviewed and rated hundreds of clips, and turned recurring problems into rules.
+- Made every policy call: what may be posted, what counts as nudity, when the AI is trusted to decide.
+- Handled the platform side: Meta app setup, Google's app verification, a domain, a public homepage, privacy policy and terms.
+
+### How I worked with AI
+
+- **Specification first**: Each stage started from a written design I had approved before any code was written.
+- **Tests before fixes**: Every bug fix started with a test that reproduced the failure, so the same bug cannot quietly return. The project has 448 automated tests.
+- **Measured changes**: Changes to how the director cuts are scored against hand-labelled moments before any clip is re-rendered. One replay of saved answers showed that an 8-second minimum lead-in cut "starts too late" errors from 13 to 8.
+- **Fixing the cause**: Cuts that kept landing after the moment turned out to be a platform field that marks where a viewer's clip ends, read as where it begins. A render that failed with an audio error was really a blur too wide for a narrow strip of the frame. Both were fixed at the source.
+- **Human judgment stays in charge**: The system is designed so that every change the AI makes can be seen, undone and checked against my ratings.
+
+### Key decisions
+
+- **Everything runs locally**: Speech recognition, speaker labels, sound tagging, frame description and editing decisions all run on one PC with open models (Qwen3 and Whisper). There is no per-clip cost and no footage leaves the computer. The trade-off is a smaller model. I accepted it, and later turned down both a cloud model and a larger local model, because the failures I was seeing came from what the model was shown. Fixing that gave bigger gains than a bigger model would have.
+- **The AI has to earn its authority**: An AI reviewer rates every clip, but it may not decide anything until at least 90% of the clips it calls good match my ratings. On its first test it reached 82%, so it stays advisory. Until it passes, nothing I have not approved is posted.
+- **A day of review before anything posts**: Clips wait in the inbox for 24 hours. That gives me time to rate, correct and teach, and every correction improves the next night's clips.
+- **Feedback becomes rules**: My ratings and notes become lessons the director reads before each new cut. Titles I rewrite become examples of the style I want. Fixes I keep asking for are suggested as standing "house rules".
+- **Guardrails on the AI's own fixes**: Early on, asked only to fix a caption over a blur, the director also removed every zoom and sound effect on 4 clips. Since then it may change only what my note mentions, a fix can be compared with the version before it, and one click undoes it.
+- **Honest limits**: The fine-tuning kit is built but not run, because it waits for 150 approved examples. A "worth posting" score that rated every test moment 9 or 10 is switched off, with the reason written down. A test of a model trained on viewer clips is set up as an experiment and is not presented as a feature.
+
+### Skills this project demonstrates
+
+- **Evaluation design**: Measuring the AI against my own ratings before giving it any authority.
+- **Requirements and specification writing**: Precise enough that agents could build stages independently.
+- **Product ownership**: Defining what "done" means for an unattended system, and deciding what to leave out.
+- **Editorial judgment**: Knowing what makes a short clip work (setup before payoff, ending on a finished sentence) and stating it as rules a machine can follow.
+- **Risk and compliance**: Content rules for 3 platforms, copyright-muted audio, privacy and data handling, and the paperwork platforms require.
+- **Root-cause problem solving**: Tracing faults to their source instead of patching symptoms.
+- **Plain communication**: Every screen, error message and note in the app is written for a non-technical reader.
+
+### Results
+
+- Built in: 3 days
+- Automated tests: 448
+- Clips approved: 133
+- Instagram views, first days: 2,000+
+
+- Built from 18 to 20 November 2026, and in daily use since.
+- 133 clips approved toward the fine-tuning threshold of 150.
+- Clips posted to Instagram passed 2,000 views in the first days, while YouTube uploads were still held private by the platform.
+- YouTube public posting waits on Google's review of the app, which is in progress.
+
+### What I would do next
+
+Fine-tune the director on my approved clips once there are 150, test a model trained on viewer clips as a replacement for the chat-based picker, and switch YouTube to public posting once Google approves the app.
+
+## Gathering: Released multiplayer mod
+
+https://chris.giannascoli.net/work/gathering/
+
+A Minecraft mod for playing Magic: The Gathering at a table inside your world, with real decklists, secret hands, up to 8 players and a board that anyone nearby can watch. I designed, directed, playtested and released it in 10 weeks.
+
+- Role: Creator and project lead: product design, direction, playtesting, art direction and release. An AI wrote most of the code.
+- Timeline: 21 August to 28 October 2026
+- Technology: Minecraft 1.21.1 on the NeoForge and Fabric mod loaders. Claude for most of the code, Claude and ChatGPT for part of the art, my own textures and models, Blender for the icon.
+- Status: Version 1.0.0 released on CurseForge. Source on GitHub under the MIT license.
+- Gathering on CurseForge: https://www.curseforge.com/minecraft/mc-mods/gathering
+- Source on GitHub: https://github.com/MeekTheSneak/Gathering
+
+[Picture: A two-player card game laid out on a felt table block in a Minecraft field, seen from above, with a hand of cards along the bottom of the screen.] A two-player game on the table block. Unofficial fan content: card art belongs to Wizards of the Coast.
+
+### What Gathering is
+
+Gathering turns Minecraft blocks into a tabletop for Magic: The Gathering. Players build a table, place chairs around it, import a real decklist and sit down to play. The mod moves cards, tracks life and counters, shuffles, and keeps every hand secret. It never enforces the rules of Magic. The players do that themselves, the way they would with paper cards.
+
+The board is drawn on the table block, so anyone walking past can stop and watch a game. A seated player can switch to a flat, full-screen board that is easier to read. Servers that want more can turn on a collection mode, where booster packs turn up in the world, a villager runs a card shop, collections live in deck boxes, and players trade and run tournaments.
+
+The download contains no card images. Each player's game fetches card art from Scryfall and keeps its own copy, so the mod never redistributes Wizards of the Coast's artwork.
+
+[Picture: A full-screen game board on turn one, with a hand of seven cards, zone counters and buttons to mulligan, shuffle, draw and untap.] The full-screen board.
+[Picture: An eight-player game header listing each player's life total, above a fan of face-down cards.] Eight players at one table. Other players' hands show only as card backs.
+
+### Who did what
+
+I want to be exact about this. The project has 902 commits, and 798 of them list Claude as co-author. Claude wrote most of the Java. Some of the textures, models and design work came from ChatGPT and Claude. I made others myself, including 4 rounds of the furniture models, the collection blocks, the deck box and the display case. The icon is a Blender render that Claude set up to my direction, with the cards held in my own Minecraft character's arm.
+
+My work was everything around the code. I decided what the mod is and what it will never be. I set the rules the AI had to work by. I played the builds and reported what was wrong. I made the calls the AI could not make. And I got the mod released cleanly, within the rules of the companies whose work it touches.
+
+### How I worked with AI
+
+The usual way to build with an AI coding assistant is to ask for a feature, try it, and keep it if it looks right. That holds up for a weekend project. On something this size it breaks in predictable ways. The AI forgets everything between sessions. It reports work as finished when it isn't. It will make a failing test pass by changing the test. It states details about the game's code from memory, and Minecraft has a decade of versions to confuse. I set the project up to work against each of those.
+
+| Area | The usual habit | What I did |
+| --- | --- | --- |
+| Memory | Context lives in the chat and is gone next session. | 3 documents carry the project between sessions. The design brief holds what the mod is and why. The working record, now over 7,500 lines, logs every batch of work, what was verified and what was not, and every decision. A file of 106 project-specific gotchas means a mistake made once is not made again. |
+| Proof of a fix | The AI says the bug is fixed. | Every bug fix comes with a test that guards it, and the guard has to be shown failing without the fix before it counts. |
+| Failing tests | Loosen the test until it goes green. | A standing rule that failures are information. No weakening an assertion, no moving a scenario to where it passes, no changing an expected result to match broken behavior. |
+| Reporting | Trust the summary at the end. | Test counts are pasted from the run that produced them, never recalled. Anything not verified is written down as unverified. A screenshot proves how something looked once, and a scripted run is not a playtest. |
+| Review | The same AI that wrote the code checks it. | Independent reviewer agents get the requirements and the diff before any explanation of the code, so they judge the change itself. Separate audits covered security, memory use and polish. The final pre-release sweep raised 87 findings, and 86 held up when checked against the code. |
+| Facts about the game | Method names from memory, mixed across Minecraft versions. | Details of the game's code are read from the decompiled source of the exact version the mod targets. One performance fix showed why: its first explanation, written from recall, was wrong twice. |
+| The bar for done | It compiled and ran once. | One command runs a 23-stage gate: the build, 2,173 core tests, 786 in-world game tests across both loaders, a check of the released jars, and custom static checks written for this project's own failure patterns. A scripted tour then drives the real game client through 404 steps on both loaders. |
+| Security | Hide secret data in the interface. | Hidden information is a design pillar. The server decides which cards each player may know, so a modified client learns nothing. Reviews tried to break that and found real gaps, such as a guessed card id that could touch another player's face-down card. Those were closed. |
+| Publishing | One repository with everything in it. | Private development history and the public release live in separate repositories. An export script builds the public tree and refuses it if it finds development paths, third-party sprites, placeholders or personal paths. When a container reset pointed pushes at the public repository, the safety layer refused them and nothing leaked. The trap went into the gotchas file the same day. |
+
+### How I made decisions
+
+- **Priority order settles conflicts**: The design pillars are ranked. When 2 of them pulled against each other, the higher one won and nobody had to argue it again.
+- **Playing beats planning**: The brief said tables were 2×2. After one session at a real table I changed them to 3×3, and the plan was updated to match the game.
+- **Write the answer down**: A decision that lives only in a chat gets lost. Each one went into the working record with its date and what changed.
+- **Keep the strict pillars strict**: The mod never tells players what Magic's rules are. When reminder text crept onto the screen, such as a note about putting cards on the bottom after a mulligan, I had it removed.
+
+| Question | My call | What it changed |
+| --- | --- | --- |
+| How big should a table be? | 3×3 blocks, still joinable end to end. | More board, a centered chair, and piles the size of the cards. |
+| Does a drawn game use up one of a match's games? | Yes, the last game included. | A drawn deciding game used to be replayed. It now ends the match as a draw. |
+| Are starter boosters a welcome gift or a reward? | A reward for finishing the tutorial, checked on the server. | New players earn their first packs by learning the table. |
+| Undo needs every seated player to agree. What about a player sitting alone? | Alone counts as everyone. | A solo player can take back their own shuffle or draw. |
+| A key is bound to a table action and to something else. | At the board, the table action wins. Elsewhere, binds are up to the player. | Table controls always work while seated. |
+| Should the public source include BDragon1727's sprites? | No. The released jars keep them. | The public repository is fully MIT, and his work stays under his terms. |
+
+### What I brought to it
+
+- **Running AI as a team**: I set a written working agreement the AI had to follow, independent reviewers to check its work, and one command that every change had to pass before it counted as done.
+- **Product design and scope**: The project runs on a design brief with 5 pillars in priority order: the table is self-contained, hidden information is real, players enforce the rules themselves, the game is a spectacle, and server modes are settings. Its non-goals are written down as fences: no rules engine, no AI opponent, no real-money economy, no redistributed card art, no physics. Every AI session starts with no memory of the last one, and those fences kept dozens of them from drifting. The brief reached version 1.96.
+- **Playtesting and QA**: I played the builds and wrote up what I found as numbered lists. The first full playtest, on 15 September, had 14 findings, from making tables 3×3 so the chair sits in the middle, to unreliable card stacking, to a tooltip cut off at the top of the screen. Lists like that came in almost every day for the rest of that week, and each one became a batch of fixes.
+- **Decision-making**: When a question could not be answered from the brief, it was written up with the options laid out, and I decided it. Each answer went into the project's working record with its date, so no later session could quietly reverse it. 14 open questions were settled that way.
+- **Legal and policy judgment**: Magic: The Gathering belongs to Wizards of the Coast, so the project follows their Fan Content Policy. The name avoids their trademarks. The download ships no Wizards imagery, mana symbols included, because the policy names them. The exact disclaimers are in the mod, the README and the CurseForge page. When I wanted ideas from another open-source card mod, I asked for ideas only and no copied code, because its license differs. A GUI sprite set by BDragon1727 ships in the release under his own terms and stays out of the MIT-licensed public source.
+- **Art direction**: I set the look and pushed back when it was off. The first icon's background read as AI-generated to me, so I had it rebuilt as a real rendered scene: a fan of cards in my own character's arm, yellow sleeve and all, over a Gathering table. For the pieces I made myself, the furniture went through 4 revisions.
+- **Release management**: I split the project into a private development repository and a clean public one, chose the MIT license, set the version to 1.0.0, corrected and signed off the AI disclosure, and had the CurseForge listing rewritten so nobody could miss that it is a Magic: The Gathering mod. I released on CurseForge because Modrinth's rules on AI-generated projects ruled it out.
+- **Technical literacy**: I didn't write the Java, but I knew its shape well enough to set constraints on it. Game logic lives in a plain Java core with no Minecraft code in it, so it can be tested without starting the game. The server decides which cards each player may see. One codebase serves both mod loaders.
+
+### Measure first
+
+- **The arm that wouldn't move**: Sitting in a chair should turn your character toward the table and move their arm as they play. My reports came in one after another. The arm didn't move. Then it moved, but wrong. Then the face looked away from the table. Then the arm moved up and down when it should have moved across. Each report got a guessed fix, 4 rounds of them, all wrong. Then a logging probe recorded what each seated body was actually being told to do. One relaunch named all 3 real defects. The record says plainly that the probe should have been the answer to the first report.
+- **The board that lagged when you zoomed in**: A few days later the lesson had to be learned again. I reported that the flat board lagged, especially when zooming in. The first fix was a guess that skipped drawing cards outside the window, and the lag came back unchanged. So we measured, with a probe that times each part of a frame and stays switched off in every released jar. The cards cost almost nothing. The cost was the board's panel art. Minecraft draws a stretched panel as many small tiles, one draw call each, and the number of tiles grows with the square of the zoom. That matched my report exactly. Drawing each panel in a single call fixed it on every screen in the mod.
+
+| Board panels, measured in one session | Before | After |
+| --- | --- | --- |
+| Time per frame | 6.08 to 6.82 ms | 0.08 to 0.10 ms |
+| Frames in 3 seconds | About 167 | About 320 |
+
+By release, measuring came first by default. The last performance batch before 1.0.0 opened with measurements and found the whole world still being drawn underneath the opaque flat board every frame, where nobody could see it. Skipping it took a late 4-player game from 29.3 to 3.8 ms a frame, and the same game in a room with 12 other games running from 99.6 to 3.8 ms.
+
+### Where it landed
+
+- Released on CurseForge: 1.0.0
+- Commits in 10 weeks: 902
+- Core tests of the game logic: 2,173
+- In-world game tests: 786
+
+Version 1.0.0 was released on 28 October 2026 for NeoForge and Fabric. The mod is about 131,000 lines of Java, with about 74,000 more in tests. The scripted client tour passed all 404 of its steps on both loaders.
+
+[Picture: An enlarged card with its type line and rules text, and a credit line for the card data source.] Reading a card in full.
+[Picture: A collection screen with a search box, colour and rarity filters, and stacks of owned cards.] A searchable collection.
+[Picture: A tournament standings table with points, win and loss records and tie-break percentages.] Tournament standings.
+
+### What's still open
+
+- No group has played a full multiplayer game on 1.0.0 yet. I playtested throughout development, and the scripted tour drives the real client, but a 4-player game with friends is what the mod exists for. That is the next test.
+- The in-game disclaimer gets the Fan Content Policy's exact wording in the next version. The README and CurseForge page already carry it.
+- What I'd do differently: measure from the first bug report instead of the fourth, and keep private and public repositories separate from the first day.
+
+AI disclosure: Gathering was developed with substantial help from generative AI. Most of its source code was written with Anthropic's Claude, and a share of its textures, models and design work was produced with Claude and OpenAI's ChatGPT, including the project icon, which is a Blender render set up by Claude. I directed, curated and playtested all of it, and I maintain the project. GUI sprites are by BDragon1727, used under his terms.
+
+Gathering is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Card data and images courtesy of Scryfall. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+## Mallow: Session monitor for Claude Code
+
+https://chris.giannascoli.net/work/mallow/
+
+Mission control for Claude Code: one small desktop window that shows every running session at a glance. Version 2.0 is a measured rebuild of the first release.
+
+- Role: Product owner, architect and reviewer. AI agents wrote the code.
+- Timeline: 1.0 released in October 2026. 2.0 built in December 2026.
+- Technology: Python 3.9+ standard library, plain JavaScript, a TypeScript plugin for Claude Code
+- Status: 1.0 is public under the MIT license. All 5 phases of 2.0 are built and reviewed, and open as pull requests.
+- Mallow on GitHub: https://github.com/MeekTheSneak/Mallow-Claude-Helper
+- The 2.0 pull requests: https://github.com/MeekTheSneak/Mallow-Claude-Helper/pulls
+
+[Picture: Mallow, a round cream and ginger hamster with pink cheeks, standing and smiling.]
+[Picture: A light blue hamster wheel with six spokes.]
+Mallow and his wheel. He runs while the agent works.
+
+### What Mallow is
+
+Mallow is mission control for Claude Code: one small desktop window that shows every running Claude Code session at a glance. Each session is a hamster in a room, and what the hamster does is the session's state: running on the wheel while it works, holding up a sign when it needs your OK, waving when it is your turn, asleep when idle.
+
+Under the room sit plain rows with the numbers that matter: context used, the prompt-cache timer, the 5-hour and weekly plan limits, and a history of where usage went. Everything stays on the machine. Mallow reads Claude Code's transcript files and receives reports from a small Claude Code plugin. It never calls a model and never sends data anywhere.
+
+It started in October 2026 as a hamster companion (1.0). Mallow 2.0, the subject of this case study, is a measured rebuild of that idea into a tool people can rely on.
+
+[Picture: The Mallow window: a cartoon room with eight hamsters, one holding up a sign, above a list of sessions marked Working, Needs your OK and Your turn, with a detail panel for the selected session.] The Live tab with 8 demo sessions. The hamster holding the sign is the session that needs an OK.
+[Picture: The History tab: totals for sessions, API-equivalent cost and cache hits, a chart of daily plan-limit peaks over a month, and a list of where usage went.] The History tab, on demo data: API-equivalent cost, plan-limit peaks and where usage went.
+
+### The problem, measured
+
+People who run several Claude Code sessions at once lose track of which one is waiting on them, and burn plan limits without seeing it. Mallow 1.0 tried to help but had grown noisy and slow, so 2.0 began with an audit on my own machine (1,420 transcript files, 13 GB) before any feature list.
+
+| Problem in 1.0 | Measurement |
+| --- | --- |
+| Alerts piled up | 50 unacknowledged alerts. One card was 9,463 px tall, the page 14,721 px. |
+| Most alerts were noise | 37 of 50 were "same file read 3 times", which is normal while Claude edits. |
+| Slow history | The first report took 39 s and returned 2 MB. |
+| Background CPU | A helper replayed every session about once a minute, 32 s each time. |
+| Invented numbers | "Usage units" and a "Thrift score" were relative formulas with no link to dollars or plan limits. |
+| A hook that hurt work | A trims hook cut 746 to 790-line design specs to their first 600 lines. |
+| Duplicated logic | The same alert rules in Python and TypeScript, already drifting apart. |
+| Repository | 26 MB of bundled Python committed, 1,840 and 1,270-line files, no CI. |
+
+The audit also named what to keep: the artwork, live session detection, the transcript parser, the local-only privacy model and both test suites.
+
+### How it works
+
+2 sources feed one local app. A small plugin inside each Claude Code session reports exact state. Where the plugin is missing, the app estimates state from the transcript files Claude Code already writes.
+
+Sessions report to one local app. Nothing leaves the machine.
+Each Claude Code session
+Mallow plugin. Status line and a /mallow pane. Sends state changes..
+(then) Sends state on each change and every 15 s
+Transcript files. ~/.claude/projects, read only.
+(then) Read where the plugin is missing
+Mallow app, 127.0.0.1 only
+server.py. Local API with header checks and a strict content security policy.
+live.py. Plugin and transcripts, one record for each session.
+alerts + notify. The only alert rules, and desktop notifications.
+history.py + saved index. Usage, dollar costs and plan-limit history.
+(then) Serves the page and live data
+Desktop window. A room of hamsters, session rows and detail, with History and Settings tabs.
+
+The plugin only reports. Every rule (alerts, notifications, costs) lives once, in the Python app. The window is a plain web page served by that app, so the same code runs in a native window or a browser on Windows, macOS and Linux.
+
+### How decisions were made
+
+Every major choice was made before any code, written into one design spec, and argued from the audit's numbers. These 7 shaped the project.
+
+- **Monitor first, history second**: The main job is "which session needs me now". History moved to its own tab.
+- **Remove the trims hook**: It saved tokens but cut real work short, so it went, with a one-time reversible cleanup and a backup.
+- **The hamster becomes the status display**: The mascot was kept, but every hamster now means a session and every pose means a state. Moods, streaks, pet and feed buttons were cut.
+- **Quiet terminal**: The plugin shows a status line and opens a pane only when asked. It used to pop up on every session start.
+- **Restructure what exists**: The Python standard library backend, plain JavaScript page and TypeScript plugin stayed. No rewrite and no new framework.
+- **One source for each rule**: Alert rules live only in Python, ending the Python and TypeScript drift.
+- **Real numbers or none**: Tokens, plan-limit percentages and API-equivalent dollars from official prices. An unknown model shows no dollar figure, because a guess would be worse.
+
+The spec also fixed hard limits that keep the window honest at any scale: the room takes at most 45% of the height, at most 6 rows show before "Show N more", at most 3 notes per session, and the window height never grows with the number of sessions or alerts. An automated browser test checks that last rule.
+
+Trade-offs were written down. For example, with more than 6 sessions, hamsters can swap in and out of the room as priorities change. No smoothing was added, and the plan flags it to revisit if it feels busy.
+
+### How I worked with AI
+
+I built Mallow 2.0 with Claude Code as the engineering team and myself as product owner, architect and reviewer. The common pattern is one long chat that writes code until it looks right. I ran it more like a small engineering team, with a paper trail at every step.
+
+| Common AI coding practice | What I did |
+| --- | --- |
+| Start by asking for features | Started with a measured audit of the existing app, and wrote the numbers down as the baseline. |
+| Prompt, look, re-prompt | One written design spec, then one implementation plan per phase with exact interfaces, values and test cases. |
+| Trust the plan | The planner built and ran each plan's code in a scratch copy before handing it over. In phase 3 that was 176 Python and 29 Node tests passing. |
+| One agent does everything in one context | A fresh agent per batch of tasks, given only its brief, so no context drifts between tasks. |
+| The same agent judges its own work | A separate reviewer per phase, and a final whole-branch review on the strongest model. |
+| Decisions live in the chat and vanish | A ledger file records progress and every judgment call as a "ruling" with its cost if wrong, so work survives context resets. |
+| Test on your real data | Every test and screenshot runs against a temporary home folder. The app never touches real files during development. |
+| "It looks fine to me" | A headless browser screenshots the window at 2 sizes and 3 themes and fails the build if the height rule breaks. |
+| Unlimited model spend | I measured token use (about 44M tokens for phases 1 and 2), then switched to a leaner setup: cheaper models plan and build, and the top model only does final reviews. |
+| Merge whatever the AI produces | Stacked branches, one pull request per phase. Agents may never merge. I review and merge in order. |
+
+UI work followed a written design direction and an accessibility bar: WCAG 2.2 AA contrast pairs computed, keyboard paths for every pointer action, and state never shown by colour alone. Writing for readers, like the README, gets a pass to remove AI writing patterns.
+
+### Skills this project shows
+
+The code was written by AI agents under my direction. The skills below are the ones I exercised, each with where it shows.
+
+| Skill | Where it shows |
+| --- | --- |
+| Directing AI agents | Writing briefs, choosing models per task, batching work, reviewing and ruling on conflicts. |
+| Cost management | Measuring token spend per phase and redesigning the process to cut it. |
+| Product judgment | Cutting moods, streaks and buttons people liked in 1.0 because they did not serve the main job. |
+| Measuring before deciding | The 1.0 audit and the before-and-after measurements. |
+| Technical specification | A 384-line design spec: architecture, plugin protocol, state rules, limits, phased delivery. |
+| Software architecture | Splitting one 1,840-line file into modules, one home for each rule, a local HTTP protocol between plugin and app. |
+| Privacy and security design | Local-only by design: a localhost-only API with header checks, a strict content security policy, size-capped and validated input. |
+| Quality engineering | Test suites grown from 16 to over 400 tests across Python, JavaScript and the plugin, temporary-home sandboxing, an automated visual and height check. |
+| Accessibility | WCAG 2.2 AA contrast, listbox and tablist keyboard patterns, screen-reader announcements. |
+| Release engineering | Stacked branches and pull requests, CI on Windows, macOS and Linux, a packaged Windows build. |
+
+Stack: Python 3.9+ standard library, plain JavaScript ES modules with no build step, a TypeScript Claude Code plugin, Node's built-in test runner, headless Microsoft Edge over the DevTools protocol.
+
+### Results
+
+Phase 1 alone cut the next-start history load from 39 s to 1.0 s and removed a 32-second background job that ran every minute. These were measured on the same machine on 1 December 2026.
+
+| What | 1.0 | 2.0 |
+| --- | --- | --- |
+| History, next start | 39 s every time | 1.0 s (saved index) |
+| Background usage replay | 32 s, about every minute | Removed |
+| Alerts on screen | 50 stacked, card 9,463 px tall | At most 3 per live session, cleared after 12 h |
+| Alerts the rules would raise on 98 real sessions | 37 of 50 were re-read noise | 7 in total |
+| Page height at 1240 x 900 | 14,721 px | Fixed to the window, checked by an automated browser test |
+| History build peak memory | 451 MB (phase 1) | 117 MB |
+| History data sent to the page | 1.9 MB report | About 3 KB summary, with rows loaded on demand |
+| Automated tests | 16 | 316 Python, 46 JavaScript, 61 plugin |
+
+All 5 phases are built, reviewed and open as stacked pull requests (#1 to #5): the engine clean-up, the Claude Code plugin, the new window, History and Settings with API-equivalent dollar costs, and packaging with CI, a Windows release build and the README.
+
+Every phase got a separate review, and the final whole-branch reviews caught real bugs before merge: false "finished" notifications, a history refresh that took 14.5 s while sessions were live, and a test setup that would have failed CI on Windows and macOS.
+
+Still to measure: the next start through the app, and the 30-day dollar total on my real data.

@@ -10,6 +10,8 @@ const LINKEDIN = body.dataset.linkedin;
 const DATA = JSON.parse(document.getElementById('site-data')?.textContent || '{"projects":[]}');
 const isHome = !!document.getElementById('top');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// The finished, unmoving page: for visitors who ask for reduced motion, and for browsers driven by a program.
+const staticPage = calm.matches || root.classList.contains('still');
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
@@ -46,24 +48,9 @@ async function copyText(text) {
   }
 }
 
+// The summary is written once, when the site is built, and travels with every page (see summary_text in build.py).
 function summaryText() {
-  const home = new URL(ROOT || './', location.href).href;
-  return [
-    'Chris Giannascoli manages projects and communications, builds software by directing AI coding agents (Claude Code, Codex, Gemini and local models) and rolls AI out to teams. BA in Communication, graphic design background, located in Austin, Texas.',
-    '',
-    'Selected work:',
-    '- Second Opinion: AI companions for Minecraft. 85,000 lines of Java, 414 unit tests and 179 in-game tests, with spending limits and credential protection.',
-    '- Cloak and Tagger: a multiplayer game on a custom Rust engine. 283,000 lines, 3,466 automated tests passing.',
-    '- Clip Hunter: a video pipeline that runs entirely on local AI models, with a measured trust threshold for its AI reviewer.',
-    '- Gathering: an open-source multiplayer mod, released as version 1.0.0. 2,173 unit tests and 786 in-game tests at release.',
-    '- Vendidit: led the company-wide rollout of Claude, built the AI automations used by the sales team, and is building the product website and its interactive tour.',
-    '',
-    'Portfolio: ' + home,
-    'Email: ' + EMAIL,
-    'LinkedIn: ' + LINKEDIN,
-    'GitHub (professional): ' + GITHUB,
-    'GitHub (hobby projects): ' + GITHUB_HOBBY,
-  ].join('\n');
+  return DATA.summary || ['Chris Giannascoli', new URL(ROOT || './', location.href).href, EMAIL].join('\n');
 }
 
 async function runCopy(kind, button) {
@@ -230,9 +217,9 @@ if ('IntersectionObserver' in window) {
       io.unobserve(en.target);
       // Once a project card has arrived, its diagonal cut is taken off again: a cut-out shape over a playing video
       // is expensive for the browser to keep drawing while the page scrolls.
-      if (en.target.classList.contains('work-card')) setTimeout(() => en.target.classList.remove('reveal'), 2200);
+      if (en.target.classList.contains('work-card')) setTimeout(() => en.target.classList.remove('reveal'), 1400);
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });   // as soon as any part of it is a little way into the screen, however tall it is
   $$('.reveal').forEach((el) => io.observe(el));
 } else {
   $$('.reveal').forEach((el) => el.classList.add('is-in'));
@@ -286,11 +273,43 @@ if (foot && 'ResizeObserver' in window) new ResizeObserver(() => root.style.setP
 /* ---------- Motion: smooth scrolling and the scroll-driven scenes (js/motion.js) ----------
    The small script in the page head has already decided, before the first paint, whether this visit will move
    (class "anim" on <html>: motion allowed). If the motion library did not arrive, the page stays still. */
+let motion = null;
 if (root.classList.contains('anim')) {
   const still = (err) => { root.classList.remove('anim'); if (err) console.warn('Motion unavailable, showing the still page.', err); };
-  if (window.gsap && window.ScrollTrigger) import('./motion.js').then((m) => m.initMotion({ isHome })).catch(still);
+  if (window.gsap && window.ScrollTrigger) import('./motion.js').then((m) => { motion = m; m.initMotion({ isHome }); }).catch(still);
   else still();
 }
+
+/* ---------- Printing, or saving as a PDF: everything is shown, finished, before the page is laid out ----------
+   Parts of the page start hidden and arrive as they are scrolled to. Paper has no scrolling, so the class that
+   allows those hidden starts is taken off, every animation is run to its end, and pictures further down the page
+   are asked for now instead of when they would have come into view. */
+const forPaper = () => {
+  root.classList.remove('js', 'anim');
+  root.classList.add('still');
+  $$('.reveal').forEach((el) => el.classList.add('is-in'));
+  $$('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  try { motion?.finishMotion(); } catch { /* the still page is already complete */ }
+};
+addEventListener('beforeprint', forPaper);
+// A browser driven by a program does not scroll the way a person does, so it is given every picture straight away.
+// For everyone else, once the page has settled, the pictures further down are fetched quietly, a few at a time, so
+// that printing or saving the page a moment later has them all. Visitors who have asked to save data are left alone.
+if (root.classList.contains('still')) {
+  $$('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+} else if (!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')))) {
+  addEventListener('load', () => setTimeout(() => {
+    const rest = $$('img[loading="lazy"]');
+    let at = 0;
+    const some = () => {
+      rest.slice(at, at + 4).forEach((img) => { img.loading = 'eager'; });
+      at += 4;
+      if (at < rest.length) setTimeout(some, 200);
+    };
+    some();
+  }, 1200));
+}
+matchMedia('print').addEventListener?.('change', (e) => { if (e.matches) forPaper(); });
 
 /* ---------- Slide decks: a thumbnail puts its slide in the large frame ----------
    The new slide is loaded first and only then swapped in, so the frame never repeats the slide it was already
@@ -346,7 +365,7 @@ $$('[data-deck]').forEach((deck) => {
 /* ---------- The tab icon: the ring circles the disc, as it does in the opening ----------
    Browsers do not animate an icon file by themselves, so the icon is redrawn a few times a second while this tab
    is the one being looked at. With reduced motion, or in a browser that cannot do this, the still icon stays. */
-if (!calm.matches) {
+if (!staticPage) {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
   const g = c.getContext('2d');
@@ -378,7 +397,7 @@ if (!calm.matches) {
 /* ---------- Looping videos play only while they are on screen. With reduced motion they wait for the visitor. ---------- */
 const loops = $$('video.loop');
 if (loops.length) {
-  if (calm.matches || !('IntersectionObserver' in window)) {
+  if (staticPage || !('IntersectionObserver' in window)) {
     loops.forEach((v) => { v.controls = true; });
   } else {
     const vo = new IntersectionObserver((entries) => {
@@ -392,7 +411,7 @@ if (loops.length) {
    Each tile shows its still render. The model itself, and the 3D library, are fetched only when a visitor points
    at a tile for a moment, taps it, or uses its button, so scrolling through the gallery never waits on them.
    With reduced motion, or without WebGL, the stills are all there is. */
-if (!calm.matches && root.classList.contains('webgl')) {
+if (!staticPage && root.classList.contains('webgl')) {
   const models = $$('.model[data-model]');
   let lib = null;
   const start = (fig) => {

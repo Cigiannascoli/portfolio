@@ -91,6 +91,10 @@ strong { font-weight: 650; }
 .btn-small { min-height: 44px; padding: 0 16px; }
 .btn.is-done, .btn.is-done:hover { --btn: var(--green-deep); background-size: 100% 0; }
 .band-accent .btn { --btn: var(--ink); --btn-over: var(--green-deep); }
+.btn-line { --btn: transparent; --btn-over: var(--paper); color: var(--paper); box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-line:hover { color: var(--green-deep); box-shadow: inset 0 0 0 1.5px var(--paper); }
+.btn-line.is-done, .btn-line.is-done:hover { --btn: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--teal); }
+.actions-hint { margin-top: 12px; font-size: var(--t-small); line-height: 1.45; color: rgb(239 231 218 / .8); max-width: 34rem; }
 .btn-quiet {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
   font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
@@ -368,7 +372,8 @@ dialog { color: var(--ink); }
   position: relative; align-self: center; margin: 0; padding-inline: var(--gutter);
   font-family: var(--font-display); font-weight: 700; font-size: var(--name-size); line-height: 1; letter-spacing: -.012em; text-transform: uppercase; color: #F3EBDD;
   /* the still version of the extrusion, for visitors without motion */
-  text-shadow: .012em .012em 0 var(--coral), .024em .024em 0 var(--coral), .036em .036em 0 var(--coral), .048em .048em 0 var(--coral), .06em .06em 0 var(--coral), .072em .072em 0 var(--coral), .084em .084em 0 var(--coral), .096em .096em 0 var(--coral);
+  --name-shadow: .012em .012em 0 var(--coral), .024em .024em 0 var(--coral), .036em .036em 0 var(--coral), .048em .048em 0 var(--coral), .06em .06em 0 var(--coral), .072em .072em 0 var(--coral), .084em .084em 0 var(--coral), .096em .096em 0 var(--coral);
+  text-shadow: var(--name-shadow);
 }
 .motion-ready:not(.no-namefield) .name { text-shadow: none; }
 .motion-ready:not(.no-namefield) .name-word { color: transparent; }   /* the canvas draws the letters exactly where these sit */
@@ -386,6 +391,10 @@ dialog { color: var(--ink); }
 .statement-side > p { color: rgb(239 231 218 / .86); font-size: 1.0625rem; }
 .hero .btn { --btn: var(--coral); --btn-over: var(--paper-hi); color: var(--ink); }
 .hero .btn:hover { color: var(--ink); }
+.hero .btn-line { --btn: transparent; --btn-over: var(--paper); color: var(--paper); }
+.hero .btn-line:hover { color: var(--green-deep); }
+.hero .btn-line.is-done, .hero .btn-line.is-done:hover { --btn: transparent; color: var(--paper); }
+@media (max-height: 780px) and (min-width: 961px) { .hero .actions { margin-top: var(--sp-3); } .hero .actions-hint { margin-top: 8px; } }
 .hero .btn-quiet { color: var(--paper); }
 .hero .btn-quiet:hover { color: var(--teal); }
 .hero :focus-visible { outline-color: var(--teal); }
@@ -532,32 +541,32 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   .rider { scale: .8; }
   .deck-thumb { padding-block: 5px 13px; }
 }
-@media print {
-  .hero-bg, .namefield, .rider, .encore, .model-go { display: none; }
-}
 
 /* ==========================================================================================
-   Motion. Every hidden starting state needs scripting (.js) and is inside "no-preference",
-   so a visitor without scripting, or who asks for reduced motion, sees the finished page.
+   Motion. Every hidden starting state needs scripting (.js), is inside "no-preference" and is
+   for screens only, so a visitor without scripting, one who asks for reduced motion, and anyone
+   printing or saving the page as a PDF all get the finished page.
    ========================================================================================== */
-.js .flow.reveal .f-draw { stroke-dashoffset: 1; }
-.js .flow.reveal.is-in .f-draw { stroke-dashoffset: 0; }
-.js .flow.reveal .f-spec, .js .flow.reveal .f-agent, .js .flow.reveal .f-disc, .js .flow.reveal .f-ring, .js .flow.reveal .f-failhead { opacity: 0; transition: opacity var(--dur-medium) var(--ease-out); }
-.js .flow.reveal.is-in .f-spec, .js .flow.reveal.is-in .f-agent, .js .flow.reveal.is-in .f-disc, .js .flow.reveal.is-in .f-ring, .js .flow.reveal.is-in .f-failhead { opacity: 1; }
+@media screen {
+  .js .flow.reveal .f-draw { stroke-dashoffset: 1; }
+  .js .flow.reveal.is-in .f-draw { stroke-dashoffset: 0; }
+  .js .flow.reveal .f-spec, .js .flow.reveal .f-agent, .js .flow.reveal .f-disc, .js .flow.reveal .f-ring, .js .flow.reveal .f-failhead { opacity: 0; transition: opacity var(--dur-medium) var(--ease-out); }
+  .js .flow.reveal.is-in .f-spec, .js .flow.reveal.is-in .f-agent, .js .flow.reveal.is-in .f-disc, .js .flow.reveal.is-in .f-ring, .js .flow.reveal.is-in .f-failhead { opacity: 1; }
+}
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  .js .case-hero > * { animation: come-up 800ms var(--ease-move) both; }
-  .js .case-hero > :nth-child(2) { animation-delay: 60ms; }
-  .js .case-hero > :nth-child(3) { animation-delay: 140ms; }
-  .js .case-hero > :nth-child(4) { animation-delay: 200ms; }
-  .js .case-hero > :nth-child(5) { animation-delay: 260ms; }
-  .js .case-hero > :nth-child(6) { animation-delay: 320ms; }
+  .js .case-hero > * { animation: come-up 480ms var(--ease-move) both; }
+  .js .case-hero > :nth-child(2) { animation-delay: 40ms; }
+  .js .case-hero > :nth-child(3) { animation-delay: 80ms; }
+  .js .case-hero > :nth-child(4) { animation-delay: 120ms; }
+  .js .case-hero > :nth-child(5) { animation-delay: 160ms; }
+  .js .case-hero > :nth-child(6) { animation-delay: 190ms; }
   @keyframes come-up { from { opacity: 0; translate: 0 26px; } }
 
   /* -- A shape rides each section's double rule from left to right as the rule draws. */
-  .js .reveal > .rider { left: 0%; translate: 0% -50%; opacity: 0; transition: left 1500ms var(--ease-move) 100ms, translate 1500ms var(--ease-move) 100ms, opacity 300ms ease 100ms, rotate 1500ms var(--ease-move) 100ms; }
+  .js .reveal > .rider { left: 0%; translate: 0% -50%; opacity: 0; transition: left 900ms var(--ease-move) 60ms, translate 900ms var(--ease-move) 60ms, opacity 180ms ease 60ms, rotate 900ms var(--ease-move) 60ms; }
   .js .reveal.is-in > .rider { left: 100%; translate: -100% -50%; opacity: 1; }
   .js .reveal > .rider-tri { translate: 0% -86%; }
   .js .reveal.is-in > .rider-tri { translate: -100% -86%; }
@@ -566,11 +575,11 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
 
   /* -- Project cards arrive behind a diagonal edge, after the banner's triangle. The card itself is watched;
         its inner block is what is cut, so the browser still sees the card come into view. */
-  .js .work-card.reveal .work-card-in { clip-path: polygon(0 0, 0 0, -45% 100%, -45% 100%); transition: clip-path 1100ms var(--ease-move); }
+  .js .work-card.reveal .work-card-in { clip-path: polygon(0 0, 0 0, -45% 100%, -45% 100%); transition: clip-path 660ms var(--ease-move); }
   .js .work-card.reveal.is-in .work-card-in { clip-path: polygon(0 0, 145% 0, 100% 100%, 0 100%); }
-  .js .work-card.reveal:nth-child(3) .work-card-in, .js .work-card.reveal:nth-child(5) .work-card-in { transition-delay: 120ms; }
-  .js .work-card.reveal:nth-child(6) .work-card-in { transition-delay: 240ms; }
-  .js .work-card.reveal .work-text > * { opacity: 0; translate: 0 18px; transition: opacity 600ms var(--ease-out) 350ms, translate 600ms var(--ease-out) 350ms; }
+  .js .work-card.reveal:nth-child(3) .work-card-in, .js .work-card.reveal:nth-child(5) .work-card-in { transition-delay: 70ms; }
+  .js .work-card.reveal:nth-child(6) .work-card-in { transition-delay: 140ms; }
+  .js .work-card.reveal .work-text > * { opacity: 0; translate: 0 18px; transition: opacity 360ms var(--ease-out) 210ms, translate 360ms var(--ease-out) 210ms; }
   .js .work-card.reveal.is-in .work-text > * { opacity: 1; translate: 0 0; }
 
   /* -- A deck's large slide changes behind a quick wipe. */
@@ -578,52 +587,52 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   @keyframes slide-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
   /* -- Section heads: the double rule draws across, the heading rises from behind its own baseline, the note follows. */
-  .js .reveal.section-head::before, .js .reveal.about::before, .js .reveal.contact::before { scale: 0 1; transition: scale 1100ms var(--ease-move); }
+  .js .reveal.section-head::before, .js .reveal.about::before, .js .reveal.contact::before { scale: 0 1; transition: scale 660ms var(--ease-move); }
   .js .reveal.is-in.section-head::before, .js .reveal.is-in.about::before, .js .reveal.is-in.contact::before { scale: 1 1; }
-  .js .reveal .display { transform: translateY(100%); clip-path: inset(-.12em -.12em 100% -.12em); transition: transform 900ms var(--ease-move) 140ms, clip-path 900ms var(--ease-move) 140ms; }
+  .js .reveal .display { transform: translateY(100%); clip-path: inset(-.12em -.12em 100% -.12em); transition: transform 540ms var(--ease-move) 80ms, clip-path 540ms var(--ease-move) 80ms; }
   .js .reveal.is-in .display { transform: none; clip-path: inset(-.12em); }
-  .js .reveal .section-intro, .js .reveal .contact-sub, .js .reveal.contact .actions { opacity: 0; translate: 0 18px; transition: opacity 700ms var(--ease-out) 320ms, translate 700ms var(--ease-out) 320ms; }
+  .js .reveal .section-intro, .js .reveal .contact-sub, .js .reveal.contact .actions { opacity: 0; translate: 0 18px; transition: opacity 420ms var(--ease-out) 190ms, translate 420ms var(--ease-out) 190ms; }
   .js .reveal.is-in .section-intro, .js .reveal.is-in .contact-sub, .js .reveal.is-in.contact .actions { opacity: 1; translate: 0 0; }
-  .js .reveal.contact .actions { transition-delay: 420ms; }
-  .js .sub-head.reveal { color: transparent; transition: color 700ms var(--ease-out) 250ms; }
-  .js .sub-head.reveal::before { scale: 0 1; transition: scale 1000ms var(--ease-move); }
+  .js .reveal.contact .actions { transition-delay: 250ms; }
+  .js .sub-head.reveal { color: transparent; transition: color 420ms var(--ease-out) 150ms; }
+  .js .sub-head.reveal::before { scale: 0 1; transition: scale 600ms var(--ease-move); }
   .js .sub-head.reveal.is-in { color: inherit; }
   .js .sub-head.reveal.is-in::before { scale: 1 1; }
 
   /* -- Groups of rows arrive one after another. */
-  .js .stagger.reveal > *, .js .reveal .stagger > * { opacity: 0; translate: 0 20px; transition: opacity 650ms var(--ease-out), translate 650ms var(--ease-out); }
+  .js .stagger.reveal > *, .js .reveal .stagger > * { opacity: 0; translate: 0 20px; transition: opacity 390ms var(--ease-out), translate 390ms var(--ease-out); }
   .js .stagger.reveal.is-in > *, .js .reveal.is-in .stagger > * { opacity: 1; translate: 0 0; }
-  .js .stagger > :nth-child(2) { transition-delay: 70ms; }
-  .js .stagger > :nth-child(3) { transition-delay: 140ms; }
-  .js .stagger > :nth-child(4) { transition-delay: 210ms; }
-  .js .stagger > :nth-child(5) { transition-delay: 280ms; }
-  .js .stagger > :nth-child(6) { transition-delay: 350ms; }
-  .js .stagger > :nth-child(7) { transition-delay: 420ms; }
-  .js .stagger > :nth-child(n + 8) { transition-delay: 490ms; }
-  .js .about.reveal .about-text > * { transition-delay: 300ms; }
-  .js .about.reveal .about-text > :nth-child(2) { transition-delay: 370ms; }
-  .js .about.reveal .about-text > :nth-child(3) { transition-delay: 440ms; }
-  .js .about.reveal .about-text > :nth-child(4) { transition-delay: 510ms; }
+  .js .stagger > :nth-child(2) { transition-delay: 40ms; }
+  .js .stagger > :nth-child(3) { transition-delay: 80ms; }
+  .js .stagger > :nth-child(4) { transition-delay: 130ms; }
+  .js .stagger > :nth-child(5) { transition-delay: 170ms; }
+  .js .stagger > :nth-child(6) { transition-delay: 210ms; }
+  .js .stagger > :nth-child(7) { transition-delay: 250ms; }
+  .js .stagger > :nth-child(n + 8) { transition-delay: 290ms; }
+  .js .about.reveal .about-text > * { transition-delay: 180ms; }
+  .js .about.reveal .about-text > :nth-child(2) { transition-delay: 220ms; }
+  .js .about.reveal .about-text > :nth-child(3) { transition-delay: 260ms; }
+  .js .about.reveal .about-text > :nth-child(4) { transition-delay: 310ms; }
 
   /* -- Images are unveiled from the top as they arrive: a cover in the page colour slides off each one.
         (The cover is a separate layer on purpose. Clipping the image itself would stop the browser from
         noticing it had come into view, and from loading it.) */
   .js .piece.reveal::after, .js .shot.reveal::after {
     content: ""; position: absolute; inset: -2px; z-index: 2; background: var(--curtain, var(--paper)); pointer-events: none;
-    transform-origin: center bottom; transition: scale 1000ms var(--ease-move);
+    transform-origin: center bottom; transition: scale 600ms var(--ease-move);
   }
   .js .piece.reveal.is-in::after, .js .shot.reveal.is-in::after { scale: 1 0; }
-  .js .gallery > .reveal:nth-child(2)::after, .js .shots > .reveal:nth-child(2)::after, .js .slides > .reveal:nth-child(2)::after { transition-delay: 80ms; }
-  .js .gallery > .reveal:nth-child(3)::after, .js .shots > .reveal:nth-child(3)::after, .js .slides > .reveal:nth-child(3)::after { transition-delay: 160ms; }
-  .js .gallery > .reveal:nth-child(4)::after { transition-delay: 240ms; }
-  .js .gallery > .reveal:nth-child(5)::after { transition-delay: 320ms; }
+  .js .gallery > .reveal:nth-child(2)::after, .js .shots > .reveal:nth-child(2)::after, .js .slides > .reveal:nth-child(2)::after { transition-delay: 50ms; }
+  .js .gallery > .reveal:nth-child(3)::after, .js .shots > .reveal:nth-child(3)::after, .js .slides > .reveal:nth-child(3)::after { transition-delay: 100ms; }
+  .js .gallery > .reveal:nth-child(4)::after { transition-delay: 140ms; }
+  .js .gallery > .reveal:nth-child(5)::after { transition-delay: 190ms; }
   .js .gallery-models > .reveal:nth-child(4)::after { transition-delay: 0ms; }
-  .js .gallery-models > .reveal:nth-child(5)::after { transition-delay: 80ms; }
-  .js .gallery-models > .reveal:nth-child(6)::after { transition-delay: 160ms; }
+  .js .gallery-models > .reveal:nth-child(5)::after { transition-delay: 50ms; }
+  .js .gallery-models > .reveal:nth-child(6)::after { transition-delay: 100ms; }
 
   /* -- Case-study sections. */
-  .js .cs.reveal > h2 { opacity: 0; transition: opacity 700ms var(--ease-out); }
-  .js .cs.reveal > :not(h2) { opacity: 0; translate: 0 22px; transition: opacity 700ms var(--ease-out) 100ms, translate 700ms var(--ease-out) 100ms; }
+  .js .cs.reveal > h2 { opacity: 0; transition: opacity 420ms var(--ease-out); }
+  .js .cs.reveal > :not(h2) { opacity: 0; translate: 0 22px; transition: opacity 420ms var(--ease-out) 60ms, translate 420ms var(--ease-out) 60ms; }
   .js .cs.reveal.is-in > h2, .js .cs.reveal.is-in > :not(h2) { opacity: 1; translate: 0 0; }
 
   /* -- The approach diagram draws once, in order. */
@@ -727,7 +736,35 @@ video.loop { display: block; background: var(--media, var(--paper-tint)); }
   .jump { margin-top: 8vh; }
 }
 
+/* ==========================================================================================
+   Print and "save as PDF". The page prints as designed, in colour, with everything showing:
+   site.js finishes every animation first (see forPaper), and these rules take away what only
+   makes sense on a screen.
+   ========================================================================================== */
 @media print {
-  .site-header, .jump, .viewer, .toast, .actions, .case-next { display: none; }
-  .band-dark, .band-accent, .site-footer { background: none; color: var(--ink); }
+  @page { margin: 12mm; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+  .site-header, .jump, .viewer, .toast, .case-next, .encore, .hero-curtain, .hero-bg, .namefield, .rider, .contact-disc, .model-go,
+  .actions-hint, button[data-action], a.btn[href^="#"] { display: none !important; }
+  main, .site-footer { translate: none !important; }
+  .hero { min-height: 0; padding-top: var(--sp-5); }
+  .motion-ready .name { text-shadow: var(--name-shadow) !important; }   /* the name as real text, with its still extrusion */
+  .motion-ready .name-word { color: inherit !important; }
+  .band-accent { min-height: 0; }
+  .motion-ready .flow .f-specline, .motion-ready .flow .f-lane, .motion-ready .flow .f-gate, .motion-ready .flow .f-fail,
+  .motion-ready .flow .f-out, .motion-ready .flow .f-ring { stroke-dashoffset: 0 !important; }
+  .motion-ready .flow .f-spec, .motion-ready .flow .f-disc, .motion-ready .flow .f-failhead, .motion-ready .flow .f-label { opacity: 1 !important; transform: none !important; }
+  .motion-ready .flow .f-agent { opacity: 0 !important; }   /* mid-journey squares mean nothing on paper */
+  .step-bar { scale: 1 1 !important; transform: none !important; }
+  .hero-copy > *, .name-rule, .name-disc, .name-ring { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  /* Case study sections are plain blocks on paper: heading, then the content under it at full width. */
+  .cs { display: block; }
+  .cs > h2 { position: static; margin-bottom: var(--sp-3); }
+  .cs > :not(h2) + :not(h2) { margin-top: var(--sp-4); }
+  h2, h3, h4, .d-title, .sub-head { break-after: avoid; }
+  figure, .work-card, .decision, .components > div, .cs-table tr, .d-card, .loop-steps li, .area, .steps > li, .steps-list li, .points li, .figures > div, .timeline li { break-inside: avoid; }
+  .case-links a::after, .contact .actions a[href^="http"]::after, .footer-list a[href^="http"]::after {
+    content: " (" attr(href) ")"; font-family: var(--font-text); font-weight: 400; letter-spacing: 0; text-transform: none; }
+}
 }

@@ -10,6 +10,10 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+// Each moving scene registers how to jump to its finished state. Printing uses this.
+const finishers = [];
+export function finishMotion() { finishers.forEach((f) => { try { f(); } catch { /* that scene stays as it is */ } }); }
+
 export function initMotion({ isHome }) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -49,15 +53,24 @@ async function opening() {
   try { outlines = await (await fetch(ROOT + 'assets/fonts/name-outlines.json')).json(); } catch { outlines = null; }
   const field = agentsField(hero, letters, outlines);
 
-  gsap.timeline({ delay: 0.05, defaults: { ease: 'expo.out' } })
+  // The words and buttons are readable well inside the first second. The name takes about 3 seconds to build,
+  // as decoration: nothing waits on it.
+  const intro = gsap.timeline({ delay: 0.05, defaults: { ease: 'expo.out' } })
     .add(() => field.start(), 0)
-    .to('.hero-curtain', { clipPath: 'polygon(100% 0, 100% 0, 145% 100%, 145% 100%)', duration: 0.9, ease: 'expo.inOut' }, 0)
-    .set('.hero-curtain', { display: 'none' }, 0.9)
-    .from('.name-rule', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.45)
-    .from('.shape', { autoAlpha: 0, y: 40, duration: 1.1, stagger: 0.1 }, 0.4)
-    .from('.hero-copy > *', { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.12 }, 0.9)
-    .from(disc, { scale: 0, duration: 0.9, ease: 'back.out(1.9)' }, 3.15)
-    .from(ring, { scale: 0.4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, 3.3);
+    .to('.hero-curtain', { clipPath: 'polygon(100% 0, 100% 0, 145% 100%, 145% 100%)', duration: 0.6, ease: 'expo.inOut' }, 0)
+    .set('.hero-curtain', { display: 'none' }, 0.6)
+    .from('.name-rule', { scaleX: 0, duration: 0.7, ease: 'expo.inOut' }, 0.25)
+    .from('.shape', { autoAlpha: 0, y: 40, duration: 0.7, stagger: 0.06 }, 0.2)
+    .from('.hero-copy > *', { autoAlpha: 0, y: 18, duration: 0.5, stagger: 0.06 }, 0.3)
+    .from(disc, { scale: 0, duration: 0.7, ease: 'back.out(1.9)' }, 1.95)
+    .from(ring, { scale: 0.4, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.4)' }, 2.05);
+
+  // And nobody has to sit through it: the first scroll, key press or tap finishes the opening at once.
+  const finish = () => { intro.progress(1); field.finish(); };
+  const impatient = ['wheel', 'keydown', 'touchstart', 'pointerdown'];
+  const skip = () => { impatient.forEach((t) => removeEventListener(t, skip)); finish(); };
+  impatient.forEach((t) => addEventListener(t, skip, { passive: true }));
+  finishers.push(finish);
 
   gsap.to(ring, { rotation: 360, duration: 28, ease: 'none', repeat: -1 });
   disc.style.cursor = 'pointer';
@@ -74,6 +87,7 @@ function agentsField(hero, letters, outlines) {
   const SIDE = '#FC7D50', AGENT = '#FC7D50', GATE = '#8DCAC2';
   // The build, in seconds from its start.
   const SPEC = 0.3, BUILD = 0.75, STAGGER = 0.022, LAY = 1.65, GATE0 = 2.8, GATE_DUR = 0.6, PARK = 3.5, WAVE = 4.6, END = 5.3, TEAR = 0.4;
+  const RATE = 1.6;   // how fast those seconds pass: the whole build takes END / RATE, a little over 3 seconds
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const inOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const backOut = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
@@ -351,7 +365,7 @@ function agentsField(hero, letters, outlines) {
   function step(nowMs) {
     let busy = false;
     if (mode === 'build') {
-      const T = (nowMs - t0) / 1000;
+      const T = ((nowMs - t0) / 1000) * RATE;
       buildFrame(T);
       busy = true;
       if (T >= END) { mode = 'idle'; teardown = false; for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; } agents.forEach((g) => { g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; g.p = 1; }); scheduleIdle(); }
@@ -403,10 +417,11 @@ function agentsField(hero, letters, outlines) {
 
   return {
     start() { t0 = performance.now(); mode = 'build'; teardown = false; wake(); },
+    finish() { if (mode === 'build') { t0 = performance.now() - (END * 1000) / RATE - 50; wake(); } },   // straight to the finished name
     rebuild() {
       if (mode !== 'idle' || agents.some((g) => g.job)) return false;
       teardown = true; mode = 'build'; waveAt = 0; clearTimeout(idleTimer);
-      t0 = performance.now() - (BUILD - TEAR) * 1000;
+      t0 = performance.now() - ((BUILD - TEAR) * 1000) / RATE;
       wake();
       return true;
     },
@@ -465,6 +480,8 @@ function approach() {
   };
 
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+  tl.timeScale(1.6);   // the times below are the diagram's own seconds; on screen it plays in a little over 6
+  finishers.push(() => tl.progress(1));
   const go = (i, from, to, when, dur, ease = 'power1.inOut') => tl.fromTo(trip[i], { u: from }, { u: to, duration: dur, ease, immediateRender: false, onUpdate: () => place(i) }, when);
   const stage = (i, when, length) => tl.addLabel('s' + i, when).fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: length, ease: 'none' }, when);
   const say = (i, when) => tl.to(labels[i], { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, when);
