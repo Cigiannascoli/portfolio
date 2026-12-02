@@ -88,6 +88,9 @@ function agentsField(hero, letters, outlines) {
   // The build, in seconds from its start.
   const SPEC = 0.3, BUILD = 0.75, STAGGER = 0.022, LAY = 1.65, GATE0 = 2.8, GATE_DUR = 0.6, PARK = 3.5, WAVE = 4.6, END = 5.3, TEAR = 0.4;
   const RATE = 1.6;   // how fast those seconds pass: the whole build takes END / RATE, a little over 3 seconds
+  // One clock for the whole build. Everything that is timed against it (laying, the gate, parking, the wave)
+  // must read the time from here and nowhere else, or the parts drift apart.
+  const buildTime = (nowMs) => ((nowMs - t0) / 1000) * RATE;
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const inOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const backOut = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
@@ -269,7 +272,7 @@ function agentsField(hero, letters, outlines) {
   function block(x, y, s) { ctx.fillRect(x - s / 2, y - s / 2, s, s); }
   function draw(nowMs) {
     if (!ready) return;
-    const T = (nowMs - t0) / 1000;
+    const T = buildTime(nowMs);   // the same clock the letters and agents run on, so the gate crosses a letter exactly as it fuses
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const ex = size * 0.062, ey = size * 0.06;   // the coral side, down and to the right as on the banner
@@ -365,7 +368,7 @@ function agentsField(hero, letters, outlines) {
   function step(nowMs) {
     let busy = false;
     if (mode === 'build') {
-      const T = ((nowMs - t0) / 1000) * RATE;
+      const T = buildTime(nowMs);
       buildFrame(T);
       busy = true;
       if (T >= END) { mode = 'idle'; teardown = false; for (const l of letters) { l.n = l.cells.length; l.fuse = 1; l.ext = 1; l.spec = 0; } agents.forEach((g) => { g.x = g.hx; g.y = g.hy; g.oy = 0; g.a = 1; g.p = 1; }); scheduleIdle(); }
