@@ -5,6 +5,12 @@
 @font-face { font-family: "Lemon Milk"; src: url("../assets/fonts/LemonMilk-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lemon Milk"; src: url("../assets/fonts/LemonMilk-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lemon Milk"; src: url("../assets/fonts/LemonMilk-Light.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+/* Reading text: C059, URW's open version of New Century Schoolbook (SIL Open Font License; see assets/fonts/C059-LICENSE-OFL.txt).
+   It has two weights, so anything asked for at 500 is set in regular and anything at 600 or more in bold. */
+@font-face { font-family: "C059"; src: url("../assets/fonts/C059-Roman.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "C059"; src: url("../assets/fonts/C059-Italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "C059"; src: url("../assets/fonts/C059-Bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "C059"; src: url("../assets/fonts/C059-BdIta.woff") format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -27,7 +33,7 @@
   --accent-line: var(--teal-line);
 
   --font-display: "Lemon Milk", "Century Gothic", "Futura", "Trebuchet MS", sans-serif;
-  --font-text: "Literata", Georgia, "Times New Roman", serif;
+  --font-text: "C059", "New Century Schoolbook", "Century Schoolbook", Georgia, "Times New Roman", serif;
   --display-weight: 400;
   --display-track: .04em;
 
@@ -386,7 +392,7 @@ dialog { color: var(--ink); }
 .name-ring { position: absolute; inset: 0; border-radius: 50%; }
 .name-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: max(2px, .013em) solid var(--paper); translate: -20% 20%; }
 .hero-copy { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-4); row-gap: var(--sp-3); align-items: end; padding-block: var(--sp-4) clamp(28px, 6vh, 64px); }
-.statement-text { grid-column: 1 / span 7; font-size: var(--t-lead); line-height: 1.12; font-weight: 500; letter-spacing: -.014em; text-wrap: balance; }
+.statement-text { grid-column: 1 / span 6; font-size: var(--t-lead); line-height: 1.14; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
 .statement-side { grid-column: 8 / -1; }
 .statement-side > p { color: rgb(239 231 218 / .86); font-size: 1.0625rem; }
 .hero .btn { --btn: var(--coral); --btn-over: var(--paper-hi); color: var(--ink); }
@@ -394,7 +400,7 @@ dialog { color: var(--ink); }
 .hero .btn-line { --btn: transparent; --btn-over: var(--paper); color: var(--paper); }
 .hero .btn-line:hover { color: var(--green-deep); }
 .hero .btn-line.is-done, .hero .btn-line.is-done:hover { --btn: transparent; color: var(--paper); }
-@media (max-height: 780px) and (min-width: 961px) { .hero .actions { margin-top: var(--sp-3); } .hero .actions-hint { margin-top: 8px; } }
+@media (max-height: 780px) and (min-width: 961px) { .hero .actions { margin-top: var(--sp-3); } .hero .actions-hint { margin-top: 8px; } .hero-copy { padding-bottom: 24px; } }
 .hero .btn-quiet { color: var(--paper); }
 .hero .btn-quiet:hover { color: var(--teal); }
 .hero :focus-visible { outline-color: var(--teal); }
